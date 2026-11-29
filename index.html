@@ -1,0 +1,1778 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>케이뷰티매거진 K-BEAUTY MAGAZINE · 제1호</title>
+<meta name="description" content="케이뷰티매거진(THE K-BEAUTY EDITORIAL JOURNAL) 제1호 — 서울·도쿄·상하이·뉴욕·파리 다섯 도시의 미용·피부·패션 코드를 담은 7P 무가지 브로드시트 웹 매거진.">
+<meta name="theme-color" content="#F6F3EC">
+<meta property="og:type" content="website">
+<meta property="og:title" content="케이뷰티매거진 · THE K-BEAUTY EDITORIAL JOURNAL · 제1호">
+<meta property="og:description" content="서울에서 파리까지, 다섯 도시의 뷰티 코드를 겹쳐 읽는 7P 무가지 브로드시트.">
+<meta property="og:image" content="img/01-bukchon-alley.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23F6F3EC'/%3E%3Crect width='48' height='48' fill='%231E3A5F'/%3E%3Ctext x='24' y='37' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='34' fill='%23fff'%3EK%3C/text%3E%3Crect x='52' y='52' width='48' height='48' fill='%23C8A97E'/%3E%3Ctext x='76' y='85' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='24' fill='%23161616'%3E07%3C/text%3E%3Crect x='52.5' y='.5' width='47' height='47' fill='none' stroke='%23161616'/%3E%3Cpath d='M.5 99.5A47 47 0 0 1 47.5 52.5V99.5Z' fill='%23161616'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;600;700;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script>
+try{tailwind.config={corePlugins:{preflight:false},theme:{extend:{colors:{paper:'#F6F3EC',ink:'#161616',cobalt:'#1E3A5F',sand:'#C8A97E'}}}};}catch(e){}
+/* 실사 이미지 네트워크 오류 시 도시 랜드마크 인라인 SVG로 대체 */
+window.kbmFallback=function(img,key,label){
+  try{
+    if(!img||img.getAttribute('data-fb')==='1')return;
+    img.setAttribute('data-fb','1');
+    var map={seoul:'lm-seoul',seongsu:'lm-seongsu',salon:'lm-seongsu',hangang:'lm-hangang',tokyo:'lm-tokyo',shanghai:'lm-shanghai',nyc:'lm-nyc',paris:'lm-paris',seine:'lm-seine'};
+    var sym=map[key]||'lm-seoul';
+    var uid='fb'+Math.random().toString(36).slice(2,8);
+    var txt=String(label||key||'').replace(/[&<>"']/g,'');
+    var svg='<svg class="fb-svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="'+txt+' 랜드마크 일러스트">'+
+      '<defs><linearGradient id="'+uid+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4D3B6"/><stop offset=".7" stop-color="#F1EADC"/><stop offset="1" stop-color="#F6F3EC"/></linearGradient></defs>'+
+      '<rect width="400" height="300" fill="url(#'+uid+')"/><circle cx="318" cy="74" r="30" fill="#C8A97E" opacity=".75"/>'+
+      '<use href="#'+sym+'" width="400" height="300" style="color:#1E3A5F"/>'+
+      '<rect y="282" width="400" height="18" fill="#161616"/><text x="10" y="294.5" font-family="IBM Plex Mono,monospace" font-size="8.5" letter-spacing="1.4" fill="#F6F3EC">'+txt+' · ILLUSTRATION · 사진 대체</text></svg>';
+    img.insertAdjacentHTML('afterend',svg);
+    img.style.display='none';
+  }catch(e){}
+};
+</script>
+<style>
+:root{
+  --paper:#F6F3EC;--ink:#161616;--cobalt:#1E3A5F;--sand:#C8A97E;
+  --ink-2:#36332e;--ink-3:#6c675e;--hair:rgba(22,22,22,.2);--sand-soft:#EADDC7;--sand-tint:rgba(200,169,126,.14);
+  --cobalt-tint:rgba(30,58,95,.08);--crimson:#B3122A;
+  --ease:cubic-bezier(0.19,1,0.22,1);
+  --hdr-h:96px;--dock-h:124px;
+  --f-serif:'Noto Serif KR','Noto Serif JP','Hiragino Mincho ProN','Songti SC',serif;
+  --f-sans:'Noto Sans KR','Apple SD Gothic Neo','Hiragino Sans','PingFang SC',sans-serif;
+  --f-disp:'Playfair Display','Noto Serif KR',Georgia,serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+  --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .12 0 0 0 0 .1 0 0 0 0 .07 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:auto}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-serif);min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background-image:var(--noise);opacity:.2;pointer-events:none;z-index:0;mix-blend-mode:multiply}
+h1,h2,h3,h4,p,ol,ul,dl,dd,figure,blockquote{margin:0}
+ol,ul{padding:0;list-style:none}
+button{font:inherit;color:inherit;cursor:pointer}
+img{display:block;max-width:none}
+a{color:inherit}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px}
+
+/* ───────── 상단 헤더 · 내비게이션 ───────── */
+.topbar{position:sticky;top:0;z-index:40;background:rgba(246,243,236,.95);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:3px double var(--ink)}
+.tb-row{display:flex;align-items:center;gap:12px;min-height:54px;padding:6px 16px;max-width:1480px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
+.brand-logo{width:34px;height:34px;flex:none;display:block}
+.brand-txt{display:flex;flex-direction:column;min-width:0}
+.brand-txt b{font:900 17px/1.05 var(--f-serif);letter-spacing:-.02em;white-space:nowrap}
+.brand-txt small{font:500 8.5px/1.2 var(--f-mono);letter-spacing:.18em;color:var(--ink-3);margin-top:3px;white-space:nowrap}
+.tb-tools{margin-left:auto;display:flex;align-items:center;gap:8px}
+.modes{display:flex;border:1px solid var(--ink);background:var(--paper)}
+.modes button{border:0;border-left:1px solid var(--ink);background:transparent;padding:7px 11px;font:500 12px/1 var(--f-sans);white-space:nowrap;transition:background .2s,color .2s}
+.modes button:first-child{border-left:0}
+.modes button:hover{background:var(--sand-tint)}
+.modes button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.modes .mn{font-family:var(--f-sans)}
+.snd{display:flex;align-items:center;gap:6px;border:1px solid var(--ink);background:var(--paper);padding:6px 10px;font:600 11px/1 var(--f-mono);letter-spacing:.06em;white-space:nowrap}
+.snd svg{width:15px;height:15px}
+.snd[aria-pressed="false"]{color:var(--ink-3)}
+.snd[aria-pressed="false"] .wave{display:none}
+.snd[aria-pressed="true"] .mute{display:none}
+.navbar{display:flex;align-items:stretch;border-top:1px solid var(--ink);max-width:1480px;margin:0 auto;overflow-x:auto;scrollbar-width:none}
+.navbar::-webkit-scrollbar{display:none}
+.navbar button{flex:1 0 auto;display:flex;align-items:center;justify-content:center;gap:6px;border:0;border-right:1px solid var(--hair);background:transparent;padding:9px 14px;font:500 12.5px/1 var(--f-sans);white-space:nowrap;transition:background .25s,color .25s}
+.navbar button .n{font:italic 700 13px/1 var(--f-disp);color:var(--cobalt)}
+.navbar button:hover{background:var(--sand-tint)}
+.navbar button[aria-current="page"]{background:var(--cobalt);color:#fff}
+.navbar button[aria-current="page"] .n{color:var(--sand)}
+.pg-counter{flex:none;display:flex;align-items:center;padding:0 14px;font:600 11px/1 var(--f-mono);letter-spacing:.12em;color:var(--ink-3)}
+
+/* ───────── 무대(지면) ───────── */
+.stage{position:relative;z-index:1;padding:22px 16px calc(var(--dock-h) + 30px)}
+.frame{position:relative;aspect-ratio:3/4.2;background:var(--paper);overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.06),0 22px 44px -22px rgba(52,38,14,.45),0 0 0 1px rgba(22,22,22,.14);scroll-margin-top:calc(var(--hdr-h) + 18px)}
+.sheet{position:absolute;left:0;top:0;width:900px;height:1260px;transform-origin:0 0;transform:scale(var(--s,.4));background:var(--paper);overflow:hidden;color:var(--ink)}
+.sheet::after{content:"";position:absolute;inset:0;background-image:var(--noise);opacity:.3;mix-blend-mode:multiply;pointer-events:none;z-index:8}
+.stage[data-mode="single"] .frame{display:none;width:min(100%,980px);margin:0 auto}
+.stage[data-mode="single"] .frame.is-active{display:block}
+.stage[data-mode="spread"]{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:40px 22px;max-width:1500px;margin:0 auto;padding-top:44px}
+.stage[data-mode="spread"] .frame{cursor:zoom-in;overflow:visible;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.stage[data-mode="spread"] .frame:hover{transform:translateY(-6px)}
+.stage[data-mode="spread"] .frame .sheet{overflow:hidden}
+.stage[data-mode="spread"] .frame.is-current{box-shadow:0 0 0 3px var(--cobalt),0 22px 44px -22px rgba(52,38,14,.45)}
+.stage[data-mode="spread"] .frame::before,.stage[data-mode="print"] .frame::before{content:attr(data-label);position:absolute;left:0;top:-24px;font:600 10.5px/1 var(--f-mono);letter-spacing:.14em;color:var(--ink-2)}
+.stage[data-mode="print"] .frame{width:min(100%,760px);margin:0 auto 48px;overflow:visible}
+.stage[data-mode="print"] .frame .sheet{overflow:hidden}
+.stage[data-mode="print"]{padding-top:64px}
+.stage-note{display:none;max-width:980px;margin:0 auto 18px;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border:1px solid var(--ink);background:var(--paper);padding:10px 14px;font:500 12.5px/1.5 var(--f-sans)}
+.stage-note b{font-family:var(--f-mono);letter-spacing:.1em;color:var(--cobalt)}
+.stage-note button{border:1px solid var(--ink);background:var(--ink);color:var(--paper);padding:8px 14px;font:600 12px/1 var(--f-sans)}
+html[data-view="print"] .note-print,html[data-view="spread"] .note-spread{display:flex}
+html[data-view="spread"] .stage-note,html[data-view="print"] .stage-note{grid-column:1/-1;width:100%}
+.side-arrow{position:fixed;top:50%;z-index:20;width:44px;height:64px;border:1px solid var(--ink);background:rgba(246,243,236,.92);font:400 28px/1 var(--f-disp);display:none;align-items:center;justify-content:center;transition:background .2s}
+.side-arrow:hover{background:var(--ink);color:var(--paper)}
+.side-arrow.prev{left:14px}.side-arrow.next{right:14px}
+@media (min-width:1180px){html[data-view="single"] .side-arrow{display:flex}}
+
+/* ───────── 지면 공통: 재단선 · 정합표 · 워터마크 ───────── */
+.crop{position:absolute;width:16px;height:16px;z-index:9;pointer-events:none}
+.crop::before,.crop::after{content:"";position:absolute;background:var(--ink)}
+.crop.tl{left:0;top:0}.crop.tl::before{left:0;top:13px;width:9px;height:.8px}.crop.tl::after{left:13px;top:0;width:.8px;height:9px}
+.crop.tr{right:0;top:0}.crop.tr::before{right:0;top:13px;width:9px;height:.8px}.crop.tr::after{right:13px;top:0;width:.8px;height:9px}
+.crop.bl{left:0;bottom:0}.crop.bl::before{left:0;bottom:13px;width:9px;height:.8px}.crop.bl::after{left:13px;bottom:0;width:.8px;height:9px}
+.crop.br{right:0;bottom:0}.crop.br::before{right:0;bottom:13px;width:9px;height:.8px}.crop.br::after{right:13px;bottom:0;width:.8px;height:9px}
+.reg{position:absolute;left:50%;width:11px;height:11px;margin-left:-5.5px;z-index:9;pointer-events:none;color:var(--ink)}
+.reg.t{top:2px}.reg.b{bottom:2px}
+.wm{position:absolute;z-index:1;color:var(--cobalt);opacity:.075;pointer-events:none;display:block}
+.pg{position:absolute;left:32px;right:32px;top:28px;bottom:18px;z-index:2;display:flex;flex-direction:column}
+.pg>*{flex:none}
+.pg>*+*{margin-top:12px}
+.pg>.grow{flex:1 1 auto;min-height:0}
+.fit{overflow:hidden}
+
+/* 러닝 헤더 · 슬러그 */
+.rh{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-bottom:6px;border-bottom:3px double var(--ink);font:500 8.8px/1.2 var(--f-mono);letter-spacing:.08em;height:34px}
+.rh-l{display:flex;align-items:center;gap:8px}
+.rh-l svg{width:22px;height:22px;display:block}
+.rh-l b{font:900 14px/1 var(--f-serif);letter-spacing:-.02em}
+.rh-l span{color:var(--ink-3);letter-spacing:.16em;font-size:7.6px}
+.rh-c{color:var(--ink-2)}
+.rh-r{display:flex;align-items:baseline;gap:6px;font:600 10px/1 var(--f-sans)}
+.rh-r .no{font:italic 900 22px/.8 var(--f-disp);color:var(--cobalt)}
+.rh-r i{font:500 8px/1 var(--f-mono);letter-spacing:.14em;color:var(--ink-3);font-style:normal}
+.slug{margin-top:8px!important;display:flex;justify-content:space-between;align-items:center;height:14px;padding-top:4px;border-top:.6px solid var(--ink);font:500 7.3px/1 var(--f-mono);letter-spacing:.14em;color:var(--ink-3)}
+.cbar{display:flex}.cbar i{display:block;width:13px;height:6px}
+.cbar i:nth-child(1){background:var(--cobalt)}.cbar i:nth-child(2){background:var(--sand)}.cbar i:nth-child(3){background:var(--ink)}.cbar i:nth-child(4){background:var(--paper);box-shadow:inset 0 0 0 .6px var(--ink)}.cbar i:nth-child(5){background:var(--crimson)}
+
+/* 타이포그래피 */
+.kicker{font:600 9.2px/1.2 var(--f-mono);letter-spacing:.16em;color:var(--cobalt);text-transform:uppercase}
+.kicker::before{content:"■ ";color:var(--sand)}
+.hed{font-family:var(--f-serif);font-weight:900;letter-spacing:-.035em;line-height:1.13;color:var(--ink)}
+.dek{font:400 12.2px/1.58 var(--f-serif);color:var(--ink-2);word-break:keep-all}
+.by{font:500 8.2px/1.4 var(--f-mono);letter-spacing:.09em;color:var(--ink-3);text-transform:uppercase;margin-top:5px}
+.txt{font:400 10.3px/1.66 var(--f-serif);text-align:justify;word-break:normal;line-break:strict;overflow-wrap:break-word;color:#1d1c19}
+.txt p{text-indent:1em;margin:0 0 .45em}
+.txt p:first-child,.txt .noind{text-indent:0}
+.txt b,.txt strong{font-weight:700;color:var(--ink)}
+.txt.drop>p:first-child::first-letter{float:left;font:900 34px/1 var(--f-serif);color:var(--cobalt);margin:3px 6px 0 0;padding:0}
+.cols-2{column-count:2;column-gap:16px;column-rule:.6px solid var(--hair)}
+.cols-3{column-count:3;column-gap:14px;column-rule:.6px solid var(--hair)}
+.sec-h{font:900 15px/1.25 var(--f-serif);letter-spacing:-.03em;padding-bottom:6px;margin-bottom:8px;border-bottom:1px solid var(--ink)}
+.sec-h small{font:600 8px/1 var(--f-mono);letter-spacing:.16em;color:var(--cobalt);margin-left:6px;vertical-align:2px}
+.cap{font:400 8.4px/1.5 var(--f-sans);color:var(--ink-2);word-break:keep-all}
+.cap b{font:600 7.8px/1 var(--f-mono);letter-spacing:.12em;color:var(--cobalt);margin-right:4px}
+.credit{font:400 6.8px/1.3 var(--f-mono);letter-spacing:.04em;color:var(--ink-3)}
+.pull{font:700 15px/1.45 var(--f-serif);letter-spacing:-.02em;color:var(--cobalt);border-top:3px solid var(--cobalt);border-bottom:1px solid var(--cobalt);padding:8px 0}
+.box{border:1.2px solid var(--ink);background:rgba(246,243,236,.86);position:relative}
+.box-h{display:flex;justify-content:space-between;align-items:center;background:var(--ink);color:var(--paper);font:600 8.8px/1 var(--f-mono);letter-spacing:.16em;padding:6px 9px}
+.box-h.cb{background:var(--cobalt)}
+.box-b{padding:8px 10px}
+
+/* 사진 프레임 */
+.ph{position:relative;overflow:hidden;background:#d8cfbf}
+.ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.86) contrast(1.05) sepia(.07)}
+.ph>.fb-svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ph-tag{position:absolute;left:8px;top:8px;z-index:3;background:var(--paper);color:var(--ink);font:600 7.6px/1 var(--f-mono);letter-spacing:.14em;padding:4px 6px}
+.ph-cap{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:26px 12px 9px;background:linear-gradient(180deg,rgba(22,22,22,0),rgba(22,22,22,.78));color:#f4efe5;font:400 9px/1.5 var(--f-sans)}
+.ph-cap b{font:600 8px/1 var(--f-mono);letter-spacing:.14em;color:var(--sand);margin-right:6px}
+.ph-credit{position:absolute;right:5px;top:50%;z-index:3;transform-origin:100% 50%;transform:translate(0,-50%) rotate(-90deg) translateY(-100%);color:rgba(255,255,255,.85);font:400 6.6px/1 var(--f-mono);letter-spacing:.06em;white-space:nowrap;text-shadow:0 0 3px rgba(0,0,0,.6)}
+.r-4-5{aspect-ratio:4/5}.r-3-4{aspect-ratio:3/4}.r-1-2{aspect-ratio:1/2}.r-4-3{aspect-ratio:4/3}.r-1-1{aspect-ratio:1/1}.r-3-5{aspect-ratio:3/5}.r-2-3{aspect-ratio:2/3}.r-239{aspect-ratio:2.39/1}.r-16-9{aspect-ratio:16/9}
+
+/* 표 */
+.tbl{width:100%;border-collapse:collapse;font:400 9px/1.45 var(--f-sans);word-break:keep-all}
+.tbl th{font:600 8px/1.25 var(--f-mono);letter-spacing:.1em;text-align:left;padding:6px 7px;background:var(--cobalt);color:#fff;vertical-align:bottom}
+.tbl th small{display:block;font:500 7.2px/1.2 var(--f-sans);letter-spacing:0;color:#cfd8e4;margin-top:2px}
+.tbl td{padding:5.5px 7px;border-bottom:.6px solid var(--hair);vertical-align:top}
+.tbl tbody tr:nth-child(even) td{background:var(--sand-tint)}
+.tbl td:first-child{font-weight:700;color:var(--ink);white-space:nowrap}
+.tbl td:first-child small{display:block;font:500 7px/1.2 var(--f-mono);letter-spacing:.1em;color:var(--cobalt);margin-top:2px}
+.tbl-note{font:400 7.6px/1.4 var(--f-sans);color:var(--ink-3);margin-top:5px}
+.dots{letter-spacing:1px;color:var(--cobalt);font-size:9px}
+
+/* ───── 01 표지 ───── */
+.mast-top{display:flex;justify-content:space-between;font:500 7.6px/1 var(--f-mono);letter-spacing:.22em;color:var(--ink-3);padding-bottom:6px;border-bottom:.6px solid var(--ink)}
+.mast-grid{display:grid;grid-template-columns:158px 1fr 158px;align-items:center;gap:14px;padding:10px 0}
+.ear{border:1px solid var(--ink);padding:7px 8px;font:400 8.4px/1.5 var(--f-sans);height:96px;overflow:hidden;background:rgba(246,243,236,.8)}
+.ear b{display:block;font:600 7.8px/1.2 var(--f-mono);letter-spacing:.14em;color:var(--cobalt);border-bottom:.6px solid var(--ink);padding-bottom:4px;margin-bottom:4px}
+.ear .row{display:flex;justify-content:space-between;gap:6px}
+.ear .row span:last-child{font-family:var(--f-mono);font-size:7.8px;color:var(--ink)}
+.mast-title{display:flex;align-items:center;justify-content:center;gap:12px}
+.mast-logo{width:72px;height:72px;flex:none;display:block}
+.mast-ko{font:900 57px/1 var(--f-serif);letter-spacing:-.06em;white-space:nowrap}
+.mast-en{font:700 10.2px/1 var(--f-disp);letter-spacing:.2em;margin-top:9px;text-align:center;white-space:nowrap}
+.dateline{border-top:3px double var(--ink);border-bottom:3px double var(--ink);padding:6px 2px;font:700 10.2px/1.2 var(--f-sans);letter-spacing:.05em;text-align:center;word-spacing:.08em}
+.mast>*+*{margin-top:0}
+.lead{display:grid;grid-template-columns:1fr 286px;gap:22px;align-items:end;padding-bottom:12px;border-bottom:1px solid var(--ink)}
+.lead .hed{font-size:39px;margin-top:6px}
+.p1-main{display:grid;grid-template-columns:440px 1fr;gap:18px;height:550px}
+.p1-right{display:flex;flex-direction:column;gap:10px;min-height:0}
+.brief{flex:1;display:flex;flex-direction:column;min-height:0}
+.brief-list{flex:1;display:flex;flex-direction:column}
+.brief-list li{flex:1;display:grid;grid-template-columns:42px 1fr 34px;gap:8px;align-items:center;padding:6px 10px;border-bottom:.6px solid var(--hair);cursor:pointer;transition:background .2s}
+.brief-list li:last-child{border-bottom:0}
+.brief-list li:hover{background:var(--cobalt-tint)}
+.brief-list .bn{font:italic 900 28px/1 var(--f-disp);color:var(--cobalt)}
+.brief-list b{display:block;font:700 12px/1.25 var(--f-serif)}
+.brief-list p{font:400 8.9px/1.5 var(--f-sans);color:var(--ink-2);margin-top:2px;word-break:keep-all}
+.brief-list .bp{font:600 7.6px/1 var(--f-mono);letter-spacing:.1em;color:var(--ink-3);text-align:right}
+.kw{display:flex;flex-wrap:wrap;gap:5px;align-items:center;font:500 9px/1 var(--f-sans)}
+.kw b{font:600 7.8px/1 var(--f-mono);letter-spacing:.14em;color:var(--cobalt);margin-right:2px}
+.kw span{border:1px solid var(--ink);padding:4px 6px;background:var(--paper)}
+.kw span:nth-child(3n){background:var(--sand-soft)}
+.howto{border-left:4px solid var(--sand);padding:6px 9px;font:400 8.8px/1.55 var(--f-sans);background:var(--sand-tint)}
+.howto b{font:600 7.8px/1 var(--f-mono);letter-spacing:.12em;color:var(--cobalt);display:block;margin-bottom:3px}
+.p1-foot{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:0;border-top:3px double var(--ink);padding-top:10px}
+.p1-foot>section{padding:0 12px;border-left:.6px solid var(--hair);min-height:0;overflow:hidden}
+.p1-foot>section:first-child{padding-left:0;border-left:0}
+.p1-foot>section:last-child{padding-right:0}
+.desk-h{font:600 8px/1.3 var(--f-mono);letter-spacing:.14em;color:var(--paper);background:var(--cobalt);padding:5px 7px;margin-bottom:7px}
+.desk-h span{display:block;font:700 11px/1.3 var(--f-serif);letter-spacing:-.01em;margin-top:2px}
+.p1-foot section:nth-child(3) .desk-h{background:var(--ink)}
+.p1-foot section:nth-child(4) .desk-h{background:var(--sand);color:var(--ink)}
+
+/* ───── 공통 헤드라인 행 ───── */
+.headrow{display:grid;grid-template-columns:1fr 318px;gap:22px;align-items:end;padding-bottom:11px;border-bottom:1px solid var(--ink)}
+.headrow .hed{font-size:30px;margin-top:5px}
+
+/* ───── 02 한국·살롱 ───── */
+.p2-a{display:grid;grid-template-columns:300px 1fr 140px;gap:16px;height:400px}
+.p2-portrait{display:flex;flex-direction:column;gap:7px;min-height:0}
+.p2-portrait .ph{width:140px;height:280px;flex:none;background:var(--sand-soft)}
+.mini{border:1px solid var(--ink);flex:1;min-height:0;overflow:hidden;font:400 8.3px/1.45 var(--f-sans)}
+.mini dt{font:700 9px/1.2 var(--f-serif);color:var(--cobalt);margin-top:4px}
+.mini dd{color:var(--ink-2)}
+.p2-b .tbl td{font-size:8.8px}
+.p2-c{display:grid;grid-template-columns:1fr 282px;gap:14px}
+.proto{display:flex;flex-direction:column;min-height:0}
+.steps{flex:1;display:grid;grid-template-columns:repeat(3,1fr);min-height:0}
+.step{padding:9px 10px;border-left:.6px solid var(--hair);display:flex;flex-direction:column;min-height:0}
+.step:first-child{border-left:0}
+.step .sn{font:italic 900 30px/1 var(--f-disp);color:var(--sand)}
+.step .st{font:900 13px/1.3 var(--f-serif);margin-top:2px}
+.step .st small{display:block;font:600 7.6px/1.3 var(--f-mono);letter-spacing:.14em;color:var(--cobalt);margin-top:2px}
+.step .sd{font:400 8.6px/1.5 var(--f-sans);color:var(--ink-2);margin:6px 0 4px;padding-bottom:6px;border-bottom:.6px dashed var(--hair)}
+.step ul{font:400 9.2px/1.6 var(--f-sans)}
+.step li{padding-left:10px;position:relative;margin-bottom:3px}
+.step li::before{content:"";position:absolute;left:0;top:6px;width:4px;height:4px;background:var(--cobalt)}
+.step .key{margin-top:auto;font:500 7.8px/1.4 var(--f-mono);letter-spacing:.04em;color:var(--cobalt);border-top:1px solid var(--ink);padding-top:5px}
+.qa{display:flex;flex-direction:column;min-height:0}
+.qa .ph{height:150px;flex:none}
+.qa-list{flex:1;min-height:0;padding:8px 10px;font:400 8.7px/1.55 var(--f-sans)}
+.qa-list dt{font:700 9.4px/1.4 var(--f-serif);margin-top:6px}
+.qa-list dt:first-child{margin-top:0}
+.qa-list dt::before{content:"Q. ";color:var(--cobalt);font-family:var(--f-disp)}
+.qa-list dd{color:var(--ink-2);padding-left:14px;position:relative}
+.qa-list dd::before{content:"A.";position:absolute;left:0;color:var(--sand);font:700 9px var(--f-disp)}
+
+/* ───── 03 한국·피부 ───── */
+.p3-a{display:grid;grid-template-columns:520px 1fr;gap:18px;height:390px}
+.p3-a .ph{height:390px}
+.loupe{position:absolute;width:196px;height:196px;right:20px;bottom:20px;z-index:4;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
+.p3-c{display:grid;grid-template-columns:1fr 1fr 210px;gap:12px}
+.routine{display:flex;flex-direction:column;min-height:0}
+.routine ol{flex:1;display:flex;flex-direction:column;counter-reset:r;min-height:0}
+.routine li{flex:1;display:grid;grid-template-columns:30px 1fr;gap:8px;align-items:center;padding:4px 10px;border-bottom:.6px solid var(--hair);font:400 9.2px/1.5 var(--f-sans)}
+.routine li:last-child{border-bottom:0}
+.routine li::before{counter-increment:r;content:"0" counter(r);font:italic 900 19px/1 var(--f-disp);color:var(--cobalt)}
+.routine li b{display:block;font:700 11px/1.35 var(--f-serif);margin-bottom:1px}
+.routine .box-h .ico{display:inline-block;width:12px;height:12px;vertical-align:-2px;margin-right:5px}
+.routine.pm .box-h{background:var(--cobalt)}
+.routine.pm li::before{color:var(--sand)}
+.gloss3{display:flex;flex-direction:column;gap:8px;min-height:0}
+.gloss3 dl{flex:1;font:400 8.6px/1.5 var(--f-sans)}
+.gloss3 dt{font:700 10.5px/1.3 var(--f-serif);color:var(--ink);margin-top:7px;padding-top:6px;border-top:.6px solid var(--hair)}
+.gloss3 dt:first-child{margin-top:0;border-top:0;padding-top:0}
+.gloss3 dt small{display:block;font:600 7.4px/1.2 var(--f-mono);letter-spacing:.12em;color:var(--cobalt)}
+.gloss3 dd{color:var(--ink-2)}
+.warn{border:1px solid var(--crimson);color:#5a1a22;padding:7px 9px;font:400 8.2px/1.5 var(--f-sans);background:rgba(179,18,42,.05)}
+.warn b{color:var(--crimson);font-family:var(--f-mono);letter-spacing:.1em;font-size:7.6px;display:block;margin-bottom:2px}
+
+/* ───── 04·05 양면 대비 ───── */
+.duo{display:grid;grid-template-columns:1fr 26px 1fr;height:650px}
+.duo>.side:first-child .city-lab{padding-right:18px}.duo>.side:last-child .city-lab{padding-left:18px}
+#p05 .duo{height:600px}
+.duo>.side{display:flex;flex-direction:column;min-height:0}
+.duo>.side>*+*{margin-top:9px}
+.vs{position:relative}
+.vs::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px solid var(--ink)}
+.vs span{position:absolute;left:50%;top:7px;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:center;font:italic 700 13px/1 var(--f-disp)}
+.side>.fill{flex:1 1 auto;min-height:0}
+.city-lab{display:flex;justify-content:space-between;align-items:baseline;font:600 8.6px/1 var(--f-mono);letter-spacing:.14em;border-bottom:1px solid var(--ink);padding-bottom:5px}
+.city-lab span:last-child{color:var(--cobalt)}
+.side .hed{font-size:21px;line-height:1.25}
+.side .hed small{display:block;font:600 8px/1.3 var(--f-mono);letter-spacing:.14em;color:var(--cobalt);margin-bottom:3px}
+.tyo-top{display:grid;grid-template-columns:290px 1fr;gap:12px}
+.tyo-top .ph{width:290px;height:290px}
+.tyo-aside{display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-height:0}
+.sha-mid{display:grid;grid-template-columns:222px 1fr;gap:12px}
+.sha-mid .ph{width:222px;height:370px}
+.p4-gloss{display:flex;flex-direction:column}
+.gl{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;border-top:1px solid var(--ink);min-height:0}
+.gl>div{padding:8px 10px 6px;border-bottom:.6px solid var(--hair);border-left:.6px solid var(--hair);font:400 9.2px/1.55 var(--f-sans);color:var(--ink-2);overflow:hidden}
+.gl>div:nth-child(3n+1){border-left:0;padding-left:0}
+.gl b{font:700 12.5px/1.3 var(--f-serif);color:var(--ink)}
+.gl em{font-style:normal;font-family:var(--f-serif);color:var(--cobalt);margin-left:5px}
+.gl i{font:500 7.4px/1 var(--f-mono);letter-spacing:.06em;color:var(--ink-3);margin-left:5px;font-style:normal}
+.gl .tag{float:right;font:600 7px/1 var(--f-mono);letter-spacing:.1em;padding:2px 4px;background:var(--ink);color:var(--paper);margin-top:1px}
+.gl .tag.cn{background:var(--crimson)}.gl .tag.kr{background:var(--cobalt)}
+.gl p{margin-top:3px;word-break:keep-all;font-size:9.6px;line-height:1.6}
+
+.film{position:relative;background:#141413;padding:19px 9px 21px}
+.film::before,.film::after{content:"";position:absolute;left:8px;right:8px;height:7px;background:repeating-linear-gradient(90deg,transparent 0 4px,#e9e2d2 4px 10px,transparent 10px 15px);border-radius:1px;opacity:.9}
+.film::before{top:6px}.film::after{bottom:6px}
+.film-frames{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.film .ph{aspect-ratio:2/3;background:#2a2a28}
+.film-edge{position:absolute;left:12px;right:12px;bottom:-1px;display:flex;justify-content:space-between;font:600 6.2px/1 var(--f-mono);letter-spacing:.18em;color:#e2b04a;pointer-events:none}
+.film-edge.top{top:-1px;bottom:auto}
+.dmat{background:#efe8da;padding:16px;box-shadow:inset 0 0 0 1px var(--ink),inset 0 0 0 6px #efe8da,inset 0 0 0 7px rgba(22,22,22,.35)}
+.dmat-in{padding:7px;background:var(--sand-soft);box-shadow:inset 1px 1px 0 rgba(255,255,255,.7),inset -1px -1px 0 rgba(0,0,0,.25),0 0 0 1px rgba(22,22,22,.55)}
+.dmat .ph{box-shadow:inset 0 0 0 1px rgba(0,0,0,.4)}
+.dmat-cap{display:flex;justify-content:space-between;font:500 7px/1 var(--f-mono);letter-spacing:.12em;color:var(--ink-2);margin-top:8px}
+.minibox{border:1px solid var(--ink);padding:6px 9px;font:400 8.6px/1.5 var(--f-sans);background:var(--cobalt-tint);break-inside:avoid;margin:2px 0 6px}
+.minibox b{display:block;font:600 7.6px/1.3 var(--f-mono);letter-spacing:.12em;color:var(--cobalt);margin-bottom:2px}
+.pal-wrap{display:flex;flex-direction:column}
+.pal{display:grid;grid-template-columns:84px repeat(6,1fr);gap:7px;flex:1;min-height:0}
+.pal+.pal{margin-top:8px}
+.pal-h{display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--ink);padding-right:8px}
+.pal-h b{font:900 15px/1.1 var(--f-serif)}
+.pal-h span{font:600 7.4px/1.3 var(--f-mono);letter-spacing:.12em;color:var(--cobalt);margin-top:3px}
+.sw{border:1px solid var(--ink);display:flex;flex-direction:column;background:var(--paper);min-height:0;overflow:hidden}
+.sw i{display:block;flex:1;min-height:40px;background:var(--c);border-bottom:1px solid var(--ink)}
+.sw b{font:700 8.6px/1.3 var(--f-sans);padding:4px 6px 0}
+.sw code{font:500 7.2px/1.3 var(--f-mono);padding:1px 6px;color:var(--ink-3)}
+.sw span{font:400 7.8px/1.35 var(--f-sans);padding:1px 6px 5px;color:var(--ink-2);word-break:keep-all}
+
+/* ───── 06 5개국 비교 ───── */
+.mx td{font-size:8.7px}
+.mx td:first-child{width:86px}
+.mx th:not(:first-child){width:150px}
+.mx th b{font:italic 700 12px/1 var(--f-disp);color:var(--sand);margin-right:4px}
+.colon{display:flex;align-items:flex-end;gap:10px;height:360px}
+.col{display:flex;flex-direction:column;height:100%;min-width:0}
+.col-meta{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:3px;padding:6px 0 7px;border-top:1px solid var(--ink);font:500 7.4px/1.4 var(--f-mono);letter-spacing:.06em;color:var(--ink-2);overflow:hidden}
+.col-meta b{font:italic 900 22px/1 var(--f-disp);color:var(--cobalt);letter-spacing:0}
+.col-meta span{font:400 8.4px/1.45 var(--f-sans);letter-spacing:0;color:var(--ink-2);word-break:keep-all}
+.col .ph{flex:none}
+.col .ph-tag{background:var(--ink);color:var(--paper)}
+.ind{display:flex;flex-direction:column}
+.ind-grid{flex:1;display:grid;grid-template-columns:84px 1fr 1fr 1fr 176px;column-gap:14px;min-height:0;align-content:stretch}
+.ind-grid>.h{font:600 7.6px/1.3 var(--f-mono);letter-spacing:.1em;color:var(--ink-2);padding:6px 0 5px;border-bottom:1px solid var(--ink);align-self:end}
+.ind-grid>.h small{display:block;font:400 7px/1.3 var(--f-sans);letter-spacing:0;color:var(--ink-3)}
+.ind-grid>.c{display:flex;flex-direction:column;justify-content:center;border-bottom:.6px solid var(--hair);padding:5px 0;min-height:0}
+.ind-city b{font:900 12px/1.1 var(--f-serif)}
+.ind-city span{font:600 7.4px/1.2 var(--f-mono);letter-spacing:.12em;color:var(--cobalt)}
+.bar{position:relative;height:11px;background:rgba(22,22,22,.06)}
+.bar i{position:absolute;top:0;bottom:0;background:var(--cobalt)}
+.bar i.pos{background:var(--sand);border-radius:0 3px 3px 0}
+.bar i.neg{border-radius:3px 0 0 3px}
+.bar i.mag{left:0;border-radius:0 3px 3px 0}
+.bar .zero{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--ink)}
+.bar .tick{position:absolute;top:-2px;bottom:-2px;width:0;border-left:1px dashed rgba(22,22,22,.45)}
+.val{display:flex;justify-content:space-between;font:600 8.6px/1.2 var(--f-mono);margin-top:3px;color:var(--ink)}
+.val small{font:400 7.4px/1.2 var(--f-sans);color:var(--ink-3)}
+.ind-rx{font:400 8.5px/1.45 var(--f-sans);color:var(--ink-2);word-break:keep-all}
+.ind-rx b{color:var(--ink);font-weight:700}
+.scale{display:flex;justify-content:space-between;font:400 6.8px/1 var(--f-mono);color:var(--ink-3);margin-top:3px}
+
+/* ───── 07 판권지 ───── */
+.p7-pano .ph{height:350px}
+.notes{display:grid;grid-template-columns:repeat(5,1fr);border-top:3px double var(--ink);border-bottom:1px solid var(--ink);height:282px}
+.note{padding:8px 10px;border-left:.6px solid var(--hair);min-height:0;overflow:hidden;font:400 9.9px/1.68 var(--f-serif);color:var(--ink-2);word-break:normal;line-break:strict;text-align:justify}
+.note:first-child{border-left:0;padding-left:0}
+.note:last-child{padding-right:0}
+.note b{display:block;font:600 7.6px/1.2 var(--f-mono);letter-spacing:.12em;color:var(--cobalt);margin-bottom:6px;padding-bottom:5px;border-bottom:1px solid var(--ink)}
+.note b span{display:block;color:var(--ink-3);margin-top:3px;font-weight:500}
+.note strong{display:block;font:900 13.5px/1.3 var(--f-serif);color:var(--ink);margin-bottom:6px}
+.p7-foot{display:grid;grid-template-columns:318px 1fr;gap:16px}
+.next{display:flex;flex-direction:column;min-height:0;background:var(--cobalt);color:#eef1f5;padding:12px 14px}
+.next .kicker{color:var(--sand)}
+.next h3{font:900 22px/1.28 var(--f-serif);letter-spacing:-.03em;color:#fff;margin:8px 0 10px}
+.next ul{font:400 10px/1.6 var(--f-sans);flex:1}
+.next li{padding:7px 0 7px 14px;border-top:.6px solid rgba(255,255,255,.22);position:relative}
+.next li::before{content:"→";position:absolute;left:0;color:var(--sand)}
+.next .when{font:600 8px/1.4 var(--f-mono);letter-spacing:.12em;color:var(--sand);border-top:1px solid var(--sand);padding-top:6px}
+.colo{border:1.5px solid var(--ink);display:grid;grid-template-columns:112px 1fr;min-height:0;overflow:hidden}
+.colo-l{background:var(--ink);color:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:12px 8px}
+.colo-l svg.logo{width:84px;height:84px;background:var(--paper)}
+.colo-l .code{font:600 8.6px/1.3 var(--f-mono);letter-spacing:.14em;text-align:center}
+.colo-l .barcode{width:92px;height:44px;display:block}
+.colo-l small{font:400 6.8px/1.3 var(--f-mono);letter-spacing:.1em;color:#bdb6a8;text-align:center}
+.colo-r{padding:10px 13px;display:flex;flex-direction:column;min-height:0;font:400 9.2px/1.62 var(--f-sans)}
+.colo-r h4{font:900 15px/1.2 var(--f-serif);border-bottom:1px solid var(--ink);padding-bottom:5px;margin-bottom:5px}
+.colo-r h4 small{font:600 7.4px/1 var(--f-mono);letter-spacing:.14em;color:var(--cobalt);margin-left:5px}
+.colo-dl{display:grid;grid-template-columns:74px 1fr;column-gap:8px;row-gap:1px}
+.colo-dl dt{font:600 8px/1.95 var(--f-mono);letter-spacing:.06em;color:var(--cobalt)}
+.colo-dl dd{color:var(--ink)}
+.credits{margin-top:8px;padding-top:7px;border-top:.6px solid var(--hair);font:400 7.6px/1.55 var(--f-mono);color:var(--ink-2);flex:1;min-height:0}
+.credits b{font-weight:600;color:var(--ink)}
+.stmt{margin-top:6px;font:400 8.2px/1.5 var(--f-sans);color:var(--ink-3);border-top:.6px solid var(--hair);padding-top:5px}
+
+/* ───────── 하단 도크: 배너 + 도로 ───────── */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:35;background:rgba(246,243,236,.96);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:3px double var(--ink);padding-bottom:env(safe-area-inset-bottom)}
+.adbar{position:relative;display:flex;align-items:center;gap:10px;height:46px;padding:0 14px;max-width:1480px;margin:0 auto;border-bottom:1px solid var(--ink);overflow:hidden}
+.adbar.is-empty{display:none}
+.ad-chip{flex:none;font:600 8.4px/1 var(--f-mono);letter-spacing:.16em;background:var(--ink);color:var(--paper);padding:5px 7px}
+.ad-body{flex:1;min-width:0;display:flex;align-items:center;gap:10px;border:0;background:transparent;padding:6px 0;text-align:left}
+.ad-body:hover .ad-brand{text-decoration:underline;text-underline-offset:3px}
+.ad-lang{flex:none;font:600 9px/1 var(--f-mono);letter-spacing:.08em;color:var(--cobalt);border:1px solid var(--cobalt);padding:4px 6px;white-space:nowrap}
+.ad-brand{flex:none;font:900 14px/1.1 var(--f-serif);letter-spacing:-.01em;white-space:nowrap}
+.ad-copy{flex:1;min-width:0;font:400 12px/1.3 var(--f-serif);color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ad-look{flex:none;font:600 8.4px/1 var(--f-mono);letter-spacing:.14em;color:var(--ink-3)}
+.adbar.swap .ad-body{animation:adIn .7s var(--ease)}
+@keyframes adIn{from{transform:translateY(60%);opacity:0}to{transform:none;opacity:1}}
+.ad-prog{flex:none;width:64px;height:3px;background:var(--hair);overflow:hidden}
+.ad-prog i{display:block;height:100%;background:var(--cobalt);transform-origin:0 50%;transform:scaleX(0)}
+.ad-count{flex:none;font:500 9px/1 var(--f-mono);color:var(--ink-3);min-width:24px;text-align:center}
+.ad-next{flex:none;border:1px solid var(--ink);background:var(--paper);padding:6px 9px;font:600 9.5px/1 var(--f-mono);letter-spacing:.1em;white-space:nowrap}
+.ad-next:hover{background:var(--ink);color:var(--paper)}
+.road{position:relative;height:76px;max-width:1480px;margin:0 auto;overflow:hidden}
+.road-sky{position:absolute;left:0;right:0;top:0;height:46px;background:linear-gradient(180deg,rgba(200,169,126,0),rgba(200,169,126,.18))}
+.horizon{position:absolute;left:0;right:0;top:45px;border-top:1px solid var(--ink)}
+.asphalt{position:absolute;left:0;right:0;top:50px;height:22px;background:#2a2826;box-shadow:inset 0 2px 0 rgba(255,255,255,.08),inset 0 -2px 0 rgba(0,0,0,.3)}
+.asphalt::before{content:"";position:absolute;left:0;right:0;top:10px;height:2px;background:repeating-linear-gradient(90deg,var(--sand) 0 18px,transparent 18px 34px);opacity:.9}
+.curb{position:absolute;left:0;right:0;top:72px;height:4px;background:repeating-linear-gradient(90deg,var(--paper) 0 10px,var(--ink) 10px 20px)}
+.ms{position:absolute;top:2px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;pointer-events:none;transition:color .4s}
+.ms svg{width:62px;height:30px;color:var(--ink);opacity:.42;transition:opacity .4s,color .4s;display:block}
+.ms b{font:600 8px/1 var(--f-mono);letter-spacing:.12em;background:var(--paper);border:1px solid var(--ink);padding:2px 4px;margin-top:-1px;white-space:nowrap;transition:background .4s,color .4s}
+.ms b small{font-weight:400;color:var(--ink-3);margin-left:3px;font-size:7.4px}
+.ms.is-on svg{opacity:.95;color:var(--cobalt)}
+.ms.is-on b{background:var(--cobalt);color:#fff;border-color:var(--cobalt)}
+.ms.is-on b small{color:var(--sand)}
+.car{position:absolute;left:0;top:13px;width:138px;height:62px;z-index:3;cursor:pointer;will-change:transform;border:0;background:transparent;padding:0}
+.car-hop{width:100%;height:100%}
+.car.hop .car-hop{animation:hop .5s var(--ease)}
+@keyframes hop{0%{transform:none}30%{transform:translateY(-7px) rotate(-2deg)}60%{transform:translateY(1px)}100%{transform:none}}
+.car-flip{width:100%;height:100%;transition:transform .42s var(--ease)}
+.car.is-left .car-flip{transform:scaleX(-1)}
+.car svg{width:100%;height:100%;display:block;overflow:visible}
+.bubble{position:absolute;left:50%;bottom:100%;margin-bottom:-6px;transform:translateX(-50%) scale(.6);opacity:0;background:var(--paper);border:1.5px solid var(--ink);padding:4px 8px;font:900 12px/1 var(--f-serif);white-space:nowrap;pointer-events:none;z-index:4}
+.bubble::after{content:"";position:absolute;left:50%;bottom:-6px;width:9px;height:9px;background:var(--paper);border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);transform:translateX(-50%) rotate(45deg)}
+.bubble.show{animation:bub 1.5s var(--ease) forwards}
+@keyframes bub{0%{opacity:0;transform:translateX(-50%) translateY(8px) scale(.6)}14%{opacity:1;transform:translateX(-50%) translateY(0) scale(1.06)}24%{transform:translateX(-50%) scale(1)}78%{opacity:1}100%{opacity:0;transform:translateX(-50%) translateY(-6px) scale(.96)}}
+.road .bubble{bottom:auto;top:-2px}
+.puff{position:absolute;top:58px;width:9px;height:9px;border-radius:50%;background:rgba(120,114,104,.55);pointer-events:none;z-index:2;animation:puff .95s ease-out forwards}
+@keyframes puff{from{transform:translate(0,0) scale(.5);opacity:.8}to{transform:translate(var(--dx,-24px),-14px) scale(2.2);opacity:0}}
+.now{position:absolute;left:10px;bottom:6px;z-index:2;font:600 7.6px/1 var(--f-mono);letter-spacing:.14em;color:#d9d2c4;pointer-events:none}
+
+/* ───────── 베일 전환 ───────── */
+.veil{position:fixed;left:0;right:0;top:var(--hdr-h);bottom:var(--dock-h);z-index:30;pointer-events:none;visibility:hidden;overflow:hidden}
+.veil.on{visibility:visible}
+.veil .vl{position:absolute;inset:0;transform:translate3d(105%,0,0);will-change:transform}
+.veil .v1{background:var(--sand)}
+.veil .v2{background:var(--cobalt)}
+.veil .v3{background:var(--paper);background-image:var(--noise);display:flex;align-items:center;justify-content:center}
+.veil-in{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.veil-in .vno{font:italic 900 clamp(70px,14vw,170px)/.9 var(--f-disp);color:var(--cobalt)}
+.veil-in .vtt{font:900 clamp(22px,3.4vw,38px)/1.1 var(--f-serif);letter-spacing:-.03em}
+.veil-in .vcity{font:600 11px/1 var(--f-mono);letter-spacing:.3em;color:var(--ink-3);border-top:1px solid var(--ink);padding-top:9px}
+
+/* ───────── 룩북 모달 ───────── */
+.modal{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal[hidden]{display:none}
+.modal-back{position:absolute;inset:0;background:rgba(22,22,22,.55);opacity:0;transition:opacity .35s}
+.modal.show .modal-back{opacity:1}
+.modal-card{position:relative;width:min(860px,100%);max-height:calc(100vh - 32px);overflow:auto;background:var(--paper);border:1.5px solid var(--ink);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);transform:translateY(24px);opacity:0;transition:transform .6s var(--ease),opacity .4s}
+.modal.show .modal-card{transform:none;opacity:1}
+.modal-x{position:absolute;right:8px;top:8px;z-index:2;width:34px;height:34px;border:1px solid var(--ink);background:var(--paper);font:400 20px/1 var(--f-sans)}
+.modal-x:hover{background:var(--ink);color:var(--paper)}
+.lb-art{min-height:340px;background:var(--sand-soft);border-right:1.5px solid var(--ink)}
+.lb-art svg{width:100%;height:100%;display:block}
+.lb-info{padding:22px 22px 18px;display:flex;flex-direction:column;gap:10px}
+.lb-info h3{font:900 25px/1.2 var(--f-serif);letter-spacing:-.03em;padding-right:34px}
+.lb-copy{font:400 14px/1.6 var(--f-serif);color:var(--ink-2)}
+.lb-desc{font:400 12.5px/1.65 var(--f-sans);color:var(--ink-2)}
+.lb-looks{border-top:1px solid var(--ink)}
+.lb-looks li{display:grid;grid-template-columns:62px 1fr;gap:8px;padding:8px 0;border-bottom:.6px solid var(--hair);font:400 12.5px/1.5 var(--f-sans)}
+.lb-looks li span{font:600 9.5px/1.6 var(--f-mono);letter-spacing:.12em;color:var(--cobalt)}
+.lb-note{font:400 10.5px/1.5 var(--f-mono);color:var(--ink-3)}
+.lb-nav{display:flex;gap:8px;margin-top:auto}
+.lb-nav button{flex:1;border:1px solid var(--ink);background:var(--paper);padding:9px;font:600 10.5px/1 var(--f-mono);letter-spacing:.08em}
+.lb-nav button:hover{background:var(--ink);color:var(--paper)}
+html.modal-open{overflow:hidden}
+
+/* ───────── 반응형 ───────── */
+@media (max-width:760px){
+  .tb-row{padding:6px 10px;gap:8px}
+  .brand-txt small{display:none}
+  .brand-txt b{font-size:15px}
+  .brand-logo{width:30px;height:30px}
+  .modes button{padding:7px 8px;font-size:11.5px}
+  .modes .ml{display:none}
+  .snd{padding:6px 8px}.snd span{display:none}
+  .navbar button{padding:9px 11px;font-size:12px}
+  .pg-counter{display:none}
+  .stage{padding:14px 8px calc(var(--dock-h) + 22px)}
+  .stage[data-mode="spread"]{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 12px}
+  .adbar{height:50px;gap:7px;padding:0 8px}
+  .ad-chip,.ad-prog,.ad-count{display:none}
+  .ad-body{flex-wrap:wrap;gap:2px 7px;align-content:center}
+  .ad-lang{padding:2px 4px;font-size:8px}
+  .ad-brand{font-size:12.5px;max-width:calc(100% - 70px);overflow:hidden;text-overflow:ellipsis}
+  .ad-copy{flex-basis:100%;font-size:10.5px}
+  .ad-look{display:none}
+  .ad-next{padding:6px 7px;font-size:9px}
+  .road{height:66px}
+  .ms svg{width:44px;height:22px}
+  .ms b small{display:none}
+  .road-sky{height:36px}.horizon{top:35px}.asphalt{top:40px}.curb{top:62px}
+  .car{width:108px;height:49px;top:13px}
+  .puff{top:49px}
+  .now{display:none}
+  .modal-card{grid-template-columns:1fr}
+  .lb-art{min-height:220px;max-height:260px;border-right:0;border-bottom:1.5px solid var(--ink)}
+}
+@media (prefers-reduced-motion:reduce){
+  .adbar.swap .ad-body,.bubble.show,.car.hop .car-hop{animation:none}
+  .bubble.show{opacity:1;transform:translateX(-50%)}
+}
+
+/* ───────── 7P 무가지 인쇄 ───────── */
+@page{size:A4 portrait;margin:6mm}
+@media print{
+  html,body{background:#fff!important}
+  body::before,.topbar,.dock,.veil,.modal,.stage-note,.side-arrow,.kbm-adminbar,.kbm-panel{display:none!important}
+  .stage{padding:0!important;margin:0!important;display:block!important;max-width:none!important}
+  .stage .frame{display:block!important;width:748px!important;height:1047px!important;aspect-ratio:auto!important;margin:0 auto!important;box-shadow:none!important;overflow:hidden!important;transform:none!important;break-after:page;page-break-after:always;break-inside:avoid}
+  .stage .frame:last-of-type{break-after:auto;page-break-after:auto}
+  .stage .frame::before{display:none!important}
+  .sheet{transform:scale(.83111)!important}
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+  <!-- 고정 브랜드 로고 · 01 SWISS COBALT -->
+  <symbol id="kbm-logo" viewBox="0 0 100 100">
+    <rect x="0" y="0" width="48" height="48" fill="#1E3A5F"/>
+    <text x="24" y="37.5" text-anchor="middle" font-family="Playfair Display, Noto Serif KR, Georgia, serif" font-weight="700" font-size="35" fill="#ffffff">K</text>
+    <rect x="52.5" y="0.5" width="47" height="47" fill="#F6F3EC" stroke="#161616" stroke-width="1"/>
+    <text x="76" y="29.5" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-weight="700" font-size="14" fill="#161616">B·M</text>
+    <rect x="0.5" y="52.5" width="47" height="47" fill="#F6F3EC" stroke="#161616" stroke-width="1"/>
+    <path d="M0.5 99.5 A47 47 0 0 1 47.5 52.5 L47.5 99.5Z" fill="#161616"/>
+    <rect x="52" y="52" width="48" height="48" fill="#C8A97E"/>
+    <text x="76" y="85.5" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-weight="700" font-size="25" fill="#161616">07</text>
+  </symbol>
+  <symbol id="reg" viewBox="0 0 12 12"><g fill="none" stroke="currentColor" stroke-width=".7"><circle cx="6" cy="6" r="3.4"/><path d="M6 0V12M0 6H12"/></g></symbol>
+  <symbol id="ic-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></g></symbol>
+  <symbol id="ic-moon" viewBox="0 0 24 24"><path fill="currentColor" d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5 8.6 8.6 0 1 0 20.5 14.6Z"/></symbol>
+
+  <!-- 도시 랜드마크 실루엣 (이미지 폴백 · 워터마크 · 이정표 공용) -->
+  <symbol id="lm-seoul" viewBox="0 0 400 300"><g fill="currentColor">
+    <path d="M110 236C160 176 214 152 252 152C292 152 336 178 392 236Z"/>
+    <rect x="247" y="64" width="9" height="92"/><path d="M233 66h37l-5-15h-27z"/><rect x="238" y="40" width="27" height="10" rx="3"/><rect x="250.2" y="4" width="3" height="37"/>
+    <path d="M0 246C38 241 78 230 104 207L176 207C202 230 242 241 282 246C262 246 248 248 238 252L44 252C34 248 18 246 0 246Z"/>
+    <rect x="54" y="252" width="176" height="48"/>
+    <path d="M206 262C238 256 268 246 290 226L352 226C374 246 396 256 400 257V268H206Z"/><rect x="226" y="268" width="174" height="32"/>
+    <g fill="#F6F3EC" opacity=".5"><rect x="74" y="262" width="20" height="26"/><rect x="104" y="262" width="20" height="26"/><rect x="160" y="262" width="20" height="26"/><rect x="190" y="262" width="20" height="26"/><rect x="250" y="274" width="16" height="20"/><rect x="300" y="274" width="16" height="20"/><rect x="350" y="274" width="16" height="20"/></g>
+    <g stroke="#F6F3EC" stroke-opacity=".45" stroke-width="2"><path d="M60 236V250M80 232V250M100 228V250M120 226V250M140 226V250M160 226V250M180 228V250M200 232V250M220 236V250"/></g>
+  </g></symbol>
+  <symbol id="lm-seongsu" viewBox="0 0 400 300"><g fill="currentColor">
+    <path d="M14 300V176L64 144V176L114 144V176L164 144V176L214 144V300Z"/>
+    <rect x="232" y="56" width="17" height="244"/><rect x="227" y="50" width="27" height="9"/>
+    <path d="M266 300V148H392V300Z"/>
+    <g fill="#F6F3EC" opacity=".55"><path d="M298 300V232A31 31 0 0 1 360 232V300Z"/><rect x="284" y="168" width="22" height="34"/><rect x="316" y="168" width="22" height="34"/><rect x="348" y="168" width="22" height="34"/><rect x="34" y="200" width="30" height="40"/><rect x="84" y="200" width="30" height="40"/><rect x="134" y="200" width="30" height="40"/><rect x="34" y="256" width="130" height="10"/></g>
+  </g></symbol>
+  <symbol id="lm-hangang" viewBox="0 0 400 300"><g fill="currentColor">
+    <rect x="0" y="150" width="26" height="54"/><rect x="30" y="124" width="22" height="80"/><path d="M60 204V78L80 64V204Z"/><rect x="86" y="132" width="20" height="72"/><rect x="110" y="110" width="26" height="94"/><rect x="140" y="146" width="22" height="58"/><rect x="166" y="96" width="18" height="108"/><rect x="188" y="128" width="30" height="76"/><rect x="222" y="150" width="20" height="54"/><path d="M248 204V40L256 26L264 40V204Z"/><rect x="270" y="120" width="26" height="84"/><rect x="300" y="138" width="22" height="66"/><rect x="326" y="104" width="24" height="100"/><rect x="354" y="140" width="46" height="64"/>
+    <rect x="0" y="206" width="400" height="9"/>
+    <path d="M0 252Q50 214 100 252Q150 214 200 252Q250 214 300 252Q350 214 400 252" fill="none" stroke="currentColor" stroke-width="5"/>
+    <g opacity=".45"><rect x="20" y="266" width="90" height="3"/><rect x="150" y="274" width="120" height="3"/><rect x="290" y="262" width="80" height="3"/><rect x="60" y="284" width="140" height="3"/></g>
+  </g></symbol>
+  <symbol id="lm-tokyo" viewBox="0 0 400 300"><g fill="currentColor">
+    <path d="M198 6h4l3 64h-10z"/><path d="M191 70h18l4 30h-26z"/><rect x="183" y="100" width="34" height="11"/>
+    <path d="M187 111h26l15 92h-56z"/><rect x="161" y="203" width="78" height="15"/>
+    <path d="M168 218h64l42 82h-31C233 272 219 258 200 258S167 272 157 300h-31z"/>
+    <g stroke="#F6F3EC" stroke-opacity=".5" stroke-width="2" fill="none"><path d="M190 120L210 150L184 180L216 200M210 120L190 150L216 180L184 200"/><path d="M176 226L196 256M224 226L204 256"/></g>
+    <rect x="0" y="232" width="110" height="68"/><rect x="18" y="206" width="40" height="26"/><rect x="300" y="226" width="100" height="74"/><rect x="330" y="196" width="36" height="30"/>
+  </g></symbol>
+  <symbol id="lm-shanghai" viewBox="0 0 400 300"><g fill="currentColor">
+    <rect x="160" y="6" width="4" height="40"/><circle cx="162" cy="52" r="8"/><rect x="157" y="58" width="10" height="34"/><circle cx="162" cy="104" r="19"/>
+    <rect x="154" y="121" width="16" height="56"/><path d="M144 126h5l-2 56h-5zM175 126h5l2 56h-5z"/><circle cx="162" cy="198" r="30"/>
+    <path d="M141 220L114 300h13l27-78zM183 220l27 80h-13l-27-78zM158 226h8v74h-8z"/>
+    <path d="M232 300V122h7V104h5V86h4V68h3l1-18 1 18h3V86h4V104h5V122h7V300Z"/>
+    <path d="M290 300L295 66C300 52 316 46 322 58L326 300Z"/>
+    <path d="M342 300L346 84L376 76L378 300Z"/><rect x="352" y="94" width="16" height="10" fill="#F6F3EC" opacity=".7"/>
+    <rect x="0" y="236" width="104" height="64"/><rect x="40" y="206" width="36" height="30"/><rect x="200" y="250" width="28" height="50"/><rect x="380" y="200" width="20" height="100"/>
+    <rect x="0" y="292" width="400" height="8"/>
+  </g></symbol>
+  <symbol id="lm-nyc" viewBox="0 0 400 300"><g fill="currentColor">
+    <path d="M168 300V140h8V112h6V92h6V72h4V52l2-44 2 44h4V72h6V92h6V112h6V140h8V300Z"/>
+    <path d="M270 300V136h40V300Z"/><path d="M272 136C272 114 308 114 308 136Z"/><path d="M279 118C279 100 301 100 301 118Z"/><path d="M285 102C285 88 295 88 295 102Z"/><path d="M289 90L290 44L291 90Z"/>
+    <g fill="#F6F3EC" opacity=".5"><path d="M276 132l-3-6 4-1zM304 132l3-6-4-1zM283 115l-2-6 4 0zM297 115l2-6-4 0z"/></g>
+    <rect x="0" y="210" width="58" height="90"/><rect x="62" y="176" width="44" height="124"/><rect x="110" y="196" width="50" height="104"/><rect x="228" y="186" width="36" height="114"/><rect x="318" y="168" width="38" height="132"/><rect x="360" y="214" width="40" height="86"/>
+    <path d="M22 210v-18h16v18zM18 192l12-10 12 10z"/><rect x="25" y="210" width="3" height="0"/>
+    <path d="M374 214v-14h12v14zM370 200l10-8 10 8z"/>
+  </g></symbol>
+  <symbol id="lm-paris" viewBox="0 0 400 300"><g fill="currentColor">
+    <path d="M198 6h4l2 50h-8z"/><path d="M194 56h12l4 40h-20z"/><rect x="186" y="96" width="28" height="8"/>
+    <path d="M190 104h20l14 70h-48z"/><rect x="166" y="174" width="68" height="10"/>
+    <path d="M172 184h56l42 116h-26C236 270 220 250 200 250S164 270 156 300h-26z"/>
+    <g stroke="#F6F3EC" stroke-opacity=".45" stroke-width="1.6" fill="none"><path d="M194 112L206 140L192 166M206 112L194 140L208 166M182 192L196 224M218 192L204 224"/></g>
+    <path d="M0 300V236l10-16h86l10 16V300Z"/><path d="M294 300V232l10-16h86l10 16V300Z"/>
+    <g fill="#F6F3EC" opacity=".5"><rect x="14" y="244" width="12" height="18"/><rect x="38" y="244" width="12" height="18"/><rect x="62" y="244" width="12" height="18"/><rect x="306" y="240" width="12" height="18"/><rect x="330" y="240" width="12" height="18"/><rect x="354" y="240" width="12" height="18"/><rect x="14" y="272" width="12" height="18"/><rect x="38" y="272" width="12" height="18"/><rect x="62" y="272" width="12" height="18"/><rect x="306" y="268" width="12" height="18"/><rect x="330" y="268" width="12" height="18"/><rect x="354" y="268" width="12" height="18"/></g>
+  </g></symbol>
+  <symbol id="lm-seine" viewBox="0 0 400 300"><g fill="currentColor">
+    <use href="#lm-paris" x="250" y="30" width="150" height="150"/>
+    <path d="M0 180V150l10-12h70l10 12V180Z"/><path d="M96 180V156l8-10h60l8 10V180Z"/><rect x="178" y="150" width="60" height="30"/>
+    <path fill-rule="evenodd" d="M0 186H400V250H0Z M18 250C18 214 82 214 82 250Z M100 250C100 214 164 214 164 250Z M182 250C182 214 246 214 246 250Z M264 250C264 214 328 214 328 250Z M346 250C346 214 400 214 400 238V250Z"/>
+    <rect x="0" y="180" width="400" height="7"/>
+    <g opacity=".45"><rect x="20" y="262" width="110" height="3"/><rect x="170" y="270" width="150" height="3"/><rect x="60" y="282" width="120" height="3"/><rect x="250" y="288" width="120" height="3"/></g>
+  </g></symbol>
+
+  <!-- 워터마크 전용 실루엣 -->
+  <symbol id="wm-salon" viewBox="0 0 400 400"><g fill="none" stroke="currentColor">
+    <path d="M40 392V160A100 100 0 0 1 240 160V392" stroke-width="12"/><path d="M62 392V164A78 78 0 0 1 218 164V392" stroke-width="3"/>
+    <path d="M82 392V170A58 58 0 0 1 198 170V392" stroke-width="1.5" stroke-dasharray="4 6"/>
+    <circle cx="290" cy="330" r="28" stroke-width="11"/><circle cx="352" cy="312" r="28" stroke-width="11"/>
+  </g><g fill="currentColor"><path d="M304 304L250 96L262 92L320 300Z"/><path d="M336 288L286 92L298 88L350 290Z"/><circle cx="300" cy="226" r="7"/></g></symbol>
+  <symbol id="wm-lab" viewBox="0 0 400 400"><g fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round">
+    <path d="M150 210l-20 34.6h-40l-20-34.6 20-34.6h40z"/><path d="M210 175.4l-20 34.6h-40l-20-34.6 20-34.6h40z"/><path d="M210 244.6l-20 34.6h-40l-20-34.6 20-34.6h40z"/>
+    <path d="M70 210H30M90 279.2l-18 26M210 175.4l34-12M210 244.6l34 12M170 106l0-34"/>
+  </g><g fill="currentColor"><circle cx="24" cy="210" r="11"/><circle cx="66" cy="312" r="11"/><circle cx="252" cy="160" r="11"/><circle cx="252" cy="260" r="11"/><circle cx="170" cy="64" r="11"/></g>
+  <g transform="rotate(28 320 150)" fill="currentColor"><ellipse cx="320" cy="58" rx="26" ry="38"/><rect x="304" y="92" width="32" height="12" rx="3"/><path d="M310 104h20v118l-10 26-10-26z" opacity=".75"/></g>
+  <path d="M262 306c0 0-22 30-22 46a22 22 0 0 0 44 0c0-16-22-46-22-46z" fill="currentColor"/></symbol>
+  <symbol id="wm-globe" viewBox="0 0 400 400"><g fill="none" stroke="currentColor" stroke-width="3">
+    <circle cx="200" cy="200" r="182"/><ellipse cx="200" cy="200" rx="62" ry="182"/><ellipse cx="200" cy="200" rx="124" ry="182"/>
+    <path d="M200 18V382M18 200H382M44 110H356M44 290H356M88 62H312M88 338H312"/>
+  </g><g fill="currentColor"><circle cx="294" cy="128" r="9"/><circle cx="326" cy="140" r="9"/><circle cx="282" cy="158" r="9"/><circle cx="86" cy="122" r="9"/><circle cx="178" cy="96" r="9"/></g></symbol>
+  <symbol id="wm-compass" viewBox="0 0 400 400"><g fill="none" stroke="currentColor"><circle cx="200" cy="200" r="160" stroke-width="3"/><circle cx="200" cy="200" r="132" stroke-width="1.5"/><circle cx="200" cy="200" r="146" stroke-width="8" stroke-dasharray="1.5 13.8"/></g>
+  <g fill="currentColor"><path d="M200 30L220 180L370 200L220 220L200 370L180 220L30 200L180 180Z"/><path d="M200 96L212 188L304 200L212 212L200 304L188 212L96 200L188 188Z" transform="rotate(45 200 200)" opacity=".7"/><circle cx="200" cy="200" r="10"/></g></symbol>
+</defs>
+</svg>
+
+<a class="sr-only" href="#stage">본문 바로가기</a>
+
+<header class="topbar" id="topbar">
+  <div class="tb-row">
+    <a class="brand" href="#p01" id="brandHome" aria-label="케이뷰티매거진 표지로 이동">
+      <svg class="brand-logo" viewBox="0 0 100 100" aria-hidden="true"><use href="#kbm-logo"/></svg>
+      <span class="brand-txt"><b>케이뷰티매거진</b><small>K-BEAUTY MAGAZINE · ISSUE 01 · FREE ZINE</small></span>
+    </a>
+    <div class="tb-tools">
+      <div class="modes" role="group" aria-label="보기 모드">
+        <button type="button" data-mode-btn="single" aria-pressed="true" title="1매 열람"><span class="mn">①</span><span class="ml"> 1매 열람</span></button>
+        <button type="button" data-mode-btn="spread" aria-pressed="false" title="7매 전체 펼침"><span class="mn">②</span><span class="ml"> 7매 전체 펼침</span></button>
+        <button type="button" data-mode-btn="print" aria-pressed="false" title="7P 무가지 인쇄"><span class="mn">③</span><span class="ml"> 7P 무가지 인쇄</span></button>
+      </div>
+      <button type="button" class="snd" id="sndBtn" aria-pressed="true" title="클랙슨 효과음 켜기/끄기">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9h4l5-4v14l-5-4H3z"/><g class="wave" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.5a7.5 7.5 0 0 1 0 11"/></g><g class="mute" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 9l5 6M21 9l-5 6"/></g></svg>
+        <span id="sndLabel">효과음 ON</span>
+      </button>
+    </div>
+  </div>
+  <nav class="navbar" aria-label="지면 목차">
+    <button type="button" data-nav="0"><span class="n">01</span>표지</button>
+    <button type="button" data-nav="1"><span class="n">02</span>한국·살롱</button>
+    <button type="button" data-nav="2"><span class="n">03</span>한국·피부</button>
+    <button type="button" data-nav="3"><span class="n">04</span>일본·중국</button>
+    <button type="button" data-nav="4"><span class="n">05</span>미국·유럽</button>
+    <button type="button" data-nav="5"><span class="n">06</span>5개국 비교</button>
+    <button type="button" data-nav="6"><span class="n">07</span>판권지</button>
+    <span class="pg-counter" id="pgCounter" aria-live="polite">01 / 07</span>
+  </nav>
+</header>
+
+<button class="side-arrow prev" type="button" data-step="-1" aria-label="이전 지면">‹</button>
+<button class="side-arrow next" type="button" data-step="1" aria-label="다음 지면">›</button>
+
+<main class="stage" id="stage" data-mode="single">
+  <div class="stage-note note-spread"><span><b>② 7매 전체 펼침</b> · 지면을 누르면 ① 1매 열람으로 크게 엽니다.</span></div>
+  <div class="stage-note note-print"><span><b>③ 7P 무가지 인쇄</b> · A4 세로 7매. 인쇄 설정에서 ‘배경 그래픽’을 켜면 지면 색이 그대로 나옵니다.</span><button type="button" id="printNow">인쇄 대화상자 열기</button></div>
+
+<!-- ═════════ 01 표지 ═════════ -->
+<section class="frame is-active" id="p01" data-label="P.01 · 표지" aria-label="제1면 종합 표지">
+<article class="sheet">
+  <span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span>
+  <svg class="reg t" viewBox="0 0 12 12" aria-hidden="true"><use href="#reg"/></svg><svg class="reg b" viewBox="0 0 12 12" aria-hidden="true"><use href="#reg"/></svg>
+  <svg class="wm" viewBox="0 0 400 300" style="width:780px;height:585px;left:60px;bottom:30px" aria-hidden="true"><use href="#lm-seoul"/></svg>
+  <div class="pg">
+    <header class="mast">
+      <div class="mast-top"><span data-e="p01-01">SEOUL · TOKYO · SHANGHAI · NEW YORK · PARIS — FIVE-CITY EDITION</span><span data-e="p01-02">무가지 · FREE BROADSHEET ZINE · 비매품</span></div>
+      <div class="mast-grid">
+        <div class="ear" data-e="p01-03"><b>EAR · 편집국 귀</b><div class="row"><span>호수</span><span>제1호 · No.01</span></div><div class="row"><span>판형</span><span>세로 3 : 4.2</span></div><div class="row"><span>지면</span><span>7 PAGES</span></div><div class="row"><span>가격</span><span>비매품 · FREE</span></div><div class="row"><span>여정</span><span>SEL → PAR</span></div></div>
+        <div class="mast-title">
+          <svg class="mast-logo" viewBox="0 0 100 100" role="img" aria-label="케이뷰티매거진 로고 01 SWISS COBALT"><use href="#kbm-logo"/></svg>
+          <div><h1 class="mast-ko" data-e="p01-04">케이뷰티매거진</h1><div class="mast-en" data-e="p01-05">(THE K-BEAUTY EDITORIAL JOURNAL)</div></div>
+        </div>
+        <div class="ear" data-e="p01-06"><b>SKIN WEATHER · 피부 기상</b><div class="row"><span>건조</span><span class="dots">●●●●○</span></div><div class="row"><span>정전기</span><span class="dots">●●●○○</span></div><div class="row"><span>실내 습도</span><span>40–60%</span></div><div class="row"><span>세안 물</span><span>미온수</span></div><div class="row"><span>자외선</span><span>겨울도 SPF</span></div></div>
+      </div>
+      <div class="dateline" data-e="p01-07">제1호 · ISSUE 01 · AUTUMN/WINTER · 2026년 11월 29일 일요일 발행 · 제1면 종합 표지</div>
+    </header>
+
+    <div class="lead">
+      <div><div class="kicker" data-e="p01-08">COVER STORY · 창간 특집 · SEOUL</div><h2 class="hed" data-e="p01-09">서울의 겨울,<br>가장 고요한 광채를 입다</h2></div>
+      <div><p class="dek" data-e="p01-10">북촌 기와선 너머 남산의 불빛이 켜지는 시간. 창간호는 서울에서 출발해 도쿄·상하이·뉴욕·파리를 잇는 다섯 도시의 미용·피부·패션 코드를 한 장의 브로드시트 위에 겹쳐 읽는다.</p><div class="by" data-e="p01-11">글 · 케이뷰티매거진 편집국 / 사진 · Wikimedia Commons</div></div>
+    </div>
+
+    <div class="p1-main">
+      <figure class="ph r-4-5" style="width:440px;height:550px">
+        <img data-ei="p01-img1" src="img/01-bukchon-alley.jpg" alt="북촌 한옥마을 골목 너머로 보이는 남산서울타워" onerror="kbmFallback(this,'seoul','SEOUL · BUKCHON')" decoding="async">
+        <span class="ph-tag">4 : 5 · SEOUL</span>
+        <figcaption class="ph-cap" data-e="p01-12"><b>SEOUL · BUKCHON</b>북촌 한옥마을 골목 끝으로 남산서울타워가 걸린다. 기와의 곡선과 도시의 수직선이 한 프레임에 겹치는 곳.</figcaption>
+        <span class="ph-credit" data-e="p01-13">PHOTO · Gaël Chardon · CC BY-SA 2.0</span>
+      </figure>
+      <div class="p1-right">
+        <aside class="box brief">
+          <div class="box-h"><span>TODAY'S BRIEFING</span><span>오늘의 지면 · 7P</span></div>
+          <ol class="brief-list" data-e="p01-14">
+            <li data-go="1"><span class="bn">02</span><div><b>한국 · 살롱</b><p>아틀리에가 된 살롱 — 성수·청담·한남 3대 권역 비교와 겨울 두피 3단계 처방</p></div><span class="bp">P.02 ›</span></li>
+            <li data-go="2"><span class="bn">03</span><div><b>한국 · 피부</b><p>pH 5.3의 도시 — 3대 K-스킨케어 물성 표와 AM/PM 더마 레이어링</p></div><span class="bp">P.03 ›</span></li>
+            <li data-go="3"><span class="bn">04</span><div><b>일본 · 중국</b><p>도쿄의 ‘누케칸’과 상하이의 ‘바오양’, 동아시아 뷰티 용어 사전</p></div><span class="bp">P.04 ›</span></li>
+            <li data-go="4"><span class="bn">05</span><div><b>미국 · 유럽</b><p>뉴욕의 스킨미니멀리즘과 파리의 조각적 시뇽, 대서양 양안 팔레트</p></div><span class="bp">P.05 ›</span></li>
+            <li data-go="5"><span class="bn">06</span><div><b>5개국 비교</b><p>미용·피부·패션 코드 매트릭스와 기후·수질 대응 핵심 지표</p></div><span class="bp">P.06 ›</span></li>
+            <li data-go="6"><span class="bn">07</span><div><b>판권지</b><p>센강 파노라마, 5개 도시 살롱 필드 노트, 제2호 예고</p></div><span class="bp">P.07 ›</span></li>
+          </ol>
+        </aside>
+        <div class="kw" data-e="p01-15"><b>이번 호 키워드</b><span>#레이어드컷</span><span>#장벽케어</span><span>#누케칸</span><span>#바오양</span><span>#스킨미니멀리즘</span><span>#조각적시뇽</span><span>#수질과피부</span></div>
+        <div class="howto" data-e="p01-16"><b>HOW TO READ · 읽는 법</b>← → 방향키, 마우스 휠, 화면 스와이프로 지면을 넘깁니다. 하단 도로의 빨간 비틀이 지금 펼친 지면의 도시로 달려가고, 차를 누르면 클랙슨이 울립니다.</div>
+      </div>
+    </div>
+
+    <div class="p1-foot grow fit">
+      <section>
+        <h3 class="sec-h" data-e="p01-17">창간 발간사 <small>FOUNDING NOTE</small><br>종이의 속도로 아름다움을 읽다</h3>
+        <div class="txt cols-2 drop" data-e="p01-18"><p>아름다움의 유행은 하루에도 몇 번씩 피드 위를 스쳐 지나간다. 케이뷰티매거진은 그 속도를 잠시 늦추기 위해 만든 무가지다. 판매도, 결제도, 장바구니도 없는 일곱 장의 브로드시트. 우리는 이 지면을 상품 목록이 아니라 ‘현장의 기록’으로 채우기로 했다.</p><p>창간호의 길은 서울에서 시작한다. 성수의 붉은 벽돌 살롱과 한강의 마른 겨울바람에서 출발해 도쿄 오모테산도의 느티나무 길, 상하이 와이탄의 강바람, 뉴욕 소호의 주철 건물, 파리 오스만 지구의 지붕선까지. 도시마다 물이 다르고 바람이 다르니, 머리카락과 피부를 대하는 문법도 다르다.</p><p>우리는 다섯 도시의 차이를 우열이 아니라 ‘대응의 방식’으로 읽는다. 이 지면이 당신이 거울 앞에 서는 5분을 조금 더 정확하고, 조금 더 다정하게 만들기를 바란다.</p></div>
+      </section>
+      <section>
+        <div class="desk-h" data-e="p01-19">DESK 01 · 편집장<span>관찰, 비교, 근거</span></div>
+        <div class="txt" data-e="p01-20"><p>창간호의 원칙은 셋이다. 광고 문구 대신 현장의 관찰을, 순위 대신 도시 간의 비교를, 정답 대신 처방의 근거를 싣는다. 피부와 두피에 관한 내용은 일반 정보이며, 증상이 있다면 피부과 전문의 상담이 먼저다. 판매도 결제도 없는 지면이기에 쓸 수 있는 문장을 고르려 한다.</p><p>창간호는 일곱 장이지만, 편집국의 메모는 그보다 길었다. 지면에 다 싣지 못한 이야기는 다음 호의 질문으로 남겨 둔다.</p></div>
+      </section>
+      <section>
+        <div class="desk-h" data-e="p01-21">DESK 02 · 뷰티 데스크<span>올겨울의 단어, 레이어</span></div>
+        <div class="txt" data-e="p01-22"><p>올겨울 다섯 도시를 관통한 단어는 ‘레이어’다. 서울은 머리카락에 층을, 도쿄는 여백을, 상하이는 시간을, 뉴욕은 성분을, 파리는 볼륨을 겹친다. 3면의 물성 표와 6면의 비교 매트릭스를 나란히 펼쳐 보면 각 도시가 같은 겨울을 어떻게 건너는지 한눈에 보인다.</p><p>공통점도 있다. 다섯 도시 모두 ‘덜 씻고, 더 지키는’ 쪽으로 움직이고 있었다.</p></div>
+      </section>
+      <section>
+        <div class="desk-h" data-e="p01-23">DESK 03 · 사진 데스크<span>자유 이용 사진의 원칙</span></div>
+        <div class="txt" data-e="p01-24"><p>이번 호의 실사는 모두 위키미디어 커먼즈에 공개된 자유 이용 사진이며, 촬영자와 라이선스를 7면 판권지에 밝혔다. 사진은 종이 질감에 맞춰 채도를 살짝 낮췄다. 네트워크가 끊기면 각 도시의 랜드마크 일러스트가 사진 자리를 대신한다.</p><p>프레임의 비율도 지면마다 다르게 골랐다. 세로 4:5에서 울트라 와이드 2.39:1까지, 도시의 리듬에 맞춘 선택이다.</p></div>
+      </section>
+    </div>
+    <footer class="slug"><span>KBM-01-2026 · P.01 / 07 · 종합 표지</span><span class="cbar"><i></i><i></i><i></i><i></i><i></i></span><span>무가지 · 비매품 · NOT FOR SALE</span></footer>
+  </div>
+</article>
+</section>
+
+<!-- ═════════ 02 한국·살롱 ═════════ -->
+<section class="frame" id="p02" data-label="P.02 · 한국·살롱" aria-label="제2면 한국 살롱">
+<article class="sheet">
+  <span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span>
+  <svg class="reg t" viewBox="0 0 12 12" aria-hidden="true"><use href="#reg"/></svg><svg class="reg b" viewBox="0 0 12 12" aria-hidden="true"><use href="#reg"/></svg>
+  <svg class="wm" viewBox="0 0 400 400" style="width:640px;height:640px;right:-70px;top:520px" aria-hidden="true"><use href="#wm-salon"/></svg>
+  <div class="pg">
+    <header class="rh"><div class="rh-l"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#kbm-logo"/></svg><b>케이뷰티매거진</b><span>THE K-BEAUTY EDITORIAL JOURNAL</span></div><div class="rh-c" data-e="p02-01">제1호 · ISSUE 01 · 2026년 11월 29일 일요일</div><div class="rh-r"><span class="no">02</span>한국 · 살롱 <i>SEOUL SALON</i></div></header>
+    <div class="headrow">
+      <div><div class="kicker" data-e="p02-02">SEOUL SALON REPORT · 성수 × 청담 × 한남</div><h2 class="hed" data-e="p02-03">아틀리에가 된 살롱,<br>머리카락에 ‘결’을 새기다</h2></div>
+      <div><p class="dek" data-e="p02-04">붉은 벽돌 공장 지대의 성수, 갤러리 골목의 청담, 언덕 위 주택가의 한남. 서울의 살롱은 지금 ‘자르는 곳’에서 ‘레이어를 설계하는 작업실’로 바뀌고 있다.</p><div class="by" data-e="p02-05">취재 · 뷰티 데스크 / 서울 성수동 · 청담동 · 한남동</div></div>
+    </div>
+    <div class="p2-a">
+      <figure class="ph r-3-4" style="width:300px;height:400px">
+        <img data-ei="p02-img1" src="img/02-seongsu-snow.jpg" alt="첫눈이 내린 서울 성수동 상점가" onerror="kbmFallback(this,'seongsu','SEOUL · SEONGSU')" loading="lazy" decoding="async" style="object-position:64% 50%">
+        <span class="ph-tag">3 : 4 · SEONGSU</span>
+        <figcaption class="ph-cap" data-e="p02-06"><b>SEONGSU</b>첫눈 내린 성수동 상점가. 공장과 창고를 고친 매장 사이로 살롱과 쇼룸이 섞여 있다.</figcaption>
+        <span class="ph-credit" data-e="p02-07">PHOTO · CartoonChess · CC BY-SA 4.0</span>
+      </figure>
+      <div class="txt cols-2 drop fit" data-e="p02-08"><p>서울 살롱의 겨울은 ‘무게’에서 시작한다. 길이는 지키되 무게를 덜어내는 레이어드 컷은 몇 시즌째 서울 거리의 기본값이 됐다. 성수의 디자이너들은 이를 ‘결을 만든다’고 말한다. 겉머리는 길게 남기고 안쪽에 짧은 층을 숨겨 움직임을 만들고, 얼굴선 주변에는 턱과 광대 사이를 지나는 커튼형 앞머리를 잇는다.</p><p>청담의 접근은 조금 다르다. 레이어의 개수보다 ‘끝선의 질감’에 집중한다. 끝을 가볍게 처리한 뒤 열 기구 대신 손과 브러시로 말린 듯한 자연스러운 C컬을 선호한다. 컬러 역시 밝기보다 투명도를 조절하는 쪽으로 기운다.</p><p>한남은 그 사이에 있다. 주거지와 갤러리가 섞인 동네답게 출근과 주말을 모두 고려한 ‘손질 5분’ 레이어가 주로 요청된다.</p><p>세 동네 디자이너가 공통으로 꼽은 겨울 과제는 하나, 건조한 실내 공기와 정전기다. 층이 많을수록 모발 끝이 공기에 더 많이 닿기 때문이다. 그래서 이번 겨울 서울 살롱의 상담은 커트보다 ‘관리 루틴’ 이야기로 길어진다.</p><p>성수의 한 디자이너는 겨울 레이어드 컷을 ‘외투 같은 머리’라고 불렀다. 목덜미를 덮는 길이는 남기되 안쪽 층으로 무게를 빼서, 머플러와 코트 깃에 눌려도 형태가 무너지지 않게 한다는 뜻이다. 실제로 이번 겨울 예약 메모에는 ‘목도리를 해도 눌리지 않게’라는 요청이 자주 등장한다.</p></div>
+      <div class="p2-portrait">
+        <figure class="ph r-1-2">
+          <svg viewBox="0 0 150 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="K-레이어드 헤어 포트레이트 일러스트" style="position:absolute;inset:0;width:100%;height:100%">
+            <rect width="150" height="300" fill="#E9DCC6"/><circle cx="112" cy="58" r="30" fill="#C8A97E" opacity=".55"/><path d="M0 300V250L150 190V300Z" fill="#1E3A5F" opacity=".12"/>
+            <path d="M36 122C30 72 54 46 76 46C100 46 122 70 116 122C122 156 126 196 120 240C112 226 107 210 105 199C101 218 95 231 89 238C89 219 87 205 85 196H67C65 205 63 219 63 238C57 231 51 218 47 199C45 210 40 226 32 240C26 196 28 156 36 122Z" fill="#161616"/>
+            <path d="M64 168h24v42c-7 6-17 6-24 0z" fill="#d7b394"/><path d="M8 300C12 240 38 214 76 210C114 214 140 240 144 300Z" fill="#1E3A5F"/><path d="M60 212L76 236L92 212" fill="none" stroke="#F6F3EC" stroke-width="2"/>
+            <ellipse cx="76" cy="128" rx="29" ry="39" fill="#e9caa9"/>
+            <path d="M44 104C50 70 70 60 77 63C70 78 62 94 57 124C52 116 47 110 44 104Z" fill="#161616"/><path d="M108 104C102 70 84 60 77 63C84 78 91 94 96 124C101 116 105 110 108 104Z" fill="#161616"/>
+            <path d="M47 112C42 140 44 162 54 186M105 112C110 140 108 162 98 186" fill="none" stroke="#161616" stroke-width="5" stroke-linecap="round"/>
+            <path d="M40 150C36 176 40 196 50 214M112 150C116 176 112 196 102 214" fill="none" stroke="#161616" stroke-width="4" stroke-linecap="round"/>
+            <path d="M60 60C52 80 48 100 46 120M92 60C100 80 104 100 106 120" fill="none" stroke="#C8A97E" stroke-width="1.4" opacity=".8"/><path d="M38 170C36 190 38 206 44 222M114 170C116 190 114 206 108 222" fill="none" stroke="#C8A97E" stroke-width="1.2" opacity=".6"/>
+            <path d="M63 132q5 3 10 0M80 132q5 3 10 0" fill="none" stroke="#3a2a22" stroke-width="1.6" stroke-linecap="round"/><path d="M76 138v10l-3 3" fill="none" stroke="#c49a7a" stroke-width="1.2"/><path d="M70 156q6 4 12 0" fill="none" stroke="#b5122a" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="62" cy="146" r="5" fill="#e3a58f" opacity=".45"/><circle cx="90" cy="146" r="5" fill="#e3a58f" opacity=".45"/>
+            <text x="8" y="291" font-family="IBM Plex Mono, monospace" font-size="6.5" letter-spacing="1.2" fill="#F6F3EC">K-LAYERED · AW 2026</text>
+          </svg>
+          <span class="ph-tag">1 : 2 · PORTRAIT</span>
+        </figure>
+        <div class="cap" data-e="p02-09"><b>ILLUSTRATION</b>허쉬컷과 커튼 뱅을 결합한 서울식 레이어드 실루엣.</div>
+        <dl class="mini box-b" data-e="p02-10"><dt>허쉬컷</dt><dd>가벼운 층을 흩뜨려 겹친 컷</dd><dt>커튼 뱅</dt><dd>양쪽으로 열리는 앞머리</dd></dl>
+      </div>
+    </div>
+    <section class="p2-b">
+      <h3 class="sec-h" data-e="p02-11">서울 3대 권역 살롱 비교 <small>SEOUL SALON DISTRICTS · 편집국 현장 관찰</small></h3>
+      <table class="tbl" data-e="p02-12">
+        <thead><tr><th>구분</th><th>성수 SEONGSU<small>공장·창고 개조 지구</small></th><th>청담 CHEONGDAM<small>갤러리·플래그십 지구</small></th><th>한남 HANNAM<small>언덕 주택가 아틀리에</small></th></tr></thead>
+        <tbody>
+          <tr><td>공간 정서</td><td>노출 콘크리트와 붉은 벽돌, 넓은 작업대</td><td>단독 건물의 프라이빗 룸, 갤러리형 조명</td><td>주택을 고친 1:1 소규모 아틀리에</td></tr>
+          <tr><td>커트 경향</td><td>허쉬·울프 등 대담한 레이어</td><td>끝선 질감 중심의 미니멀 레이어</td><td>손질 5분 ‘일상형’ 레이어</td></tr>
+          <tr><td>컬러 경향</td><td>애쉬·카키 등 저채도 실험</td><td>투명도를 조절한 글로시 브라운</td><td>뿌리를 자연스럽게 잇는 그라데이션</td></tr>
+          <tr><td>두피·케어</td><td>스캘프 스케일링, 탄산 세정</td><td>두피 진단 후 맞춤 앰플</td><td>홈케어 상담과 제품 사용법 코칭</td></tr>
+          <tr><td>예약 문화</td><td>SNS 포트폴리오를 보고 디자이너 지명</td><td>장기 담당 디자이너, 시즌 정기 방문</td><td>동네 단골 중심, 주말 오전 집중</td></tr>
+          <tr><td>이런 분께</td><td>스타일 변신을 원하는 첫 방문</td><td>섬세한 질감·컬러 관리</td><td>관리가 쉬운 데일리 컷</td></tr>
+        </tbody>
+      </table>
+      <p class="tbl-note" data-e="p02-13">* 편집국 현장 관찰에 따른 정성 비교이며, 같은 권역 안에서도 매장마다 다를 수 있습니다.</p>
+    </section>
+    <div class="p2-c grow fit">
+      <section class="box proto">
+        <div class="box-h cb"><span>겨울철 두피·모발 3단계 처방 프로토콜</span><span>WINTER SCALP &amp; HAIR</span></div>
+        <div class="steps">
+          <div class="step" data-e="p02-14"><span class="sn">01</span><h4 class="st">진정<small>CALM · 샴푸 전후</small></h4><p class="sd">두피의 열과 묵은 각질을 먼저 가라앉힌다.</p><ul><li>샴푸 전 1분 브러싱으로 엉킴과 각질 정리</li><li>물은 체온 정도의 미온수, 뜨거운 물은 피지막을 과하게 씻어낸다</li><li>손톱 대신 손끝 지문면으로 두피 마사지</li><li>두피 스케일링은 주 1회 이내</li><li>샴푸 거품은 두피에서 내고 모발은 흘려 씻기</li></ul><p class="key">KEY · 미온수 · 브러싱 · 지문 마사지</p></div>
+          <div class="step" data-e="p02-15"><span class="sn">02</span><h4 class="st">수분<small>HYDRATE · 타월 드라이 후</small></h4><p class="sd">두피는 토닉으로, 모발은 끝 위주로 채운다.</p><ul><li>물기를 눌러 닦은 뒤 두피에 저자극 토닉</li><li>트리트먼트는 귀 아래 중간~끝에만</li><li>판테놀·세라마이드·히알루론산 성분 확인</li><li>컨디셔너는 2~3분 두었다 헹군다</li><li>타월로 비비지 말고 눌러서 물기 제거</li></ul><p class="key">KEY · 토닉 · 중간~끝 · 2분 대기</p></div>
+          <div class="step" data-e="p02-16"><span class="sn">03</span><h4 class="st">보호<small>SEAL · 드라이·외출 전</small></h4><p class="sd">열과 정전기, 마찰로부터 결을 지킨다.</p><ul><li>드라이 전 열 보호제, 드라이어는 15cm 이상 거리</li><li>두피부터 80% 말린 뒤 찬바람으로 마무리</li><li>끝에 오일 1~2방울로 정전기 완화</li><li>실크·새틴 베개 커버로 마찰 줄이기</li><li>머플러·코트 깃이 닿는 부위는 오일 한 겹</li></ul><p class="key">KEY · 열 보호 · 찬바람 · 오일 2방울</p></div>
+        </div>
+      </section>
+      <aside class="box qa">
+        <figure class="ph">
+          <img data-ei="p02-img2" src="img/02-salon-basin.jpg" alt="살롱의 검은 샴푸대" onerror="kbmFallback(this,'salon','SEOUL · SALON')" loading="lazy" decoding="async" style="object-position:50% 40%">
+          <span class="ph-tag">16 : 9 · SHAMPOO BAR</span>
+          <span class="ph-credit" data-e="p02-17">PHOTO · johnrosman · CC BY 2.0</span>
+        </figure>
+        <dl class="qa-list" data-e="p02-18"><dt>겨울에도 샴푸는 매일 해도 될까요?</dt><dd>두피 타입에 따라 다릅니다. 지성 두피라면 매일 세정이 편할 수 있고, 건성이라면 격일 세정과 미온수 헹굼이 도움이 됩니다.</dd><dt>레이어드 컷은 얼마나 자주 다듬나요?</dt><dd>층이 무너지기 시작하는 시점은 대략 6~8주. 끝선만 정리하는 ‘다듬기 예약’을 따로 잡는 고객이 많습니다.</dd><dt>정전기에는 무엇이 가장 효과적인가요?</dt><dd>실내 습도와 마찰 관리가 먼저입니다. 오일은 소량을 끝에만 쓰세요.</dd><dt>두피 스케일링, 집에서 해도 되나요?</dt><dd>자극이 적은 제품으로 주 1회 이내가 무난합니다. 상처나 염증이 있다면 쉬어 주세요.</dd></dl>
+      </aside>
+    </div>
+    <footer class="slug"><span>KBM-01-2026 · P.02 / 07 · 한국 · 살롱</span><span class="cbar"><i></i><i></i><i></i><i></i><i></i></span><span>무가지 · 비매품 · NOT FOR SALE</span></footer>
+  </div>
+</article>
+</section>
+
+<!-- ═════════ 03 한국·피부 ═════════ -->
+<section class="frame" id="p03" data-label="P.03 · 한국·피부" aria-label="제3면 한국 피부">
+<article class="sheet">
+  <span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span>
+  <svg class="reg t" viewBox="0 0 12 12" aria-hidden="true"><use href="#reg"/></svg><svg class="reg b" viewBox="0 0 12 12" aria-hidden="true"><use href="#reg"/></svg>
+  <svg class="wm" viewBox="0 0 400 400" style="width:660px;height:660px;left:-90px;bottom:-40px" aria-hidden="true"><use href="#wm-lab"/></svg>
+  <div class="pg">
+    <header class="rh"><div class="rh-l"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#kbm-logo"/></svg><b>케이뷰티매거진</b><span>THE K-BEAUTY EDITORIAL JOURNAL</span></div><div class="rh-c" data-e="p03-01">제1호 · ISSUE 01 · 2026년 11월 29일 일요일</div><div class="rh-r"><span class="no">03</span>한국 · 피부 <i>SEOUL DERMA</i></div></header>
+    <div class="headrow">
+      <div><div class="kicker" data-e="p03-02">SEOUL DERMA LAB · 한강의 겨울 수분 지도</div><h2 class="hed" data-e="p03-03">pH 5.3의 도시,<br>서울 피부는 ‘장벽’부터 읽는다</h2></div>
+      <div><p class="dek" data-e="p03-04">영하의 강바람과 난방으로 마른 실내. 서울의 겨울 피부 관리는 ‘더하기’보다 ‘지키기’에 가깝다. 약산성, 장벽, 그리고 순서.</p><div class="by" data-e="p03-05">취재 · 뷰티 데스크 / 자문 내용은 일반 정보</div></div>
+    </div>
+    <div class="p3-a">
+      <figure class="ph r-4-3" style="width:520px">
+        <img data-ei="p03-img1" src="img/03-hangang-seocho.jpg" alt="12월 해 질 녘 한강에서 바라본 서초 일대 스카이라인" onerror="kbmFallback(this,'hangang','SEOUL · HANGANG')" loading="lazy" decoding="async">
+        <span class="ph-tag">4 : 3 · HANGANG</span>
+        <svg class="loupe" viewBox="0 0 200 200" role="img" aria-label="pH 5.3 LAB 원형 더마 루페">
+          <defs>
+            <clipPath id="lpClip"><circle cx="100" cy="100" r="74"/></clipPath>
+            <pattern id="lpSkin" width="26" height="22.5" patternUnits="userSpaceOnUse" patternTransform="rotate(12)"><path d="M0 11.25L6.5 0H19.5L26 11.25L19.5 22.5H6.5Z" fill="none" stroke="#b98c6e" stroke-width="1.1"/><circle cx="13" cy="11" r="1.4" fill="#a7765a" opacity=".6"/></pattern>
+            <radialGradient id="lpShade" cx="50%" cy="45%" r="55%"><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></radialGradient>
+            <linearGradient id="lpPh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C8A97E"/><stop offset=".45" stop-color="#E9DCC6"/><stop offset="1" stop-color="#1E3A5F"/></linearGradient>
+          </defs>
+          <circle cx="100" cy="100" r="97" fill="#161616"/><circle cx="100" cy="100" r="93" fill="#F6F3EC"/>
+          <circle cx="100" cy="100" r="86" fill="none" stroke="#161616" stroke-width="7" stroke-dasharray="1 8.007"/>
+          <g clip-path="url(#lpClip)"><rect width="200" height="200" fill="#ecd3be"/><rect width="200" height="200" fill="url(#lpSkin)"/><path d="M28 122C70 100 120 132 176 96" stroke="#b07f63" stroke-width="1.7" fill="none" opacity=".7"/><path d="M36 70C80 86 122 60 170 76" stroke="#b07f63" stroke-width="1.2" fill="none" opacity=".55"/><ellipse cx="74" cy="80" rx="18" ry="9" fill="#fff" opacity=".35" transform="rotate(-28 74 80)"/><rect width="200" height="200" fill="url(#lpShade)"/></g>
+          <circle cx="100" cy="100" r="74" fill="none" stroke="#161616" stroke-width="2"/>
+          <path d="M41.7 78.8A62 62 0 0 1 158.3 78.8" fill="none" stroke="url(#lpPh)" stroke-width="6"/>
+          <circle cx="90" cy="38.8" r="4.6" fill="#161616" stroke="#F6F3EC" stroke-width="1.5"/>
+          <text x="36" y="92" font-family="IBM Plex Mono, monospace" font-size="7" fill="#161616">4.0</text><text x="152" y="92" font-family="IBM Plex Mono, monospace" font-size="7" fill="#161616">7.0</text>
+          <path d="M100 104V118M100 82V90M78 100H92M108 100H122" stroke="#1E3A5F" stroke-width="1.2"/><circle cx="100" cy="100" r="3.5" fill="none" stroke="#1E3A5F" stroke-width="1.2"/>
+          <rect x="57" y="124" width="86" height="20" fill="#161616"/><text x="100" y="138" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" letter-spacing="1" fill="#F6F3EC">pH 5.3 LAB</text>
+          <text x="100" y="156" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="6.6" letter-spacing="1.4" fill="#1E3A5F">SKIN SURFACE ×40</text>
+        </svg>
+        <figcaption class="ph-cap" data-e="p03-06"><b>HANGANG</b>12월 해 질 녘, 한강에서 바라본 서초 일대 스카이라인. 강바람과 난방 사이에서 서울의 피부는 겨울을 난다.</figcaption>
+        <span class="ph-credit" data-e="p03-07">PHOTO · SpaceshipMe · CC0</span>
+      </figure>
+      <div class="txt drop fit" data-e="p03-08"><p>피부 표면은 약산성이다. 건강한 피부 표면의 pH는 대체로 4.5~5.5 사이로 알려져 있고, 이 약산성 막은 수분 증발을 늦추고 외부 자극을 막는 ‘장벽’의 일부로 작동한다. 이번 호의 루페가 5.3에 눈금을 맞춘 이유다.</p><p>서울의 겨울은 이 장벽에 불리하다. 바깥은 차고 건조하며, 실내는 난방으로 한 번 더 마른다. 그래서 서울의 더마 루틴은 세안부터 다시 쓰인다. 뜨거운 물과 강한 세정 대신 미온수와 약산성 클렌저를 고르고, 세안 직후 1~3분 안에 첫 수분 단계를 시작하는 것이 핵심이다.</p><p>K-스킨케어의 ‘레이어링’은 가벼운 물성에서 무거운 물성 순서로 쌓는 방식이다. 묽은 토너가 길을 열고, 에센스·앰플이 활성 성분을 전달하고, 크림이 뚜껑을 덮는다.</p><p>단계의 수보다 중요한 것은 각 단계가 무엇을 맡는지 아는 것이다. 겨울에는 활성 성분을 늘리기보다 장벽 크림을 한 겹 더하는 편이 대개 더 현명하다.</p><p>한강 변 산책길의 겨울바람은 장벽의 가장 큰 적이다. 외출 전 보습제를 충분히 흡수시킨 뒤 자외선 차단제를 바르고, 돌아와서는 미온수로 가볍게 씻은 뒤 곧바로 크림을 덮는 ‘짧고 정확한’ 루틴이 편집국 더마 데스크의 권고다.</p></div>
+    </div>
+    <section class="p3-b">
+      <h3 class="sec-h" data-e="p03-09">3대 K-스킨케어 물성 표 <small>TEXTURE INDEX · 가벼운 것에서 무거운 것으로</small></h3>
+      <table class="tbl" data-e="p03-10">
+        <thead><tr><th>구분</th><th>물성 · 점도<small>상대 지수</small></th><th>주요 역할</th><th>대표 성분 예</th><th>순서</th><th>겨울 사용 팁</th></tr></thead>
+        <tbody>
+          <tr><td>토너<small>TONER</small></td><td>물처럼 맑은 수용성<br><span class="dots">●○○○○</span></td><td>세안 후 수분과 pH를 정돈하고 다음 단계의 길을 연다</td><td>판테놀, 베타인, 글리세린</td><td>1</td><td>화장솜 대신 손바닥으로 2~3회 나눠 눌러 바른다</td></tr>
+          <tr><td>에센스·앰플<small>ESSENCE · AMPOULE</small></td><td>묽은 젤 ~ 세럼<br><span class="dots">●●●○○</span></td><td>활성 성분을 집중적으로 전달한다</td><td>나이아신아마이드, 비타민C 유도체, 펩타이드</td><td>2</td><td>활성 성분은 1~2가지로 압축하고 새 제품은 하나씩 들인다</td></tr>
+          <tr><td>크림<small>BARRIER CREAM</small></td><td>크림 ~ 밤<br><span class="dots">●●●●●</span></td><td>수분 증발을 막고 장벽 지질을 보충한다</td><td>세라마이드, 콜레스테롤, 지방산, 스쿠알란</td><td>3</td><td>건조 부위엔 얇게 두 번, 밤에는 한 겹 더 바른다</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <div class="p3-c grow fit">
+      <section class="box routine am">
+        <div class="box-h"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-sun"/></svg>AM · 아침 더마 레이어링</span><span>5 STEPS</span></div>
+        <ol data-e="p03-11">
+          <li><div><b>미온수 세안</b>밤사이 피지가 적다면 물 세안이나 순한 약산성 클렌저로 충분하다.</div></li>
+          <li><div><b>토너 · 손바닥 레이어링</b>세안 후 1~3분 안에, 두세 번 나눠 눌러 흡수시킨다.</div></li>
+          <li><div><b>항산화 세럼</b>비타민C 계열 등으로 낮 시간의 산화 스트레스에 대비한다.</div></li>
+          <li><div><b>가벼운 수분 크림</b>젤크림처럼 메이크업이 밀리지 않는 질감을 고른다.</div></li>
+          <li><div><b>자외선 차단제</b>겨울에도 SPF 30 이상. 외출 15분 전, 야외에선 2~3시간마다 덧바른다.</div></li>
+        </ol>
+      </section>
+      <section class="box routine pm">
+        <div class="box-h"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-moon"/></svg>PM · 저녁 더마 레이어링</span><span>6 STEPS</span></div>
+        <ol data-e="p03-12">
+          <li><div><b>1차 세안</b>오일·밤 클렌저로 자외선 차단제와 메이크업을 녹인다.</div></li>
+          <li><div><b>2차 세안</b>약산성 폼으로 60초 이내, 미온수로 헹군다.</div></li>
+          <li><div><b>진정 토너</b>판테놀·센텔라 같은 진정 성분으로 정돈한다.</div></li>
+          <li><div><b>트리트먼트</b>레티노이드(주 2~3회, 저농도부터) 또는 펩타이드 세럼.</div></li>
+          <li><div><b>장벽 크림</b>세라마이드 크림을 얇게 두 겹 바른다.</div></li>
+          <li><div><b>국소 밤</b>입가·눈가·손등처럼 잘 트는 부위에만 덧바른다.</div></li>
+        </ol>
+      </section>
+      <aside class="gloss3">
+        <dl class="box box-b" data-e="p03-13"><dt><small>TEWL</small>경피수분손실</dt><dd>피부를 통해 공기 중으로 증발하는 수분의 양. 장벽 상태를 가늠하는 대표 지표다.</dd><dt><small>ACID MANTLE</small>산성막</dt><dd>피지와 땀 등이 만든 피부 표면의 약산성 막. 장벽 유지에 관여한다.</dd><dt><small>STRATUM CORNEUM</small>각질층</dt><dd>각질세포(벽돌)와 지질(회반죽)이 쌓인 피부의 가장 바깥층.</dd><dt><small>CERAMIDE</small>세라마이드</dt><dd>각질층 지질의 주요 성분. 장벽 크림의 핵심 원료로 쓰인다.</dd><dt><small>LOW-pH CLEANSER</small>약산성 클렌저</dt><dd>피부 표면 pH에 가까운 세안제. 세안 후 당김을 줄이는 데 도움이 된다.</dd></dl>
+        <p class="warn" data-e="p03-14"><b>NOTE · 읽기 전에</b>일반 정보입니다. 레티노이드·산 성분은 자극이 있을 수 있으니 패치 테스트 후 사용하고, 임신·수유 중이거나 피부 질환이 있다면 전문의와 상담하세요.</p>
+      </aside>
+    </div>
+    <footer class="slug"><span>KBM-01-2026 · P.03 / 07 · 한국 · 피부</span><span class="cbar"><i></i><i></i><i></i><i></i><i></i></span><span>무가지 · 비매품 · NOT FOR SALE</span></footer>
+  </div>
+</article>
+</section>
+
+<!-- ═════════ 04 일본·중국 ═════════ -->
+<section class="frame" id="p04" data-label="P.04 · 일본·중국" aria-label="제4면 일본 중국">
+<article class="sheet">
+  <span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span>
+  <svg class="reg t" viewBox="0 0 12 12" aria-hidden="true"><use href="#reg"/></svg><svg class="reg b" viewBox="0 0 12 12" aria-hidden="true"><use href="#reg"/></svg>
+  <svg class="wm" viewBox="0 0 400 300" style="width:520px;height:390px;left:-60px;top:640px" aria-hidden="true"><use href="#lm-tokyo"/></svg>
+  <svg class="wm" viewBox="0 0 400 300" style="width:520px;height:390px;right:-70px;top:600px" aria-hidden="true"><use href="#lm-shanghai"/></svg>
+  <div class="pg">
+    <header class="rh"><div class="rh-l"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#kbm-logo"/></svg><b>케이뷰티매거진</b><span>THE K-BEAUTY EDITORIAL JOURNAL</span></div><div class="rh-c" data-e="p04-01">제1호 · ISSUE 01 · 2026년 11월 29일 일요일</div><div class="rh-r"><span class="no">04</span>일본 · 중국 <i>TOKYO × SHANGHAI</i></div></header>
+    <div class="headrow">
+      <div><div class="kicker" data-e="p04-02">EAST ASIA · TOKYO × SHANGHAI</div><h2 class="hed" data-e="p04-03">도쿄의 ‘덜어냄’,<br>상하이의 ‘길러냄’</h2></div>
+      <div><p class="dek" data-e="p04-04">같은 겨울, 다른 철학. 오모테산도는 힘을 빼서 투명해지고, 와이탄은 안에서부터 길러 윤기를 낸다. 동아시아 두 도시의 헤어·메이크업 문법을 나란히 놓았다.</p><div class="by" data-e="p04-05">취재 · 뷰티 데스크 / 도쿄 오모테산도 · 상하이 와이탄</div></div>
+    </div>
+    <div class="duo">
+      <div class="side">
+        <div class="city-lab"><span>TOKYO · OMOTESANDO 表参道</span><span>JAPAN · TYO</span></div>
+        <div class="tyo-top">
+          <figure class="ph r-1-1">
+            <img data-ei="p04-img1" src="img/04-omotesando.jpg" alt="느티나무 가로수가 늘어선 11월의 도쿄 오모테산도 거리" onerror="kbmFallback(this,'tokyo','TOKYO · OMOTESANDO')" loading="lazy" decoding="async" style="object-position:42% 50%">
+            <span class="ph-tag">1 : 1 · TOKYO</span>
+            <span class="ph-credit" data-e="p04-06">PHOTO · Syced · CC0</span>
+          </figure>
+          <div class="tyo-aside">
+            <p class="cap" data-e="p04-07"><b>OMOTESANDO</b>11월의 오모테산도. 느티나무 가로수 아래로 하라주쿠와 아오야마가 이어진다.</p>
+            <blockquote class="pull" data-e="p04-08">“빈틈이<br>곧 여유다.”</blockquote>
+            <div class="minibox" data-e="p04-09"><b>TOKYO 3 POINT</b>① 시스루 앞머리<br>② 동백 오일 한두 방울<br>③ 비치는 얇은 베이스</div>
+          </div>
+        </div>
+        <h3 class="hed" data-e="p04-10"><small>JAPAN · HAIR &amp; MAKE-UP</small>누케칸(抜け感) — 힘을 뺀 머리, 비치는 피부</h3>
+        <div class="txt cols-2 fill fit" data-e="p04-11"><p>오모테산도의 느티나무 길을 걷다 보면 ‘완성된’ 머리를 찾기 어렵다. 일부러 몇 가닥을 흘리고, 묶은 머리도 귀 옆을 느슨하게 빼낸다. 일본 미용 잡지가 즐겨 쓰는 ‘누케칸(抜け感)’은 이렇게 빈틈이 주는 여유를 뜻한다.</p><p>메이크업도 같은 문법을 따른다. 커버력보다 피부가 맑게 비치는 ‘도메이칸(透明感·투명감)’이 우선이다. 파운데이션은 얇게, 치크는 볼 안쪽에 블러처럼, 입술은 립밤에 가까운 시어 컬러로 마무리한다.</p><p>헤어에서는 가벼운 시스루 앞머리와 젖은 듯한 질감의 스타일링이 겨울에도 이어진다. 핵심은 소량이다. 동백(츠바키) 오일 한두 방울을 손바닥에 넓게 편 뒤 겉머리를 쓸어 주는 정도. 과하면 ‘여유’가 아니라 ‘무거움’이 된다는 것이 현지 디자이너들의 한결같은 조언이다.</p><p>겨울의 도쿄는 맑고 건조하다. 그래서 투명감을 지키는 비결은 결국 보습이다. 세안 후 화장수를 손바닥으로 여러 번 겹쳐 바르는 ‘레이어드 보습’, 메이크업 위에 뿌리는 미스트, 수시로 덧바르는 립밤이 한 세트다. 덜어낸 화장이 오래 예쁘려면, 덜어내지 않은 보습이 필요하다는 역설이다.</p></div>
+      </div>
+      <div class="vs" aria-hidden="true"><span>VS</span></div>
+      <div class="side">
+        <div class="city-lab"><span>SHANGHAI · THE BUND 外滩</span><span>CHINA · SHA</span></div>
+        <h3 class="hed" data-e="p04-12"><small>CHINA · MODERN HERBAL</small>바오양(保养) — 안에서 기르는 윤기</h3>
+        <div class="sha-mid">
+          <figure class="ph r-3-5">
+            <img data-ei="p04-img2" src="img/04-pudong-bund.jpg" alt="와이탄에서 바라본 상하이 푸둥 스카이라인과 둥팡밍주" onerror="kbmFallback(this,'shanghai','SHANGHAI · THE BUND')" loading="lazy" decoding="async" style="object-position:40% 50%">
+            <span class="ph-tag">3 : 5 · SHANGHAI</span>
+            <figcaption class="ph-cap" data-e="p04-13"><b>PUDONG</b>와이탄 강변에서 본 푸둥. 가운데 둥근 탑이 둥팡밍주(동방명주)다.</figcaption>
+            <span class="ph-credit" data-e="p04-14">PHOTO · Ermell · CC0</span>
+          </figure>
+          <div class="txt drop fit" data-e="p04-15"><p>상하이에서 ‘바오양(保养)’은 화장품 카테고리라기보다 생활 습관에 가깝다. 피부를 관리한다는 말이 곧 몸을 기른다는 뜻으로 이어진다.</p><p>와이탄 강변의 겨울은 습하고 차다. 이 도시의 뷰티 대화에는 수면, 따뜻한 차, 제철 음식 같은 ‘양생(养生)’의 언어가 자연스럽게 섞여 있다. 두피 상담이 수면 시간에 대한 질문으로 시작되는 일도 드물지 않다.</p><p>그래서 상하이의 스킨케어 진열대 앞에서는 ‘무엇을 바를까’만큼 ‘언제, 얼마나 꾸준히’가 중요하게 다뤄진다.</p></div>
+        </div>
+        <div class="txt cols-2 fill fit" data-e="p04-16"><p>최근의 흐름은 이 전통적 관점을 실험실의 언어로 옮기는 것이다. 인삼·영지처럼 오래 쓰여 온 본초 원료를 발효하거나 추출해 크림과 에센스에 담고, 성분과 농도를 숫자로 설명한다. 전통의 미감을 현대적으로 다시 쓰는 ‘신중식(新中式)’ 흐름과 맞물려 패키지에도 붓글씨와 옥색이 돌아왔다.</p><p>메이크업은 피부결을 살린 새틴 베이스에 또렷한 눈썹, 붉은 입술이라는 클래식한 조합이 강세다. 헤어는 길고 곧은 생머리에 윤기를 더하는 방향. ‘덜어냄’의 도쿄와 달리, 상하이의 윤기는 시간을 들여 ‘길러 내는’ 것이다.</p><p>살롱 메뉴판에도 이 시간의 감각이 담겨 있다. 한 번의 극적인 시술보다 몇 주에 걸친 두피·모발 관리 코스가 먼저 소개되고, 집에서 이어 갈 루틴이 상담의 마지막을 채운다.</p></div>
+      </div>
+    </div>
+    <section class="p4-gloss grow fit">
+      <h3 class="sec-h" data-e="p04-17">동아시아 뷰티 용어 사전 <small>EAST ASIAN BEAUTY GLOSSARY · JP · CN · KR</small></h3>
+      <div class="gl" data-e="p04-18">
+        <div><span class="tag">JP</span><b>누케칸</b><em>抜け感</em><i>nukekan</i><p>힘을 뺀 듯한 여유와 빈틈. 헤어·메이크업·패션 전반에 쓰인다. 예) 누케칸 있는 묶음머리.</p></div>
+        <div><span class="tag">JP</span><b>도메이칸</b><em>透明感</em><i>tōmeikan</i><p>피부가 맑게 비쳐 보이는 투명함. 일본 베이스 메이크업이 가장 먼저 지키는 가치.</p></div>
+        <div><span class="tag">JP</span><b>츠야</b><em>艶</em><i>tsuya</i><p>윤기·광택. ‘츠야하다(艶肌)’는 촉촉하게 빛나는 윤광 피부. 예) 츠야 있는 머릿결.</p></div>
+        <div><span class="tag">JP</span><b>모치하다</b><em>もち肌</em><i>mochihada</i><p>떡처럼 말랑하고 촉촉한 피부결. 보습 제품을 설명할 때 자주 쓰이는 단골 표현.</p></div>
+        <div><span class="tag">JP</span><b>유루후와</b><em>ゆるふわ</em><i>yurufuwa</i><p>느슨하고 폭신한 웨이브. 힘을 뺀 컬 스타일링을 이른다. 예) 유루후와 단발.</p></div>
+        <div><span class="tag">JP</span><b>히메컷</b><em>姫カット</em><i>hime katto</i><p>옆머리를 볼 선에서 일자로 끊은 컷. 한국 살롱에서도 같은 이름으로 통용된다.</p></div>
+        <div><span class="tag cn">CN</span><b>바오양</b><em>保养</em><i>bǎoyǎng</i><p>피부와 몸을 꾸준히 돌보고 기르는 관리. 스킨케어 전반을 이르는 일상어.</p></div>
+        <div><span class="tag cn">CN</span><b>양성</b><em>养生</em><i>yǎngshēng</i><p>생활 습관으로 생명력을 기르는 전통 건강관. 수면·차·음식을 아우른다.</p></div>
+        <div><span class="tag cn">CN</span><b>번차오</b><em>本草</em><i>běncǎo</i><p>약용 식물 등 전통 약재의 총칭. 현대 본초 뷰티가 원료를 설명하는 언어.</p></div>
+        <div><span class="tag cn">CN</span><b>수이광지</b><em>水光肌</em><i>shuǐguāngjī</i><p>물을 머금은 듯 촉촉하게 빛나는 피부. 한국의 ‘물광’과 통하는 표현.</p></div>
+        <div><span class="tag cn">CN</span><b>신중식</b><em>新中式</em><i>xīn zhōngshì</i><p>전통 중국 미감을 현대적으로 재해석한 스타일. 패션과 패키지로 확산 중.</p></div>
+        <div><span class="tag kr">KR</span><b>물광 · 꿀광</b><em>水光 · 蜜光</em><i>mulgwang</i><p>수분감 있는 맑은 광과 꿀처럼 밀도 있는 윤광. 한국식 광채를 나누는 말.</p></div>
+      </div>
+    </section>
+    <footer class="slug"><span>KBM-01-2026 · P.04 / 07 · 일본 · 중국</span><span class="cbar"><i></i><i></i><i></i><i></i><i></i></span><span>무가지 · 비매품 · NOT FOR SALE</span></footer>
+  </div>
+</article>
+</section>
+
+<!-- ═════════ 05 미국·유럽 ═════════ -->
+<section class="frame" id="p05" data-label="P.05 · 미국·유럽" aria-label="제5면 미국 유럽">
+<article class="sheet">
+  <span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span>
+  <svg class="reg t" viewBox="0 0 12 12" aria-hidden="true"><use href="#reg"/></svg><svg class="reg b" viewBox="0 0 12 12" aria-hidden="true"><use href="#reg"/></svg>
+  <svg class="wm" viewBox="0 0 400 300" style="width:560px;height:420px;left:-70px;top:560px" aria-hidden="true"><use href="#lm-nyc"/></svg>
+  <svg class="wm" viewBox="0 0 400 300" style="width:560px;height:420px;right:-90px;top:520px" aria-hidden="true"><use href="#lm-paris"/></svg>
+  <div class="pg">
+    <header class="rh"><div class="rh-l"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#kbm-logo"/></svg><b>케이뷰티매거진</b><span>THE K-BEAUTY EDITORIAL JOURNAL</span></div><div class="rh-c" data-e="p05-01">제1호 · ISSUE 01 · 2026년 11월 29일 일요일</div><div class="rh-r"><span class="no">05</span>미국 · 유럽 <i>NEW YORK × PARIS</i></div></header>
+    <div class="headrow">
+      <div><div class="kicker" data-e="p05-02">ATLANTIC · NEW YORK × PARIS</div><h2 class="hed" data-e="p05-03">뉴욕은 덜어내고,<br>파리는 빚어낸다</h2></div>
+      <div><p class="dek" data-e="p05-04">소호의 주철 건물 아래에서는 성분표가 짧아지고, 오스만 지구의 지붕 아래에서는 머리카락이 조각이 된다. 대서양 양쪽의 겨울 뷰티 노트.</p><div class="by" data-e="p05-05">취재 · 뷰티 데스크 / 뉴욕 소호 · 파리 9구·마레</div></div>
+    </div>
+    <div class="duo">
+      <div class="side">
+        <div class="city-lab"><span>NEW YORK · SoHo · MANHATTAN</span><span>USA · NYC</span></div>
+        <div class="film">
+          <span class="film-edge top" aria-hidden="true"><span>KBM 400 · SOHO</span><span>▸ 01A</span><span>▸ 02A</span><span>▸ 03A</span></span>
+          <div class="film-frames">
+            <figure class="ph r-2-3"><img data-ei="p05-img1" src="img/05-soho-winter.jpg" alt="눈 녹은 자갈길이 이어진 뉴욕 소호의 겨울 거리" onerror="kbmFallback(this,'nyc','NEW YORK · SOHO')" loading="lazy" decoding="async"></figure>
+            <figure class="ph r-2-3"><img data-ei="p05-img2" src="img/05-soho-frame2.jpg" alt="뉴욕 소호 주철 건축 역사지구의 건물 외관" onerror="kbmFallback(this,'nyc','NEW YORK · SOHO')" loading="lazy" decoding="async"></figure>
+            <figure class="ph r-2-3"><img data-ei="p05-img3" src="img/05-soho-frame3.jpg" alt="뉴욕 소호의 녹색 주철 파사드 건물" onerror="kbmFallback(this,'nyc','NEW YORK · SOHO')" loading="lazy" decoding="async"></figure>
+          </div>
+          <span class="film-edge" aria-hidden="true"><span>35MM · 2 : 3</span><span>14</span><span>15</span><span>16</span></span>
+        </div>
+        <p class="cap" data-e="p05-06"><b>SoHo</b>눈 녹은 자갈길과 주철(캐스트 아이언) 건물. 필름 세 컷으로 기록한 소호의 겨울. <span class="credit">PHOTO · Emperor of Emperors · CC BY-SA 4.0 / Elisa.rolle · CC BY-SA 3.0</span></p>
+        <h3 class="hed" data-e="p05-07"><small>USA · SKIN</small>스킨미니멀리즘 — 짧아진 루틴, 길어진 자외선 차단</h3>
+        <div class="txt cols-2 fill fit" data-e="p05-08"><p>뉴욕의 겨울 아침은 빠르다. 소호의 출근길에서 만난 뷰티 에디터들은 하나같이 ‘단계를 줄였다’고 말한다. 클렌저, 세럼 하나, 보습제, 자외선 차단제. 대신 한 제품이 여러 역할을 하도록 고르고, 성분표를 끝까지 읽는다.</p><p>스킨미니멀리즘은 ‘아무것도 하지 않기’가 아니라 ‘필요한 것만 정확히 하기’다. 피부 본연의 질감과 주근깨를 가리지 않는 얇은 베이스, 손가락으로 두드린 크림 블러셔, 빗어서 정돈만 한 눈썹이 짝을 이룬다.</p><div class="minibox"><b>SOHO 4-STEP · 아침 10분</b>세안 → 세럼 하나 → 보습 → SPF. 나머지는 모두 ‘선택’이다.</div><p>뉴욕의 수돗물은 대체로 연수로 알려져 있다. 연수에서는 세정제가 미끄럽게 남는 느낌이 들기 쉬워, 저자극 세정과 충분한 헹굼을 강조하는 목소리가 많다. 칼바람이 부는 날에는 자외선 차단제 위에 얇은 밤을 덧바르는 것이 소호식 마무리다.</p></div>
+      </div>
+      <div class="vs" aria-hidden="true"><span>VS</span></div>
+      <div class="side">
+        <div class="city-lab"><span>PARIS · HAUSSMANN · 9e ARR.</span><span>FRANCE · PAR</span></div>
+        <div class="dmat">
+          <div class="dmat-in">
+            <figure class="ph r-4-3">
+              <img data-ei="p05-img4" src="img/05-paris-haussmann.jpg" alt="프랭탕 백화점 옥상에서 본 파리 오스만 지구의 지붕과 에펠탑" onerror="kbmFallback(this,'paris','PARIS · HAUSSMANN')" loading="lazy" decoding="async">
+              <span class="ph-tag">4 : 3 · PARIS</span>
+              <span class="ph-credit" data-e="p05-09">PHOTO · Romain Martins · CC BY-SA 3.0</span>
+            </figure>
+          </div>
+          <div class="dmat-cap"><span>DOUBLE MAT · 4 : 3</span><span>LES TOITS DE PARIS</span></div>
+        </div>
+        <p class="cap" data-e="p05-10"><b>HAUSSMANN</b>프랭탕 백화점 옥상에서 본 오스만 지구의 아연 지붕들, 그리고 멀리 에펠탑.</p>
+        <h3 class="hed" data-e="p05-11"><small>FRANCE · HAIR &amp; BOTANICAL</small>조각적 시뇽과 보태니컬 쿠튀르</h3>
+        <div class="txt cols-2 fill fit" data-e="p05-12"><p>파리의 백스테이지에서 올겨울 가장 자주 본 머리는 낮게 틀어 올린 시뇽이다. 다만 매끈하게 붙이지 않는다. 손가락으로 볼륨을 조각하듯 비틀어 올리고, 핀 몇 개로 고정한 뒤 잔머리를 그대로 둔다. 흐트러짐까지 계산한 ‘조각적 시뇽’이다.</p><p>피부와 향은 정원에서 온다. 장미수·카모마일·라벤더 같은 식물성 미스트로 메이크업 전후를 정돈하고, 립은 말린 장미나 와인빛을 손가락으로 두드려 번지듯 바른다. 런웨이의 꽃 자수와 식물 프린트까지 더해져, 편집국은 이 흐름을 ‘보태니컬 쿠튀르’라 부르기로 했다.</p><p>파리의 수돗물은 석회질이 많은 경수로 알려져 있다. 그래서 파리지앵의 욕실에는 미셀라 워터와 헹굼용 식초 린스, 모발 끝 보습 오일이 오래된 친구처럼 놓여 있다.</p></div>
+      </div>
+    </div>
+    <section class="pal-wrap grow fit">
+      <h3 class="sec-h" data-e="p05-13">대서양 양안 팔레트 인덱스 <small>ATLANTIC PALETTE INDEX · NYC × PARIS</small></h3>
+      <div class="pal" data-e="p05-14">
+        <div class="pal-h"><b>뉴욕</b><span>NYC · 6 TONES<br>미니멀 · 도시 소재</span></div>
+        <div class="sw" style="--c:#5C6670"><i></i><b>허드슨 슬레이트</b><code>#5C6670</code><span>그레이 섀도 · 네일</span></div>
+        <div class="sw" style="--c:#2B2B2E"><i></i><b>캐스트아이언 잉크</b><code>#2B2B2E</code><span>아이라인 · 마스카라</span></div>
+        <div class="sw" style="--c:#9A4A3A"><i></i><b>소호 브릭</b><code>#9A4A3A</code><span>크림 블러셔 · 립</span></div>
+        <div class="sw" style="--c:#E6D2BF"><i></i><b>베어 펩타이드</b><code>#E6D2BF</code><span>얇은 스킨 베이스</span></div>
+        <div class="sw" style="--c:#D8D3CA"><i></i><b>포그 린넨</b><code>#D8D3CA</code><span>코트 · 니트 레이어</span></div>
+        <div class="sw" style="--c:#D9A441"><i></i><b>크로스워크 앰버</b><code>#D9A441</code><span>포인트 액세서리</span></div>
+      </div>
+      <div class="pal" data-e="p05-15">
+        <div class="pal-h"><b>파리</b><span>PAR · 6 TONES<br>보태니컬 · 석회석</span></div>
+        <div class="sw" style="--c:#A8B7BC"><i></i><b>센 미스트</b><code>#A8B7BC</code><span>쿨톤 섀도</span></div>
+        <div class="sw" style="--c:#7D8489"><i></i><b>징크 루프</b><code>#7D8489</code><span>그레이 아이라이너</span></div>
+        <div class="sw" style="--c:#B77A7A"><i></i><b>드라이드 로즈</b><code>#B77A7A</code><span>번지는 립 · 치크</span></div>
+        <div class="sw" style="--c:#6C2333"><i></i><b>보르도 벨벳</b><code>#6C2333</code><span>저녁의 립</span></div>
+        <div class="sw" style="--c:#6A4935"><i></i><b>시뇽 체스트넛</b><code>#6A4935</code><span>헤어 컬러</span></div>
+        <div class="sw" style="--c:#E8DFCF"><i></i><b>라임스톤</b><code>#E8DFCF</code><span>트렌치 · 캐시미어</span></div>
+      </div>
+    </section>
+    <footer class="slug"><span>KBM-01-2026 · P.05 / 07 · 미국 · 유럽</span><span class="cbar"><i></i><i></i><i></i><i></i><i></i></span><span>무가지 · 비매품 · NOT FOR SALE</span></footer>
+  </div>
+</article>
+</section>
+
+<!-- ═════════ 06 5개국 비교 ═════════ -->
+<section class="frame" id="p06" data-label="P.06 · 5개국 비교" aria-label="제6면 5개국 비교">
+<article class="sheet">
+  <span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span>
+  <svg class="reg t" viewBox="0 0 12 12" aria-hidden="true"><use href="#reg"/></svg><svg class="reg b" viewBox="0 0 12 12" aria-hidden="true"><use href="#reg"/></svg>
+  <svg class="wm" viewBox="0 0 400 400" style="width:760px;height:760px;left:70px;top:300px" aria-hidden="true"><use href="#wm-globe"/></svg>
+  <div class="pg">
+    <header class="rh"><div class="rh-l"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#kbm-logo"/></svg><b>케이뷰티매거진</b><span>THE K-BEAUTY EDITORIAL JOURNAL</span></div><div class="rh-c" data-e="p06-01">제1호 · ISSUE 01 · 2026년 11월 29일 일요일</div><div class="rh-r"><span class="no">06</span>5개국 비교 <i>FIVE-CITY MATRIX</i></div></header>
+    <div class="headrow">
+      <div><div class="kicker" data-e="p06-02">FIVE-CITY MATRIX · 한 · 일 · 중 · 미 · 유럽</div><h2 class="hed" data-e="p06-03">다섯 도시,<br>다섯 개의 아름다움 문법</h2></div>
+      <div><p class="dek" data-e="p06-04">같은 겨울을 다르게 건너는 법. 미용·피부·메이크업·패션의 코드를 한 표에 겹치고, 기후와 물이 그 차이를 어떻게 만드는지 짚었다.</p><div class="by" data-e="p06-05">정리 · 뷰티 데스크 / 지표는 공개 자료 기반 근사치</div></div>
+    </div>
+    <section>
+      <h3 class="sec-h" data-e="p06-06">미용 · 피부 · 패션 코드 비교 매트릭스 <small>BEAUTY CODE MATRIX</small></h3>
+      <table class="tbl mx" data-e="p06-07">
+        <thead><tr><th>코드</th><th><b>01</b>한국 SEL</th><th><b>02</b>일본 TYO</th><th><b>03</b>중국 SHA</th><th><b>04</b>미국 NYC</th><th><b>05</b>유럽 PAR</th></tr></thead>
+        <tbody>
+          <tr><td>키워드</td><td>레이어 · 장벽</td><td>누케칸 · 투명감</td><td>바오양 · 윤기</td><td>미니멀 · 성분</td><td>시뇽 · 보태니컬</td></tr>
+          <tr><td>헤어 코드</td><td>허쉬컷·커튼 뱅 레이어드</td><td>시스루 뱅, 젖은 질감</td><td>길고 곧은 윤기 생머리</td><td>블로아웃, 자연스러운 웨이브</td><td>낮게 비튼 조각적 시뇽</td></tr>
+          <tr><td>피부 코드</td><td>약산성 · 다단계 레이어링</td><td>얇고 투명한 베이스 케어</td><td>본초 성분, 안에서 기르는 광</td><td>단계 축소, 다기능 제품</td><td>식물성 미스트, 경수 대응</td></tr>
+          <tr><td>메이크업</td><td>물광 베이스, 블러 립</td><td>시어 치크, 립밤 컬러</td><td>또렷한 눈썹, 클래식 레드</td><td>크림 블러셔, 주근깨 노출</td><td>번지는 장미·와인 립</td></tr>
+          <tr><td>패션 코드</td><td>린넨·울 레이어드, 오버핏</td><td>무채색 여백, 롱 실루엣</td><td>신중식 칼라, 실크</td><td>아키텍처럴 테일러링</td><td>트렌치·캐시미어, 스카프</td></tr>
+          <tr><td>겨울 핵심</td><td>미온수 세안, 장벽 크림</td><td>동백 오일, 정전기 케어</td><td>수분 보충, 수면 습관</td><td>충분한 헹굼, 보습</td><td>미셀라 워터, 필터 샤워</td></tr>
+        </tbody>
+      </table>
+    </section>
+    <div class="colon">
+      <div class="col" style="width:168px"><div class="col-meta" data-e="p06-08"><b>01</b>SEL · 37.57°N 126.98°E<br>UTC+9 · 남산서울타워<span>층을 겹치고 장벽을 지키는, 단계의 도시.</span></div><figure class="ph" style="height:250px"><img data-ei="p06-img1" src="img/06-sel-bukchon-namsan.jpg" alt="북촌 한옥 지붕 사이로 보이는 남산서울타워" onerror="kbmFallback(this,'seoul','01 SEL · SEOUL')" loading="lazy" decoding="async" style="object-position:52% 50%"><span class="ph-tag">01 SEL</span></figure></div>
+      <div class="col" style="width:146px"><div class="col-meta" data-e="p06-09"><b>02</b>TYO · 35.68°N 139.69°E<br>UTC+9 · 오모테산도<span>덜어내서 투명해지는 도시.</span></div><figure class="ph" style="height:276px"><img data-ei="p06-img2" src="img/06-tyo-omotesando-dusk.jpg" alt="해 질 녘 육교에서 내려다본 오모테산도 대로" onerror="kbmFallback(this,'tokyo','02 TYO · TOKYO')" loading="lazy" decoding="async"><span class="ph-tag">02 TYO</span></figure></div>
+      <div class="col" style="width:176px"><div class="col-meta" data-e="p06-10"><b>03</b>SHA · 31.23°N 121.47°E<br>UTC+8 · 둥팡밍주<span>시간을 들여 윤기를 기르는 도시.</span></div><figure class="ph" style="height:224px"><img data-ei="p06-img3" src="img/06-sha-pudong.jpg" alt="황푸강 너머 푸둥 스카이라인" onerror="kbmFallback(this,'shanghai','03 SHA · SHANGHAI')" loading="lazy" decoding="async" style="object-position:40% 50%"><span class="ph-tag">03 SHA</span></figure></div>
+      <div class="col" style="width:150px"><div class="col-meta" data-e="p06-11"><b>04</b>NYC · 40.71°N 74.01°W<br>UTC−5 · 소호 주철지구<span>필요한 것만 정확히 하는 도시.</span></div><figure class="ph" style="height:264px"><img data-ei="p06-img4" src="img/06-nyc-soho.jpg" alt="뉴욕 소호 주철 건축 역사지구의 유리 건물" onerror="kbmFallback(this,'nyc','04 NYC · NEW YORK')" loading="lazy" decoding="async"><span class="ph-tag">04 NYC</span></figure></div>
+      <div class="col" style="width:156px"><div class="col-meta" data-e="p06-12"><b>05</b>PAR · 48.86°N 2.35°E<br>UTC+1 · 에펠탑<span>흐트러짐까지 빚어내는 도시.</span></div><figure class="ph" style="height:238px"><img data-ei="p06-img5" src="img/06-par-eiffel.jpg" alt="트로카데로 정원에서 본 에펠탑" onerror="kbmFallback(this,'paris','05 PAR · PARIS')" loading="lazy" decoding="async" style="object-position:50% 40%"><span class="ph-tag">05 PAR</span></figure></div>
+    </div>
+    <section class="ind grow fit">
+      <h3 class="sec-h" data-e="p06-13">5개 도시 기후 · 수질 대응 핵심 지표 <small>CLIMATE &amp; WATER INDEX</small></h3>
+      <div class="ind-grid" data-e="p06-14">
+        <div class="h">도시</div>
+        <div class="h">1월 평균기온<small>°C · 눈금 −5 ~ +10 · 0 기준선</small></div>
+        <div class="h">1월 평균 상대습도<small>% · 눈금 0 ~ 100</small></div>
+        <div class="h">수돗물 경도<small>mg/L(CaCO₃) · 점선 75 · 150</small></div>
+        <div class="h">대응 핵심 처방</div>
+
+        <div class="c ind-city"><b>서울</b><span>01 SEL</span></div>
+        <div class="c"><div class="bar" title="서울 1월 평균기온 약 −2°C"><span class="zero" style="left:33.33%"></span><i class="neg" style="left:20%;width:13.33%"></i></div><div class="val">약 −2°C<small>영하권</small></div></div>
+        <div class="c"><div class="bar" title="서울 1월 평균 상대습도 약 58%"><i class="mag" style="width:58%"></i></div><div class="val">약 58%<small>건조</small></div></div>
+        <div class="c"><div class="bar" title="서울 수돗물 경도 약 50–70 mg/L"><span class="tick" style="left:25%"></span><span class="tick" style="left:50%"></span><i class="mag" style="width:20%"></i></div><div class="val">약 50–70<small>연수</small></div></div>
+        <div class="c ind-rx"><b>장벽 크림 + 가습.</b> 세안 후 1~3분 안에 첫 보습, 실내 습도 40~60%.</div>
+
+        <div class="c ind-city"><b>도쿄</b><span>02 TYO</span></div>
+        <div class="c"><div class="bar" title="도쿄 1월 평균기온 약 5°C"><span class="zero" style="left:33.33%"></span><i class="pos" style="left:33.33%;width:33.33%"></i></div><div class="val">약 5°C<small>온화·건조</small></div></div>
+        <div class="c"><div class="bar" title="도쿄 1월 평균 상대습도 약 51%"><i class="mag" style="width:51%"></i></div><div class="val">약 51%<small>가장 건조</small></div></div>
+        <div class="c"><div class="bar" title="도쿄 수돗물 경도 약 50–70 mg/L"><span class="tick" style="left:25%"></span><span class="tick" style="left:50%"></span><i class="mag" style="width:20%"></i></div><div class="val">약 50–70<small>연수</small></div></div>
+        <div class="c ind-rx"><b>보습 + 정전기 케어.</b> 동백 오일은 소량, 머플러·니트 마찰 줄이기.</div>
+
+        <div class="c ind-city"><b>상하이</b><span>03 SHA</span></div>
+        <div class="c"><div class="bar" title="상하이 1월 평균기온 약 5°C"><span class="zero" style="left:33.33%"></span><i class="pos" style="left:33.33%;width:33.33%"></i></div><div class="val">약 5°C<small>습한 추위</small></div></div>
+        <div class="c"><div class="bar" title="상하이 1월 평균 상대습도 약 74%"><i class="mag" style="width:74%"></i></div><div class="val">약 74%<small>습함</small></div></div>
+        <div class="c"><div class="bar" title="상하이 수돗물 경도 약 110–150 mg/L"><span class="tick" style="left:25%"></span><span class="tick" style="left:50%"></span><i class="mag" style="width:43.33%"></i></div><div class="val">약 110–150<small>중경수</small></div></div>
+        <div class="c ind-rx"><b>세정 후 즉시 보습.</b> 습해도 차가운 바람 — 두피 청결과 수면 습관.</div>
+
+        <div class="c ind-city"><b>뉴욕</b><span>04 NYC</span></div>
+        <div class="c"><div class="bar" title="뉴욕 1월 평균기온 약 1°C"><span class="zero" style="left:33.33%"></span><i class="pos" style="left:33.33%;width:6.67%"></i></div><div class="val">약 1°C<small>칼바람</small></div></div>
+        <div class="c"><div class="bar" title="뉴욕 1월 평균 상대습도 약 61%"><i class="mag" style="width:61%"></i></div><div class="val">약 61%<small>보통</small></div></div>
+        <div class="c"><div class="bar" title="뉴욕 수돗물 경도 약 15–30 mg/L"><span class="tick" style="left:25%"></span><span class="tick" style="left:50%"></span><i class="mag" style="width:7.5%"></i></div><div class="val">약 15–30<small>연수</small></div></div>
+        <div class="c ind-rx"><b>충분한 헹굼.</b> 연수의 미끈함에 대비하고, 칼바람엔 SPF 위에 밤 한 겹.</div>
+
+        <div class="c ind-city"><b>파리</b><span>05 PAR</span></div>
+        <div class="c"><div class="bar" title="파리 1월 평균기온 약 5°C"><span class="zero" style="left:33.33%"></span><i class="pos" style="left:33.33%;width:33.33%"></i></div><div class="val">약 5°C<small>흐림·온화</small></div></div>
+        <div class="c"><div class="bar" title="파리 1월 평균 상대습도 약 86%"><i class="mag" style="width:86%"></i></div><div class="val">약 86%<small>가장 습함</small></div></div>
+        <div class="c"><div class="bar" title="파리 수돗물 경도 약 250–300 mg/L"><span class="tick" style="left:25%"></span><span class="tick" style="left:50%"></span><i class="mag" style="width:91.67%"></i></div><div class="val">약 250–300<small>경수</small></div></div>
+        <div class="c ind-rx"><b>미셀라 워터 · 샤워 필터.</b> 석회 잔여감에는 헹굼 린스와 모발 끝 오일.</div>
+      </div>
+      <p class="tbl-note" data-e="p06-15">* 기온·습도는 각 도시 대표 관측소의 1991–2020 평년값을 반올림한 근사치, 수돗물 경도는 상수도 공개 자료에 기반한 대략적 범위이며 지역·시기에 따라 다릅니다. 막대 길이는 범위의 중간값 기준. 편집 참고용.</p>
+    </section>
+    <footer class="slug"><span>KBM-01-2026 · P.06 / 07 · 5개국 비교</span><span class="cbar"><i></i><i></i><i></i><i></i><i></i></span><span>무가지 · 비매품 · NOT FOR SALE</span></footer>
+  </div>
+</article>
+</section>
+
+<!-- ═════════ 07 판권지 ═════════ -->
+<section class="frame" id="p07" data-label="P.07 · 판권지" aria-label="제7면 판권지">
+<article class="sheet">
+  <span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span>
+  <svg class="reg t" viewBox="0 0 12 12" aria-hidden="true"><use href="#reg"/></svg><svg class="reg b" viewBox="0 0 12 12" aria-hidden="true"><use href="#reg"/></svg>
+  <svg class="wm" viewBox="0 0 400 300" style="width:700px;height:525px;left:-40px;bottom:-20px" aria-hidden="true"><use href="#lm-seine"/></svg>
+  <svg class="wm" viewBox="0 0 400 400" style="width:420px;height:420px;right:-60px;top:560px" aria-hidden="true"><use href="#wm-compass"/></svg>
+  <div class="pg">
+    <header class="rh"><div class="rh-l"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#kbm-logo"/></svg><b>케이뷰티매거진</b><span>THE K-BEAUTY EDITORIAL JOURNAL</span></div><div class="rh-c" data-e="p07-01">제1호 · ISSUE 01 · 2026년 11월 29일 일요일</div><div class="rh-r"><span class="no">07</span>판권지 <i>COLOPHON</i></div></header>
+    <div class="headrow">
+      <div><div class="kicker" data-e="p07-02">COLOPHON · 판권지 &amp; ARCHIVE</div><h2 class="hed" data-e="p07-03">센강에서 닫는 창간호,<br>다음 물길을 예고하다</h2></div>
+      <div><p class="dek" data-e="p07-04">서울에서 출발한 빨간 비틀이 파리 센강에 닿았다. 다섯 도시 살롱에서 받아 적은 메모와 함께 창간호를 닫는다.</p><div class="by" data-e="p07-05">편집 · 케이뷰티매거진 편집국 / 아카이브 코드 KBM-01-2026</div></div>
+    </div>
+    <div class="p7-pano">
+      <figure class="ph r-239" style="height:350px">
+        <img data-ei="p07-img1" src="img/07-seine-panorama.jpg" alt="미라보 다리에서 바라본 해 질 녘 센강과 프롱 드 센, 멀리 에펠탑" onerror="kbmFallback(this,'seine','PARIS · LA SEINE')" loading="lazy" decoding="async" style="object-position:50% 55%">
+        <span class="ph-tag">2.39 : 1 · PARIS · LA SEINE</span>
+        <figcaption class="ph-cap" data-e="p07-06"><b>LA SEINE</b>미라보 다리에서 본 센강의 저녁. 왼쪽 멀리 에펠탑, 강 건너로 15구의 고층 지구 ‘프롱 드 센’이 불을 밝힌다.</figcaption>
+        <span class="ph-credit" data-e="p07-07">PHOTO · DXR · CC BY-SA 3.0</span>
+      </figure>
+    </div>
+    <section class="notes" aria-label="5개 도시 살롱 아카이브 필드 노트">
+      <div class="note" data-e="p07-08"><b>FIELD NOTE 01 <span>SEL · 성수</span></b><strong>손이 먼저 정하는 층</strong>오전 10시 첫 예약. 디자이너는 커트 전에 손으로 모발을 세 번 들었다 놓으며 무게를 가늠했다. “층은 가위보다 손에서 먼저 정해져요.” 작업대 옆에는 드라이어 대신 굵은 롤 브러시와 실크 스카프가 놓여 있었다.</div>
+      <div class="note" data-e="p07-09"><b>FIELD NOTE 02 <span>TYO · 오모테산도</span></b><strong>다시 꺼낸 세 가닥</strong>스타일링 마지막 단계에서 디자이너는 정돈한 앞머리에서 일부러 세 가닥을 다시 꺼냈다. 완성의 기준이 ‘정돈’이 아니라 ‘여백’이라는 것을 보여 준 장면. 손님은 거울을 보고 천천히 고개를 끄덕였다.</div>
+      <div class="note" data-e="p07-10"><b>FIELD NOTE 03 <span>SHA · 와이탄</span></b><strong>차가 먼저 나오는 상담</strong>상담 테이블에 따뜻한 대추차가 먼저 나왔다. 두피 상담은 수면 시간과 식사 이야기로 시작됐다. “머리카락은 석 달 전의 생활을 보여 줘요.” 이 살롱이 상담 카드 맨 위에 적어 둔 첫 문장이다.</div>
+      <div class="note" data-e="p07-11"><b>FIELD NOTE 04 <span>NYC · 소호</span></b><strong>제품은 네 개뿐</strong>세면대 옆 선반에 놓인 제품은 네 개뿐이었다. 아침 루틴은 커피가 내려지는 시간 안에 끝나야 한다는 것이 이 스튜디오의 원칙. 대신 자외선 차단제만큼은 계절과 상관없이 매일이다.</div>
+      <div class="note" data-e="p07-12"><b>FIELD NOTE 05 <span>PAR · 마레</span></b><strong>핀 하나를 빼는 이유</strong>시뇽을 고정한 핀은 일곱 개. 디자이너는 마지막에 핀 하나를 빼며 말했다. “조금 무너질 자리를 남겨 둬야 하루 종일 예뻐요.” 창밖으로 센강의 회색 물빛이 천천히 흘러갔다.</div>
+    </section>
+    <div class="p7-foot grow fit">
+      <section class="next">
+        <div class="kicker" data-e="p07-13">NEXT ISSUE · 제2호 예고</div>
+        <h3 data-e="p07-14">「물의 도시들」<br>수질과 피부, 그리고 봄의 레이어</h3>
+        <ul data-e="p07-15">
+          <li>경수와 연수 — 세안·샴푸 물이 피부와 모발에 남기는 것, 다섯 도시 실험 노트</li>
+          <li>봄 레이어드 컷의 변주 — 무게를 덜어내는 세 가지 방법</li>
+          <li>위도별 자외선 지도 — 서울에서 파리까지, 봄철 차단 전략</li>
+          <li>살롱 아카이브 2 — 새로운 세 도시의 필드 노트 (가제)</li><li>독자 편지 — 창간호를 읽은 당신의 거울 앞 5분</li>
+        </ul>
+        <p class="when" data-e="p07-16">2027 SPRING/SUMMER · 제2호 · 7P 무가지 브로드시트 · 발행 예정</p>
+      </section>
+      <section class="colo">
+        <div class="colo-l">
+          <svg class="logo" viewBox="0 0 100 100" role="img" aria-label="코발트 그리드 로고"><use href="#kbm-logo"/></svg>
+          <div class="code">01 SWISS<br>COBALT</div>
+          <svg class="barcode" viewBox="0 0 92 44" aria-hidden="true"><g fill="#F6F3EC"><rect x="0" width="2" height="44"/><rect x="4" width="1" height="44"/><rect x="7" width="3" height="44"/><rect x="12" width="1" height="44"/><rect x="15" width="2" height="44"/><rect x="19" width="1" height="44"/><rect x="22" width="3" height="44"/><rect x="27" width="1" height="44"/><rect x="30" width="2" height="44"/><rect x="34" width="3" height="44"/><rect x="39" width="1" height="44"/><rect x="42" width="2" height="44"/><rect x="46" width="1" height="44"/><rect x="49" width="3" height="44"/><rect x="54" width="1" height="44"/><rect x="57" width="2" height="44"/><rect x="61" width="1" height="44"/><rect x="64" width="3" height="44"/><rect x="69" width="2" height="44"/><rect x="73" width="1" height="44"/><rect x="76" width="2" height="44"/><rect x="80" width="1" height="44"/><rect x="83" width="3" height="44"/><rect x="88" width="1" height="44"/><rect x="90" width="2" height="44"/></g></svg>
+          <div class="code" data-e="p07-17">KBM-01-2026</div>
+          <small>ARCHIVE CODE · 무가지</small>
+        </div>
+        <div class="colo-r">
+          <h4 data-e="p07-18">판권 <small>COLOPHON · IMPRINT</small></h4>
+          <dl class="colo-dl" data-e="p07-19">
+            <dt>제호</dt><dd>케이뷰티매거진 (THE K-BEAUTY EDITORIAL JOURNAL)</dd>
+            <dt>호수</dt><dd>제1호 · ISSUE 01 · AUTUMN/WINTER 2026</dd>
+            <dt>발행일</dt><dd>2026년 11월 29일 일요일</dd>
+            <dt>발행 · 편집</dt><dd>케이뷰티매거진 편집국</dd>
+            <dt>아트 디렉션</dt><dd>KBM 디자인 데스크 · 로고 01 SWISS COBALT</dd>
+            <dt>판형</dt><dd>세로 3 : 4.2 · 7P 무가지 브로드시트 (웹 · A4 인쇄)</dd>
+            <dt>가격</dt><dd>비매품 · 무가지 FREE · NOT FOR SALE</dd>
+            <dt>아카이브</dt><dd>KBM-01-2026</dd>
+          </dl>
+          <div class="credits" data-e="p07-20"><b>PHOTO CREDITS · Wikimedia Commons</b> — P.01 Gaël Chardon (CC BY-SA 2.0) · P.02 CartoonChess (CC BY-SA 4.0), johnrosman (CC BY 2.0) · P.03 SpaceshipMe (CC0) · P.04 Syced (CC0), Ermell (CC0) · P.05 Emperor of Emperors (CC BY-SA 4.0), Elisa.rolle (CC BY-SA 3.0), Romain Martins (CC BY-SA 3.0) · P.06 Joannesheppard (CC BY-SA 4.0), gog.creator (CC BY 4.0), shankar s. (CC BY 2.0), Elisa.rolle (CC BY-SA 3.0), NonOmnisMoriar (CC BY-SA 3.0) · P.07 DXR (CC BY-SA 3.0). 모든 사진은 크기·색 보정 및 크롭되었으며 원본과 라이선스 전문은 각 파일의 커먼즈 페이지에서 확인할 수 있습니다.</div>
+          <p class="stmt" data-e="p07-21">본지는 판매·결제 요소가 없는 순수 에디토리얼 무가지입니다. 하단 배너의 브랜드와 살롱 필드 노트는 창간호를 위해 편집국이 구성한 에디토리얼 콘텐츠이며, 어떤 상품도 판매하지 않습니다.</p>
+        </div>
+      </section>
+    </div>
+    <footer class="slug"><span>KBM-01-2026 · P.07 / 07 · 판권지</span><span class="cbar"><i></i><i></i><i></i><i></i><i></i></span><span>무가지 · 비매품 · NOT FOR SALE</span></footer>
+  </div>
+</article>
+</section>
+</main>
+
+<!-- ═════════ 하단 도크: 다국어 에디토리얼 배너 + 비틀 주행 도로 ═════════ -->
+<div class="dock" id="dock">
+  <div class="adbar" id="adbar" role="region" aria-label="다국어 패션·뷰티 에디토리얼 배너" aria-roledescription="carousel">
+    <span class="ad-chip">AD · EDITORIAL</span>
+    <button type="button" class="ad-body" id="adBody" aria-haspopup="dialog" aria-controls="lookbook">
+      <span class="ad-lang" id="adLang"></span>
+      <span class="ad-brand" id="adBrand"></span>
+      <span class="ad-copy" id="adCopy"></span>
+      <span class="ad-look">LOOKBOOK ↗</span>
+    </button>
+    <span class="ad-prog" aria-hidden="true"><i id="adProg"></i></span>
+    <span class="ad-count" id="adCount" aria-live="off"></span>
+    <button type="button" class="ad-next" id="adNext">NEXT AD ▸</button>
+  </div>
+  <div class="road" id="road" aria-label="서울에서 파리까지 이정표 도로">
+    <div class="road-sky"></div>
+    <div class="ms" data-ms="0" style="left:8%"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#lm-seoul"/></svg><b>01 SEL<small>SEOUL</small></b></div>
+    <div class="ms" data-ms="1" style="left:29%"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#lm-tokyo"/></svg><b>02 TYO<small>TOKYO</small></b></div>
+    <div class="ms" data-ms="2" style="left:50%"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#lm-shanghai"/></svg><b>03 SHA<small>SHANGHAI</small></b></div>
+    <div class="ms" data-ms="3" style="left:71%"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#lm-nyc"/></svg><b>04 NYC<small>NEW YORK</small></b></div>
+    <div class="ms" data-ms="4" style="left:92%"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#lm-paris"/></svg><b>05 PAR<small>PARIS</small></b></div>
+    <div class="horizon"></div>
+    <div class="asphalt"></div>
+    <div class="curb"></div>
+    <span class="now" id="nowDriving">NOW DRIVING · SEOUL</span>
+    <button type="button" class="car" id="car" aria-label="빨간 클래식 비틀 — 누르면 클랙슨">
+      <span class="bubble" id="bubble" aria-hidden="true"></span>
+      <span class="car-hop" style="display:block"><span class="car-flip" id="carFlip" style="display:block">
+        <svg id="beetle" viewBox="0 0 240 112" aria-hidden="true">
+          <defs>
+            <linearGradient id="btBodyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7d89"/><stop offset=".15" stop-color="#e52a41"/><stop offset=".5" stop-color="#b8102a"/><stop offset=".8" stop-color="#7a0717"/><stop offset="1" stop-color="#40030b"/></linearGradient>
+            <linearGradient id="btSideG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".32"/><stop offset=".28" stop-color="#fff" stop-opacity="0"/><stop offset=".55" stop-color="#fff" stop-opacity=".14"/><stop offset=".78" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".34"/></linearGradient>
+            <linearGradient id="btGlassG" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#62748a"/><stop offset=".45" stop-color="#1d2733"/><stop offset="1" stop-color="#0a0e14"/></linearGradient>
+            <linearGradient id="btChromeG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".3" stop-color="#d5d9df"/><stop offset=".5" stop-color="#686e76"/><stop offset=".68" stop-color="#f0f2f5"/><stop offset="1" stop-color="#878d95"/></linearGradient>
+            <radialGradient id="btHubG" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#c9ced5"/><stop offset="1" stop-color="#565d66"/></radialGradient>
+            <radialGradient id="btShineG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+            <radialGradient id="btShadowG" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+            <radialGradient id="btLampG" cx=".4" cy=".4" r=".7"><stop offset="0" stop-color="#fffdf2"/><stop offset=".6" stop-color="#f1e3b0"/><stop offset="1" stop-color="#b39b62"/></radialGradient>
+            <clipPath id="btWinClip"><path d="M60 47C64 37 76 30 93 28H97V47Z M102 27.5C122 25.5 139 27 148 32.5L159 47H102Z"/></clipPath>
+          </defs>
+          <ellipse cx="122" cy="105" rx="110" ry="6" fill="url(#btShadowG)"/>
+          <g class="bt-bob">
+            <path d="M22 86C14 80 14 66 22 56C34 38 62 22 100 19C124 17 142 20 152 28C160 34 166 42 170 50C188 52 206 56 216 64C222 69 225 77 223 86Z" fill="url(#btBodyG)"/>
+            <path d="M22 86C14 80 14 66 22 56C34 38 62 22 100 19C124 17 142 20 152 28C160 34 166 42 170 50C188 52 206 56 216 64C222 69 225 77 223 86Z" fill="url(#btSideG)"/>
+            <path d="M150 27C158 33 165 41 170 50L165.5 50.5C160.5 42.5 155 36 147.5 30Z" fill="url(#btGlassG)"/>
+            <path d="M60 47C64 37 76 30 93 28H97V47Z" fill="url(#btGlassG)"/>
+            <path d="M102 27.5C122 25.5 139 27 148 32.5L159 47H102Z" fill="url(#btGlassG)"/>
+            <g clip-path="url(#btWinClip)" fill="#fff" opacity=".24"><path d="M68 50L92 22H100L76 50Z"/><path d="M116 50L140 22H147L123 50Z"/><path d="M128 50L152 22H155L131 50Z"/></g>
+            <g fill="none" stroke="url(#btChromeG)" stroke-width="1.5"><path d="M60 47C64 37 76 30 93 28H97V47Z"/><path d="M102 27.5C122 25.5 139 27 148 32.5L159 47H102Z"/><path d="M146 31.5L149.5 47"/></g>
+            <g fill="none" stroke="#5e0613" stroke-width=".9"><path d="M99.5 25V84"/><path d="M160 48C163.5 60 163.5 72 159.5 84"/><path d="M25 62h8M24 65h9M24 68h9M25 71h8"/></g>
+            <rect x="104" y="51" width="10" height="2.6" rx="1.3" fill="url(#btChromeG)"/>
+            <path d="M24 56C60 49 150 48 216 63" fill="none" stroke="#fff" stroke-opacity=".32" stroke-width="1.1"/>
+            <path d="M58 31C84 21 124 17 146 24" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2.2" stroke-linecap="round"/>
+            <ellipse cx="108" cy="27" rx="42" ry="7" fill="url(#btShineG)" opacity=".7"/>
+            <path d="M176 54C192 55 206 59 214 66" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.4" stroke-linecap="round"/>
+            <circle cx="58" cy="40" r="2.6" fill="#fff" opacity=".7"/><circle cx="196" cy="58" r="1.8" fill="#fff" opacity=".55"/>
+            <path d="M22 86C60 84 180 84 223 86" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="3"/>
+            <ellipse cx="63" cy="88" rx="21.5" ry="20.5" fill="#1a080b"/>
+            <ellipse cx="183" cy="88" rx="21.5" ry="20.5" fill="#1a080b"/>
+          </g>
+          <g transform="translate(63 88)">
+            <g class="wrot">
+              <circle r="17" fill="#121212"/><circle r="15.7" fill="none" stroke="#2c2c2c" stroke-width="1"/>
+              <circle r="12" fill="none" stroke="#f3efe6" stroke-width="4"/>
+              <circle r="9.6" fill="#a7adb5"/><circle r="9.6" fill="none" stroke="#eceff2" stroke-width=".8"/>
+              <g fill="#5d636b"><circle cx="0" cy="-7.6" r="1"/><circle cx="7.23" cy="-2.35" r="1"/><circle cx="4.47" cy="6.15" r="1"/><circle cx="-4.47" cy="6.15" r="1"/><circle cx="-7.23" cy="-2.35" r="1"/></g>
+              <circle r="5.6" fill="url(#btHubG)"/><path d="M-3.2 0H3.2M0-3.2V3.2" stroke="#7a8088" stroke-width=".9"/>
+              <circle cx="0" cy="-12" r="1.4" fill="#C8A97E"/>
+            </g>
+            <circle cx="-1.6" cy="-1.8" r="4.2" fill="url(#btShineG)" opacity=".6"/>
+          </g>
+          <g transform="translate(183 88)">
+            <g class="wrot">
+              <circle r="17" fill="#121212"/><circle r="15.7" fill="none" stroke="#2c2c2c" stroke-width="1"/>
+              <circle r="12" fill="none" stroke="#f3efe6" stroke-width="4"/>
+              <circle r="9.6" fill="#a7adb5"/><circle r="9.6" fill="none" stroke="#eceff2" stroke-width=".8"/>
+              <g fill="#5d636b"><circle cx="0" cy="-7.6" r="1"/><circle cx="7.23" cy="-2.35" r="1"/><circle cx="4.47" cy="6.15" r="1"/><circle cx="-4.47" cy="6.15" r="1"/><circle cx="-7.23" cy="-2.35" r="1"/></g>
+              <circle r="5.6" fill="url(#btHubG)"/><path d="M-3.2 0H3.2M0-3.2V3.2" stroke="#7a8088" stroke-width=".9"/>
+              <circle cx="0" cy="-12" r="1.4" fill="#C8A97E"/>
+            </g>
+            <circle cx="-1.6" cy="-1.8" r="4.2" fill="url(#btShineG)" opacity=".6"/>
+          </g>
+          <g class="bt-bob">
+            <path d="M31 89C31 70 44 59 62 58C80 57 93 68 95 89L85 89C84 77 75 68 63 68C51 68 42 77 41 89Z" fill="url(#btBodyG)" stroke="#5a0612" stroke-width=".6"/>
+            <path d="M151 89C152 68 166 58 184 58C201 58 213 68 215 89L205 89C204 77 195 68 183 68C171 68 162 77 161 89Z" fill="url(#btBodyG)" stroke="#5a0612" stroke-width=".6"/>
+            <path d="M37 77C41 66 51 61 62 61M157 76C161 66 171 61 183 61" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.4" stroke-linecap="round"/>
+            <rect x="93" y="83" width="60" height="5" rx="1" fill="#1b1b1b"/><path d="M93 83.4H153" stroke="url(#btChromeG)" stroke-width="1"/>
+            <ellipse cx="36" cy="71" rx="3.6" ry="6.4" fill="url(#btChromeG)"/><ellipse cx="36" cy="71" rx="2.5" ry="5.2" fill="#ff2f45"/><ellipse cx="35.4" cy="68.6" rx=".9" ry="1.8" fill="#fff" opacity=".7"/>
+            <g transform="rotate(-10 205 68)"><ellipse cx="205" cy="68" rx="5.8" ry="7.4" fill="url(#btChromeG)"/><ellipse cx="205" cy="68" rx="4.5" ry="6.1" fill="url(#btLampG)"/><ellipse cx="203.6" cy="65.6" rx="1.4" ry="2" fill="#fff" opacity=".9"/></g>
+            <rect x="198" y="57.5" width="5" height="2.2" rx="1.1" fill="url(#btChromeG)"/>
+            <rect x="8" y="80" width="24" height="4.8" rx="2.4" fill="url(#btChromeG)"/><path d="M10 76.4H30" stroke="url(#btChromeG)" stroke-width="1.8" stroke-linecap="round"/><rect x="17" y="72" width="3.4" height="13" rx="1.5" fill="url(#btChromeG)"/>
+            <rect x="210" y="80" width="26" height="4.8" rx="2.4" fill="url(#btChromeG)"/><path d="M212 76.4H234" stroke="url(#btChromeG)" stroke-width="1.8" stroke-linecap="round"/><rect x="224" y="72" width="3.4" height="13" rx="1.5" fill="url(#btChromeG)"/>
+          </g>
+        </svg>
+      </span></span>
+    </button>
+  </div>
+</div>
+
+<!-- 패럴랙스 레이어드 베일 -->
+<div class="veil" id="veil" aria-hidden="true">
+  <div class="vl v1"></div>
+  <div class="vl v2"></div>
+  <div class="vl v3"><div class="veil-in" id="veilIn"><span class="vno" id="vNo">01</span><span class="vtt" id="vTitle">표지</span><span class="vcity" id="vCity">SEOUL</span></div></div>
+</div>
+
+<!-- LOOKBOOK 상세 모달 -->
+<div class="modal" id="lookbook" role="dialog" aria-modal="true" aria-labelledby="lbBrand" hidden>
+  <div class="modal-back" data-close></div>
+  <div class="modal-card">
+    <button type="button" class="modal-x" data-close aria-label="룩북 닫기">×</button>
+    <div class="lb-art" id="lbArt"></div>
+    <div class="lb-info">
+      <div class="kicker" id="lbKicker">LOOKBOOK</div>
+      <h3 id="lbBrand"></h3>
+      <p class="lb-copy" id="lbCopy"></p>
+      <p class="lb-desc" id="lbDesc"></p>
+      <ol class="lb-looks" id="lbLooks"></ol>
+      <p class="lb-note" id="lbNote">EDITORIAL CONCEPT · 비매품 · 판매하지 않습니다</p>
+      <div class="lb-nav"><button type="button" id="lbPrev">◂ 이전 룩북</button><button type="button" id="lbNext">다음 룩북 ▸</button></div>
+    </div>
+  </div>
+</div>
+
+<script type="application/json" id="kbm-ads-data">[{"lang":"한국어","native":"한국어 · KOREAN","brand":"메종 한남 아틀리에","sub":"MAISON HANNAM ATELIER","copy":"성수·한남 린넨 테일러링 & 냉압착 카멜리아 오일 에디션","desc":"성수의 작업실과 한남의 언덕 사이에서 만든 겨울 린넨 테일러링. 냉압착 카멜리아 오일로 모발 끝의 결을 정돈하는 에디토리얼 룩북입니다.","looks":["샌드 베이지 린넨 셋업과 와이드 팬츠","냉압착 카멜리아 오일로 마무리한 레이어드 C컬","코발트 울 머플러를 더한 세 겹 레이어링"],"palette":["#1E3A5F","#C8A97E","#EFE7DA"],"motif":"camellia"},{"lang":"일본어","native":"日本語 · JAPANESE","brand":"青山サクラアトリエ","sub":"AOYAMA SAKURA ATELIER","copy":"「素肌の余白と、風を纏う絹の艶。」南青山・祇園限定 椿ヘアグロスオイル & リネンコレクション","desc":"南青山と祇園のアトリエから。素肌の余白を残すシアーなベースと、椿ヘアグロスオイルで仕上げる絹のような艶のルックブック。","looks":["素肌の余白 — シアーベースと血色チーク","椿ヘアグロスオイル — 濡れ感ストレート","生成りリネンのワンピースと絹のスカーフ"],"palette":["#7A2E3A","#E3C3C3","#F4EEE6"],"motif":"silk"},{"lang":"영어","native":"ENGLISH","brand":"MERCER & BLEECKER STUDIO NYC","sub":"SOHO · MARYLEBONE","copy":"“Architectural Tailoring Meets Weightless Peptide Dew.” SoHo & Marylebone Capsule Edition","desc":"Cast-iron lines from SoHo, quiet terraces from Marylebone. A capsule lookbook pairing sharp wool tailoring with a weightless, peptide-dew skin finish.","looks":["Architectural wool blazer in Hudson slate","Weightless peptide-dew skin, brushed-up brows","Fog-linen trench over a cream knit"],"palette":["#2B2B2E","#9A4A3A","#E6E1D8"],"motif":"grid"},{"lang":"프랑스어·영문","native":"FRANÇAIS · ENGLISH","brand":"ATELIER NUKE PARIS","sub":"LE MARAIS · BACKSTAGE","copy":"“Sculpted Chignon & Botanical Mist.” Le Marais Runway Backstage Collection","desc":"Dans les coulisses du Marais : chignon sculpté, brume botanique à la rose et à la camomille. Backstage notes from a Paris runway, as an editorial lookbook.","looks":["Chignon sculpté bas — sculpted low chignon","Brume botanique — rose & chamomile mist","Robe en crêpe bordeaux, foulard en soie"],"palette":["#6C2333","#A8B7BC","#EFE8DA"],"motif":"chignon"}]</script>
+
+<script>
+(function(){
+'use strict';
+var D=document,W=window,root=D.documentElement;
+function $(s,r){try{return (r||D).querySelector(s);}catch(e){return null;}}
+function $$(s,r){try{return Array.prototype.slice.call((r||D).querySelectorAll(s));}catch(e){return [];}}
+function warn(e){try{console.warn('[KBM]',e&&e.message?e.message:e);}catch(_){}}
+function on(el,ev,fn,opt){if(!el||!el.addEventListener)return;el.addEventListener(ev,function(e){try{fn.call(this,e);}catch(err){warn(err);}},opt||false);}
+function raf(fn){try{return (W.requestAnimationFrame||function(f){return setTimeout(function(){f(Date.now());},16);})(fn);}catch(e){return 0;}}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+var store={get:function(k,d){try{var v=W.localStorage.getItem(k);return v===null?d:v;}catch(e){return d;}},set:function(k,v){try{W.localStorage.setItem(k,v);}catch(e){}}};
+var reduceMotion=false;try{reduceMotion=!!(W.matchMedia&&W.matchMedia('(prefers-reduced-motion: reduce)').matches);}catch(e){}
+
+var PAGES=[
+  {no:'01',title:'표지',city:'SEOUL · BUKCHON',pos:.08},
+  {no:'02',title:'한국 · 살롱',city:'SEOUL · SEONGSU',pos:.145},
+  {no:'03',title:'한국 · 피부',city:'SEOUL · HANGANG',pos:.21},
+  {no:'04',title:'일본 · 중국',city:'TOKYO → SHANGHAI',pos:.395},
+  {no:'05',title:'미국 · 유럽',city:'NEW YORK → PARIS',pos:.815},
+  {no:'06',title:'5개국 비교',city:'FIVE CITIES',pos:.87},
+  {no:'07',title:'판권지',city:'PARIS · LA SEINE',pos:.94}
+];
+var MS=[.08,.29,.50,.71,.92];
+var MS_NAME=['SEOUL','TOKYO','SHANGHAI','NEW YORK','PARIS'];
+
+var stage=$('#stage');
+var frames=$$('.frame',stage||D);
+var navBtns=$$('[data-nav]');
+var modeBtns=$$('[data-mode-btn]');
+var state={page:0,mode:'single',sound:store.get('kbm-sound','on')!=='off',busy:false,pending:null};
+
+function isEditing(){return root.classList.contains('kbm-editing');}
+function modalOpen(){var m=$('#lookbook');return !!(m&&!m.hidden);}
+
+/* ── 지면 축척 (900×1260 기준) ── */
+function fit(f){try{if(!f)return;var w=f.clientWidth;if(w>0)f.style.setProperty('--s',(w/900).toFixed(5));}catch(e){warn(e);}}
+function measureChrome(){
+  try{
+    var h=$('#topbar'),d=$('#dock');
+    if(h)root.style.setProperty('--hdr-h',Math.max(0,Math.round(h.getBoundingClientRect().bottom))+'px');
+    if(d)root.style.setProperty('--dock-h',Math.round(d.getBoundingClientRect().height)+'px');
+  }catch(e){warn(e);}
+}
+function fitAll(){frames.forEach(fit);measureChrome();}
+if('ResizeObserver' in W){try{var ro=new ResizeObserver(function(es){es.forEach(function(en){fit(en.target);});});frames.forEach(function(f){ro.observe(f);});}catch(e){warn(e);}}
+on(W,'resize',function(){fitAll();Car.resize();});
+
+/* ── UI 동기화 ── */
+function updateUI(){
+  var p=state.page,pg=PAGES[p]||PAGES[0];
+  navBtns.forEach(function(b){if(+b.getAttribute('data-nav')===p)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
+  var c=$('#pgCounter');if(c)c.textContent=pg.no+' / 07';
+  frames.forEach(function(f,i){f.classList.toggle('is-current',i===p);});
+  var nd=$('#nowDriving');if(nd)nd.textContent='NOW DRIVING · '+pg.no+' '+pg.city;
+  try{var a=navBtns[p];var bar=a&&a.parentNode;if(bar&&bar.scrollTo){var l=a.offsetLeft-(bar.clientWidth-a.offsetWidth)/2;bar.scrollTo({left:Math.max(0,l),behavior:reduceMotion?'auto':'smooth'});}}catch(e){}
+}
+function showOnly(n){frames.forEach(function(f,i){f.classList.toggle('is-active',i===n);});fit(frames[n]);}
+
+/* ── 패럴랙스 레이어드 베일 전환 ── */
+var EASE='cubic-bezier(0.19, 1, 0.22, 1)';
+function finishTransition(){
+  state.busy=false;
+  if(state.pending!==null){var n=state.pending;state.pending=null;if(n!==state.page)go(n);}
+}
+function transition(from,to,dir){
+  var veil=$('#veil'),toEl=frames[to],fromEl=frames[from];
+  var layers=$$('.vl',veil||D),vin=$('#veilIn');
+  var swap=function(){showOnly(to);try{W.scrollTo(0,0);}catch(e){}};
+  if(reduceMotion||!veil||!toEl||!layers.length||typeof veil.animate!=='function'){swap();return;}
+  state.busy=true;
+  try{
+    var pg=PAGES[to];
+    var vNo=$('#vNo'),vT=$('#vTitle'),vC=$('#vCity');
+    if(vNo)vNo.textContent=pg.no;if(vT)vT.textContent=pg.title;if(vC)vC.textContent=pg.city;
+    veil.classList.add('on');
+    var from100=(dir>0?'105%':'-105%'),to100=(dir>0?'-105%':'105%');
+    layers.forEach(function(l,i){l.animate([{transform:'translate3d('+from100+',0,0)'},{transform:'translate3d(0,0,0)'}],{duration:620,delay:i*85,easing:EASE,fill:'both'});});
+    if(vin)vin.animate([{transform:'translate3d('+(dir*90)+'px,0,0)',opacity:0},{transform:'translate3d(0,0,0)',opacity:1}],{duration:760,delay:230,easing:EASE,fill:'both'});
+    if(fromEl&&fromEl.animate)fromEl.animate([{transform:'translate3d(0,0,0)',opacity:1},{transform:'translate3d('+(-dir*80)+'px,0,0)',opacity:.35}],{duration:560,easing:EASE});
+    setTimeout(function(){
+      try{
+        swap();
+        if(toEl.animate)toEl.animate([{transform:'translate3d('+(dir*80)+'px,0,0)',opacity:.25},{transform:'translate3d(0,0,0)',opacity:1}],{duration:980,delay:140,easing:EASE});
+        if(vin)vin.animate([{transform:'translate3d(0,0,0)',opacity:1},{transform:'translate3d('+(-dir*60)+'px,0,0)',opacity:0}],{duration:520,easing:EASE,fill:'both'});
+        layers.slice().reverse().forEach(function(l,i){l.animate([{transform:'translate3d(0,0,0)'},{transform:'translate3d('+to100+',0,0)'}],{duration:760,delay:60+i*95,easing:EASE,fill:'both'});});
+      }catch(e){warn(e);}
+      setTimeout(function(){
+        try{veil.classList.remove('on');layers.concat(vin?[vin]:[]).forEach(function(l){if(l.getAnimations)l.getAnimations().forEach(function(a){a.cancel();});});}catch(e){warn(e);}
+        finishTransition();
+      },60+2*95+760+30);
+    },2*85+420);
+  }catch(e){warn(e);swap();try{veil.classList.remove('on');}catch(_){}state.busy=false;}
+}
+
+/* ── 지면 이동 ── */
+function request(n){
+  n=clamp(+n||0,0,PAGES.length-1);
+  if(state.busy){state.pending=n;return;}
+  if(n===state.page)return;
+  go(n);
+}
+function go(n,opt){
+  opt=opt||{};
+  n=clamp(+n||0,0,PAGES.length-1);
+  var prev=state.page;
+  if(n===prev&&!opt.force)return;
+  var dir=n>=prev?1:-1;
+  state.page=n;
+  updateUI();
+  Car.to(n);
+  if(!opt.silent)honk();
+  try{if(W.history&&history.replaceState)history.replaceState(null,'','#p'+PAGES[n].no);}catch(e){}
+  if(state.mode==='single'){
+    if(opt.instant||n===prev){showOnly(n);try{W.scrollTo(0,0);}catch(e){}}
+    else transition(prev,n,dir);
+  }else{
+    var f=frames[n];
+    try{if(f&&f.scrollIntoView)f.scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'start'});}catch(e){}
+  }
+}
+
+/* ── 보기 모드 ── */
+function setMode(m){
+  if(['single','spread','print'].indexOf(m)<0)m='single';
+  state.mode=m;
+  if(stage)stage.setAttribute('data-mode',m);
+  root.setAttribute('data-view',m);
+  modeBtns.forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-mode-btn')===m));});
+  showOnly(state.page);
+  raf(function(){fitAll();});
+  if(m==='single'){try{W.scrollTo(0,0);}catch(e){}}
+  else setTimeout(function(){try{var f=frames[state.page];if(f&&f.scrollIntoView)f.scrollIntoView({block:'start'});}catch(e){}},40);
+}
+function loadAllImages(){$$('img[loading="lazy"]').forEach(function(i){try{i.loading='eager';}catch(e){}});}
+function waitImages(ms,cb){
+  var imgs=$$('.stage img'),t0=Date.now(),done=false;
+  function fin(){if(done)return;done=true;try{cb();}catch(e){warn(e);}}
+  (function chk(){
+    var ok=imgs.every(function(i){return i.complete||i.getAttribute('data-fb')==='1'||i.style.display==='none';});
+    if(ok||Date.now()-t0>ms)fin();else setTimeout(chk,120);
+  })();
+}
+function doPrint(){
+  setMode('print');loadAllImages();
+  waitImages(2600,function(){setTimeout(function(){try{W.print();}catch(e){warn(e);}},250);});
+}
+on(W,'beforeprint',function(){loadAllImages();fitAll();});
+
+/* ── 클랙슨: Web Audio 합성 5종 ── */
+var Horn=(function(){
+  var ac=null,master=null,curve=null,idx=0;
+  var NAMES=['빵-빵!','빠-밤-빠!','빠아앙—빵!','띠-띠-띠!','부웅—빵!'];
+  function ctx(){
+    if(ac)return ac;
+    var C=W.AudioContext||W.webkitAudioContext;if(!C)return null;
+    ac=new C();
+    master=ac.createGain();master.gain.value=.22;
+    var comp=ac.createDynamicsCompressor();
+    try{comp.threshold.value=-14;comp.ratio.value=4;}catch(e){}
+    master.connect(comp);comp.connect(ac.destination);
+    curve=new Float32Array(1024);
+    for(var i=0;i<1024;i++){var x=i/511.5-1;curve[i]=Math.tanh(2.6*x);}
+    return ac;
+  }
+  function tone(t,dur,f,o){
+    o=o||{};
+    var g=ac.createGain(),pre=ac.createGain(),sh=ac.createWaveShaper(),bp=ac.createBiquadFilter(),lp=ac.createBiquadFilter();
+    var vol=o.vol||1;
+    pre.gain.value=.34;sh.curve=curve;
+    bp.type='bandpass';bp.frequency.value=o.bp||1150;bp.Q.value=.75;
+    lp.type='lowpass';lp.frequency.value=o.lp||3400;
+    g.gain.setValueAtTime(.0001,t);
+    g.gain.exponentialRampToValueAtTime(vol,t+.014);
+    g.gain.setValueAtTime(vol,t+Math.max(.03,dur-.05));
+    g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    pre.connect(sh);sh.connect(bp);bp.connect(lp);lp.connect(g);g.connect(master);
+    var lfo=ac.createOscillator(),lg=ac.createGain();lfo.frequency.value=o.buzz||31;lg.gain.value=.08;lfo.connect(lg);lg.connect(pre.gain);lfo.start(t);lfo.stop(t+dur+.05);
+    [[1,'sawtooth',1],[1.26,'square',.55],[.5,'triangle',.5]].forEach(function(v){
+      var osc=ac.createOscillator(),og=ac.createGain();
+      osc.type=v[1];og.gain.value=v[2];
+      osc.frequency.setValueAtTime(f*v[0]*(o.from||1),t);
+      if(o.to)osc.frequency.exponentialRampToValueAtTime(o.to*v[0],t+dur*(o.slide||.55));
+      osc.connect(og);og.connect(pre);osc.start(t);osc.stop(t+dur+.05);
+    });
+  }
+  var P=[
+    function(t){tone(t,.15,415);tone(t+.24,.22,415);},
+    function(t){tone(t,.12,465);tone(t+.18,.28,350);tone(t+.52,.15,465);},
+    function(t){tone(t,.64,392,{to:430,slide:.4});tone(t+.76,.17,470);},
+    function(t){tone(t,.085,660,{bp:1900,vol:.8});tone(t+.135,.085,660,{bp:1900,vol:.8});tone(t+.27,.11,660,{bp:1900,vol:.8});},
+    function(t){tone(t,.52,165,{to:262,slide:.8,bp:620,lp:1800,buzz:24});tone(t+.62,.19,445);}
+  ];
+  function play(sound){
+    var i=idx%P.length;idx++;
+    if(sound){
+      try{var c=ctx();if(c){if(c.state==='suspended'&&c.resume)c.resume();P[i](c.currentTime+.03);}}catch(e){warn(e);}
+    }
+    return NAMES[i];
+  }
+  return {play:play};
+})();
+function honk(){var name=Horn.play(state.sound);Car.bubble(name);}
+
+/* ── 빨간 클래식 비틀 ── */
+var Car=(function(){
+  var road=$('#road'),wrap=$('#car'),svg=$('#beetle');
+  var noop={to:function(){},bubble:function(){},resize:function(){},kick:function(){}};
+  if(!road||!wrap||!svg)return noop;
+  var wheels=$$('.wrot',svg),bobs=$$('.bt-bob',svg),bub=$('#bubble'),ms=$$('.ms',road);
+  var x=null,v=0,target=0,facing=1,angle=0,last=0,idx=0,puffT=0,bounce=0,unit=0.575,rw=0,cw=138,settled=false,lastMs=-2;
+  function measure(){try{rw=road.clientWidth||0;cw=wrap.offsetWidth||138;var w=svg.getBoundingClientRect().width;unit=(w>0?w:cw)/240;}catch(e){}}
+  function targetFor(i){var p=PAGES[i]?PAGES[i].pos:0;return clamp(p*rw-cw/2,4,Math.max(4,rw-cw-4));}
+  function to(i){idx=i;measure();target=targetFor(i);if(x===null)x=-cw-30;settled=false;}
+  function resize(){measure();target=targetFor(idx);settled=false;}
+  function puff(){
+    try{
+      if($$('.puff',road).length>10)return;
+      var p=D.createElement('span');p.className='puff';
+      var rear=facing>0?x+cw*0.06:x+cw*0.94;
+      p.style.left=rear.toFixed(1)+'px';
+      p.style.setProperty('--dx',(-facing*26)+'px');
+      on(p,'animationend',function(){if(p.parentNode)p.parentNode.removeChild(p);});
+      road.appendChild(p);
+      setTimeout(function(){if(p.parentNode)p.parentNode.removeChild(p);},1400);
+    }catch(e){}
+  }
+  function frame(t){
+    try{
+      var dt=last?Math.min(.05,(t-last)/1000):.016;last=t;
+      if(!rw)measure();
+      if(x===null)x=-cw-30;
+      var k=6.5,c=2*Math.sqrt(k)*1.04;
+      var a=(target-x)*k-v*c;
+      v+=a*dt;var maxV=Math.max(240,rw*.85);v=clamp(v,-maxV,maxV);
+      var dx=v*dt;x+=dx;
+      if(Math.abs(target-x)<.25&&Math.abs(v)<1.5){dx+=target-x;x=target;v=0;}
+      var moving=Math.abs(v)>0||Math.abs(dx)>0||bounce>.02;
+      if(moving||!settled){
+        var dist=target-x;
+        if(Math.abs(dist)>10){var want=dist>0?1:-1;if(want!==facing){facing=want;wrap.classList.toggle('is-left',facing<0);}}
+        if(dx!==0){
+          var r=17*unit;
+          angle=(angle+(dx*facing)/r*57.29578)%360;
+          var tr='rotate('+angle.toFixed(2)+')';
+          for(var i=0;i<wheels.length;i++)wheels[i].setAttribute('transform',tr);
+        }
+        var sp=Math.abs(v);bounce*=.92;
+        var bob=(sp>4?Math.sin(t/52)*Math.min(1,sp/320)*.9:0)+bounce*Math.sin(t/38);
+        for(var j=0;j<bobs.length;j++)bobs[j].setAttribute('transform','translate(0 '+bob.toFixed(2)+')');
+        wrap.style.transform='translate3d('+x.toFixed(2)+'px,0,0)';
+        if(sp>55&&t-puffT>105){puffT=t;puff();}
+        var cf=rw?(x+cw/2)/rw:0,best=-1,bd=.075;
+        for(var m=0;m<MS.length;m++){var d=Math.abs(MS[m]-cf);if(d<bd){bd=d;best=m;}}
+        if(best!==lastMs){lastMs=best;ms.forEach(function(el,q){el.classList.toggle('is-on',q===best);});}
+        settled=!moving;
+      }
+    }catch(e){warn(e);}
+    raf(frame);
+  }
+  function bubble(txt){
+    try{if(!bub||!txt)return;bub.textContent=txt;bub.classList.remove('show');void bub.offsetWidth;bub.classList.add('show');}catch(e){}
+  }
+  function kick(){bounce=2.6;settled=false;try{wrap.classList.remove('hop');void wrap.offsetWidth;wrap.classList.add('hop');}catch(e){}}
+  on(wrap,'click',function(e){e.preventDefault();honk();kick();});
+  on(wrap,'animationend',function(){wrap.classList.remove('hop');});
+  measure();raf(frame);
+  return {to:to,bubble:bubble,resize:resize,kick:kick};
+})();
+
+/* ── LOOKBOOK 모달 ── */
+var Lookbook=(function(){
+  var m=$('#lookbook'),lastFocus=null,cur=0;
+  function color(c,d){return /^#[0-9a-fA-F]{3,8}$/.test(String(c||''))?c:d;}
+  function art(a){
+    var p=a.palette||[],c0=color(p[0],'#1E3A5F'),c1=color(p[1],'#C8A97E'),c2=color(p[2],'#EFE7DA');
+    var mono=esc(String(a.sub||a.brand||'').replace(/[^A-Za-z&]/g,' ').split(/\s+/).filter(Boolean).slice(0,3).map(function(w){return w.charAt(0);}).join('')||'KBM');
+    var mot='';
+    if(a.motif==='camellia'){mot='<g transform="translate(206 150)"><g fill="'+c0+'" opacity=".92"><circle cx="0" cy="-26" r="22"/><circle cx="25" cy="-8" r="22"/><circle cx="15" cy="21" r="22"/><circle cx="-15" cy="21" r="22"/><circle cx="-25" cy="-8" r="22"/></g><circle r="12" fill="'+c1+'"/><path d="M-40 40C-70 70-60 100-30 110C-40 80-30 60-40 40Z" fill="#3d5a3b"/></g>';}
+    else if(a.motif==='silk'){mot='<g fill="none" stroke="'+c0+'" stroke-width="3" opacity=".85"><path d="M150 60C200 90 170 140 230 170S240 260 290 280"/><path d="M165 60C215 92 186 142 245 172S255 262 300 282" opacity=".6"/><path d="M180 60C230 94 202 144 260 174S270 264 310 284" opacity=".35"/></g><circle cx="230" cy="110" r="16" fill="'+c0+'"/><circle cx="230" cy="110" r="6" fill="'+c1+'"/>';}
+    else if(a.motif==='grid'){var g='';for(var i=0;i<6;i++){g+='<rect x="'+(160+i*22)+'" y="70" width="14" height="210" fill="'+c0+'" opacity="'+(.25+i*.1).toFixed(2)+'"/>';}mot=g+'<path d="M300 150c0 0-18 24-18 37a18 18 0 0 0 36 0c0-13-18-37-18-37z" fill="'+c1+'"/>';}
+    else{mot='<g fill="none" stroke="'+c0+'" stroke-width="5" stroke-linecap="round"><path d="M230 140a10 10 0 1 1-20 0a24 24 0 1 1 48 0a38 38 0 1 1-76 0a52 52 0 1 1 104 0"/></g><g fill="#4f6b47"><path d="M150 250c20-40 50-50 70-46-20 6-40 24-48 54z"/><path d="M280 250c-10-36-36-48-56-48 18 8 34 26 38 52z"/></g>';}
+    return '<svg viewBox="0 0 360 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="'+esc(a.brand)+' 룩북 일러스트">'+
+      '<defs><pattern id="lbLinen" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 3H6M3 0V6" stroke="#000" stroke-opacity=".05"/></pattern></defs>'+
+      '<rect width="360" height="400" fill="'+c2+'"/><rect width="360" height="400" fill="url(#lbLinen)"/>'+
+      '<circle cx="250" cy="120" r="96" fill="'+c1+'" opacity=".75"/>'+
+      '<path d="M40 400V170A80 80 0 0 1 200 170V400Z" fill="'+c0+'" opacity=".9"/>'+
+      '<g transform="translate(92 236)"><rect x="0" y="22" width="56" height="120" rx="10" fill="'+c2+'" opacity=".95"/><rect x="16" y="0" width="24" height="26" rx="3" fill="#161616"/><rect x="8" y="62" width="40" height="40" fill="none" stroke="#161616" stroke-width="1"/><text x="28" y="88" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-weight="700" font-size="14" fill="#161616">'+mono+'</text></g>'+
+      mot+
+      '<rect x="0" y="372" width="360" height="28" fill="#161616"/><text x="14" y="390" font-family="IBM Plex Mono,monospace" font-size="10" letter-spacing="2" fill="#F6F3EC">LOOKBOOK · '+esc(a.sub||'')+'</text></svg>';
+  }
+  function fill(k){
+    var list=Ads.get();if(!list.length)return;
+    cur=(k+list.length)%list.length;var a=list[cur]||{};
+    var set=function(id,t){var el=$(id);if(el)el.textContent=t||'';};
+    set('#lbKicker','LOOKBOOK · ['+(a.lang||'')+'] · '+(a.native||''));
+    set('#lbBrand',a.brand);set('#lbCopy',a.copy);set('#lbDesc',a.desc);
+    var ol=$('#lbLooks');
+    if(ol){ol.innerHTML='';(a.looks||[]).forEach(function(t,i){var li=D.createElement('li');var s=D.createElement('span');s.textContent='LOOK 0'+(i+1);li.appendChild(s);li.appendChild(D.createTextNode(String(t)));ol.appendChild(li);});}
+    var ar=$('#lbArt');if(ar)ar.innerHTML=art(a);
+  }
+  function open(k){
+    if(!m)return;
+    lastFocus=D.activeElement;fill(k);m.hidden=false;root.classList.add('modal-open');
+    raf(function(){m.classList.add('show');var x=$('.modal-x',m);if(x)try{x.focus();}catch(e){}});
+  }
+  function close(){
+    if(!m||m.hidden)return;
+    m.classList.remove('show');root.classList.remove('modal-open');
+    setTimeout(function(){m.hidden=true;},260);
+    try{if(lastFocus&&lastFocus.focus)lastFocus.focus();}catch(e){}
+  }
+  if(m){
+    $$('[data-close]',m).forEach(function(b){on(b,'click',close);});
+    on($('#lbPrev'),'click',function(){fill(cur-1);});
+    on($('#lbNext'),'click',function(){fill(cur+1);});
+    on(m,'keydown',function(e){
+      if(e.key==='Tab'){var f=$$('button',m).filter(function(b){return b.offsetParent!==null;});if(!f.length)return;var first=f[0],lastB=f[f.length-1];if(e.shiftKey&&D.activeElement===first){e.preventDefault();lastB.focus();}else if(!e.shiftKey&&D.activeElement===lastB){e.preventDefault();first.focus();}}
+    });
+  }
+  return {open:open,close:close};
+})();
+
+/* ── 다국어 에디토리얼 롤링 배너 (6.5초) ── */
+var Ads=(function(){
+  var bar=$('#adbar'),lang=$('#adLang'),brand=$('#adBrand'),copy=$('#adCopy'),prog=$('#adProg'),cnt=$('#adCount');
+  var list=[],i=0,el=0,last=0,hover=false,DUR=6500;
+  function read(){
+    try{var s=$('#kbm-ads-data');var d=s?JSON.parse(s.textContent||'[]'):[];return Array.isArray(d)?d.filter(function(a){return a&&(a.brand||a.copy);}):[];}catch(e){warn(e);return [];}
+  }
+  function render(anim){
+    if(!bar)return;
+    if(!list.length){bar.classList.add('is-empty');measureChrome();return;}
+    bar.classList.remove('is-empty');
+    var a=list[i%list.length]||{};
+    if(lang)lang.textContent='['+(a.lang||'')+']';
+    if(brand)brand.textContent=a.brand||'';
+    if(copy)copy.textContent=a.copy||'';
+    if(cnt)cnt.textContent=(i+1)+'/'+list.length;
+    if(anim){bar.classList.remove('swap');void bar.offsetWidth;bar.classList.add('swap');}
+  }
+  function step(d){if(!list.length)return;i=(i+d+list.length)%list.length;el=0;render(true);}
+  function tick(t){
+    try{
+      var dt=last?Math.min(100,t-last):16;last=t;
+      if(list.length>1&&!hover&&!modalOpen()&&!D.hidden){el+=dt;if(el>=DUR)step(1);}
+      if(prog)prog.style.transform='scaleX('+Math.min(1,el/DUR).toFixed(4)+')';
+    }catch(e){warn(e);}
+    raf(tick);
+  }
+  function set(arr){list=Array.isArray(arr)?arr.filter(function(a){return a&&(a.brand||a.copy);}):[];i=0;el=0;render(true);}
+  list=read();render(false);
+  on($('#adNext'),'click',function(){step(1);});
+  on($('#adBody'),'click',function(){Lookbook.open(i);});
+  on(bar,'mouseenter',function(){hover=true;});
+  on(bar,'mouseleave',function(){hover=false;});
+  on(bar,'focusin',function(){hover=true;});
+  on(bar,'focusout',function(){hover=false;});
+  raf(tick);
+  return {get:function(){return list.slice();},set:set,current:function(){return i;}};
+})();
+
+/* ── 입력: 키보드 · 휠 · 스와이프 · 클릭 ── */
+on(D,'keydown',function(e){
+  var t=e.target;
+  if(modalOpen()){if(e.key==='Escape'){e.preventDefault();Lookbook.close();}return;}
+  if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey)return;
+  if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;
+  if(e.key==='ArrowRight'){e.preventDefault();request(state.page+1);}
+  else if(e.key==='ArrowLeft'){e.preventDefault();request(state.page-1);}
+});
+var wAcc=0,wTimer=0,lastNav=0;
+on(W,'wheel',function(e){
+  if(state.mode!=='single'||modalOpen()||isEditing()||e.ctrlKey)return;
+  var now=Date.now();if(now-lastNav<950){return;}
+  var k=e.deltaMode===1?16:(e.deltaMode===2?400:1);
+  var dx=e.deltaX*k,dy=e.deltaY*k,add=0;
+  if(Math.abs(dx)>Math.abs(dy)){add=dx;}
+  else{
+    var se=D.scrollingElement||root;
+    var atBottom=(W.innerHeight+(W.scrollY||se.scrollTop))>=(se.scrollHeight-3);
+    var atTop=(W.scrollY||se.scrollTop)<=2;
+    if(dy>0&&atBottom)add=dy;else if(dy<0&&atTop)add=dy;else{wAcc=0;return;}
+  }
+  wAcc+=add;clearTimeout(wTimer);wTimer=setTimeout(function(){wAcc=0;},380);
+  if(wAcc>230){wAcc=0;lastNav=now;request(state.page+1);}
+  else if(wAcc<-230){wAcc=0;lastNav=now;request(state.page-1);}
+},{passive:true});
+var tX=0,tY=0,tT=0,tMulti=false;
+on(stage,'touchstart',function(e){if(!e.touches)return;if(e.touches.length>1){tMulti=true;return;}tMulti=false;tX=e.touches[0].clientX;tY=e.touches[0].clientY;tT=Date.now();},{passive:true});
+on(stage,'touchmove',function(e){if(e.touches&&e.touches.length>1)tMulti=true;},{passive:true});
+on(stage,'touchend',function(e){
+  if(tMulti||state.mode!=='single'||isEditing()||modalOpen())return;
+  if(W.visualViewport&&W.visualViewport.scale>1.05)return;
+  var t=e.changedTouches&&e.changedTouches[0];if(!t)return;
+  var dx=t.clientX-tX,dy=t.clientY-tY;
+  if(Date.now()-tT<750&&Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)request(state.page+(dx<0?1:-1));
+},{passive:true});
+navBtns.forEach(function(b){on(b,'click',function(){var n=+b.getAttribute('data-nav');if(state.mode!=='single'){go(n,{force:true});}else request(n);});});
+modeBtns.forEach(function(b){on(b,'click',function(){var m=b.getAttribute('data-mode-btn');if(m==='print')doPrint();else setMode(m);});});
+$$('[data-step]').forEach(function(b){on(b,'click',function(){request(state.page+(+b.getAttribute('data-step')||0));});});
+on($('#printNow'),'click',function(){loadAllImages();waitImages(2600,function(){try{W.print();}catch(e){warn(e);}});});
+on($('#brandHome'),'click',function(e){e.preventDefault();if(state.mode!=='single')setMode('single');request(0);});
+on(stage,'click',function(e){
+  if(isEditing())return;
+  var t=e.target;
+  var g=t&&t.closest?t.closest('[data-go]'):null;
+  if(g){e.preventDefault();var n=+g.getAttribute('data-go');if(state.mode==='spread'){setMode('single');go(n,{instant:true,force:true});}else request(n);return;}
+  if(state.mode==='spread'){var f=t&&t.closest?t.closest('.frame'):null;var i=frames.indexOf(f);if(i>=0){setMode('single');go(i,{instant:true,force:true});}}
+});
+
+/* ── 효과음 ON/OFF ── */
+function renderSound(){
+  var b=$('#sndBtn'),l=$('#sndLabel');
+  if(b)b.setAttribute('aria-pressed',String(state.sound));
+  if(l)l.textContent='효과음 '+(state.sound?'ON':'OFF');
+}
+on($('#sndBtn'),'click',function(){state.sound=!state.sound;store.set('kbm-sound',state.sound?'on':'off');renderSound();if(state.sound)honk();});
+
+/* ── 시작 ── */
+function init(){
+  var m=(W.location.hash||'').match(/^#p0?([1-7])$/i);
+  var start=m?(+m[1]-1):0;
+  state.page=start;
+  renderSound();
+  setMode('single');
+  showOnly(start);
+  updateUI();
+  fitAll();
+  Car.to(start);
+  setTimeout(function(){fitAll();Car.resize();},400);
+  if(D.fonts&&D.fonts.ready)D.fonts.ready.then(function(){fitAll();}).catch(function(){});
+  setTimeout(loadAllImages,1800);
+}
+on(W,'hashchange',function(){var m=(W.location.hash||'').match(/^#p0?([1-7])$/i);if(m)request(+m[1]-1);});
+
+W.KBM={go:request,setMode:setMode,fit:fitAll,ads:Ads,lookbook:Lookbook,state:state,pages:PAGES,honk:honk,measure:measureChrome};
+try{init();}catch(e){warn(e);}
+})();
+</script>
+</body>
+</html>
