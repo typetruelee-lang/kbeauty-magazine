@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 300" width="300" height="600" preserveAspectRatio="xMidYMid slice">
+            <rect width="150" height="300" fill="#E9DCC6"/><circle cx="112" cy="58" r="30" fill="#C8A97E" opacity=".55"/><path d="M0 300V250L150 190V300Z" fill="#1E3A5F" opacity=".12"/>
+            <path d="M36 122C30 72 54 46 76 46C100 46 122 70 116 122C122 156 126 196 120 240C112 226 107 210 105 199C101 218 95 231 89 238C89 219 87 205 85 196H67C65 205 63 219 63 238C57 231 51 218 47 199C45 210 40 226 32 240C26 196 28 156 36 122Z" fill="#161616"/>
+            <path d="M64 168h24v42c-7 6-17 6-24 0z" fill="#d7b394"/><path d="M8 300C12 240 38 214 76 210C114 214 140 240 144 300Z" fill="#1E3A5F"/><path d="M60 212L76 236L92 212" fill="none" stroke="#F6F3EC" stroke-width="2"/>
+            <ellipse cx="76" cy="128" rx="29" ry="39" fill="#e9caa9"/>
+            <path d="M44 104C50 70 70 60 77 63C70 78 62 94 57 124C52 116 47 110 44 104Z" fill="#161616"/><path d="M108 104C102 70 84 60 77 63C84 78 91 94 96 124C101 116 105 110 108 104Z" fill="#161616"/>
+            <path d="M47 112C42 140 44 162 54 186M105 112C110 140 108 162 98 186" fill="none" stroke="#161616" stroke-width="5" stroke-linecap="round"/>
+            <path d="M40 150C36 176 40 196 50 214M112 150C116 176 112 196 102 214" fill="none" stroke="#161616" stroke-width="4" stroke-linecap="round"/>
+            <path d="M60 60C52 80 48 100 46 120M92 60C100 80 104 100 106 120" fill="none" stroke="#C8A97E" stroke-width="1.4" opacity=".8"/><path d="M38 170C36 190 38 206 44 222M114 170C116 190 114 206 108 222" fill="none" stroke="#C8A97E" stroke-width="1.2" opacity=".6"/>
+            <path d="M63 132q5 3 10 0M80 132q5 3 10 0" fill="none" stroke="#3a2a22" stroke-width="1.6" stroke-linecap="round"/><path d="M76 138v10l-3 3" fill="none" stroke="#c49a7a" stroke-width="1.2"/><path d="M70 156q6 4 12 0" fill="none" stroke="#b5122a" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="62" cy="146" r="5" fill="#e3a58f" opacity=".45"/><circle cx="90" cy="146" r="5" fill="#e3a58f" opacity=".45"/>
+            <text x="8" y="291" font-family="IBM Plex Mono, monospace" font-size="6.5" letter-spacing="1.2" fill="#F6F3EC">K-LAYERED · AW 2026</text>
+          </svg>

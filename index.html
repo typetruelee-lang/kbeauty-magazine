@@ -51,8 +51,7 @@ window.kbmFallback=function(img,key,label){
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:auto}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-serif);min-height:100vh;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;background-image:var(--noise);opacity:.2;pointer-events:none;z-index:0;mix-blend-mode:multiply}
+body{margin:0;background:#FFFFFF;color:var(--ink);font-family:var(--f-serif);min-height:100vh;overflow-x:hidden}
 h1,h2,h3,h4,p,ol,ul,dl,dd,figure,blockquote{margin:0}
 ol,ul{padding:0;list-style:none}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -386,13 +385,13 @@ html[data-view="spread"] .stage-note,html[data-view="print"] .stage-note{grid-co
 .note b span{display:block;color:var(--ink-3);margin-top:3px;font-weight:500}
 .note strong{display:block;font:900 13.5px/1.3 var(--f-serif);color:var(--ink);margin-bottom:6px}
 .p7-foot{display:grid;grid-template-columns:318px 1fr;gap:16px}
-.next{display:flex;flex-direction:column;min-height:0;background:var(--cobalt);color:#eef1f5;padding:12px 14px}
-.next .kicker{color:var(--sand)}
-.next h3{font:900 22px/1.28 var(--f-serif);letter-spacing:-.03em;color:#fff;margin:8px 0 10px}
-.next ul{font:400 10px/1.6 var(--f-sans);flex:1}
-.next li{padding:7px 0 7px 14px;border-top:.6px solid rgba(255,255,255,.22);position:relative}
-.next li::before{content:"→";position:absolute;left:0;color:var(--sand)}
-.next .when{font:600 8px/1.4 var(--f-mono);letter-spacing:.12em;color:var(--sand);border-top:1px solid var(--sand);padding-top:6px}
+.p7-foot .next{display:flex;flex-direction:column;min-height:0;background:var(--cobalt);color:#eef1f5;padding:12px 14px}
+.p7-foot .next .kicker{color:var(--sand)}
+.p7-foot .next h3{font:900 22px/1.28 var(--f-serif);letter-spacing:-.03em;color:#fff;margin:8px 0 10px}
+.p7-foot .next ul{font:400 10px/1.6 var(--f-sans);flex:1}
+.p7-foot .next li{padding:7px 0 7px 14px;border-top:.6px solid rgba(255,255,255,.22);position:relative}
+.p7-foot .next li::before{content:"→";position:absolute;left:0;color:var(--sand)}
+.p7-foot .next .when{font:600 8px/1.4 var(--f-mono);letter-spacing:.12em;color:var(--sand);border-top:1px solid var(--sand);padding-top:6px}
 .colo{border:1.5px solid var(--ink);display:grid;grid-template-columns:112px 1fr;min-height:0;overflow:hidden}
 .colo-l{background:var(--ink);color:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:12px 8px}
 .colo-l svg.logo{width:84px;height:84px;background:var(--paper)}
@@ -433,14 +432,24 @@ html[data-view="spread"] .stage-note,html[data-view="print"] .stage-note{grid-co
 .asphalt{position:absolute;left:0;right:0;top:50px;height:22px;background:#2a2826;box-shadow:inset 0 2px 0 rgba(255,255,255,.08),inset 0 -2px 0 rgba(0,0,0,.3)}
 .asphalt::before{content:"";position:absolute;left:0;right:0;top:10px;height:2px;background:repeating-linear-gradient(90deg,var(--sand) 0 18px,transparent 18px 34px);opacity:.9}
 .curb{position:absolute;left:0;right:0;top:72px;height:4px;background:repeating-linear-gradient(90deg,var(--paper) 0 10px,var(--ink) 10px 20px)}
-.ms{position:absolute;top:2px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;pointer-events:none;transition:color .4s}
+.ms{position:absolute;top:2px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;transition:color .4s}
 .ms svg{width:62px;height:30px;color:var(--ink);opacity:.42;transition:opacity .4s,color .4s;display:block}
 .ms b{font:600 8px/1 var(--f-mono);letter-spacing:.12em;background:var(--paper);border:1px solid var(--ink);padding:2px 4px;margin-top:-1px;white-space:nowrap;transition:background .4s,color .4s}
 .ms b small{font-weight:400;color:var(--ink-3);margin-left:3px;font-size:7.4px}
 .ms.is-on svg{opacity:.95;color:var(--cobalt)}
 .ms.is-on b{background:var(--cobalt);color:#fff;border-color:var(--cobalt)}
 .ms.is-on b small{color:var(--sand)}
-.car{position:absolute;left:0;top:13px;width:138px;height:62px;z-index:3;cursor:pointer;will-change:transform;border:0;background:transparent;padding:0}
+.car{position:absolute;left:0;top:13px;width:138px;height:62px;z-index:3;cursor:grab;will-change:transform;border:0;background:transparent;padding:0;touch-action:none;-webkit-user-select:none;user-select:none}
+.car.is-dragging{cursor:grabbing}
+.road{cursor:pointer;-webkit-user-select:none;user-select:none}
+.ms{pointer-events:auto;cursor:pointer}
+.ms:hover svg{opacity:.8;color:var(--cobalt)}
+.pg-tick{position:absolute;top:52px;z-index:2;transform:translateX(-50%);min-width:19px;height:18px;padding:0 3px;border:1px solid rgba(232,223,207,.5);background:rgba(36,34,32,.92);color:#e8dfcf;font:600 8px/16px var(--f-mono);letter-spacing:.04em;text-align:center;cursor:pointer;opacity:.78;transition:opacity .2s,background .2s,color .2s,border-color .2s}
+.pg-tick:hover,.pg-tick:focus-visible{opacity:1;background:var(--sand);color:var(--ink);border-color:var(--sand)}
+.pg-tick.is-cur{opacity:1;background:var(--cobalt);color:#fff;border-color:#6f8fb8}
+.pg-tick.is-aim{opacity:1;background:var(--sand);color:var(--ink);border-color:var(--sand)}
+.road.is-dragging .pg-tick{opacity:1}
+.bubble.hold{animation:none;opacity:1;transform:translateX(-50%) scale(1)}
 .car-hop{width:100%;height:100%}
 .car.hop .car-hop{animation:hop .5s var(--ease)}
 @keyframes hop{0%{transform:none}30%{transform:translateY(-7px) rotate(-2deg)}60%{transform:translateY(1px)}100%{transform:none}}
@@ -454,7 +463,7 @@ html[data-view="spread"] .stage-note,html[data-view="print"] .stage-note{grid-co
 .road .bubble{bottom:auto;top:-2px}
 .puff{position:absolute;top:58px;width:9px;height:9px;border-radius:50%;background:rgba(120,114,104,.55);pointer-events:none;z-index:2;animation:puff .95s ease-out forwards}
 @keyframes puff{from{transform:translate(0,0) scale(.5);opacity:.8}to{transform:translate(var(--dx,-24px),-14px) scale(2.2);opacity:0}}
-.now{position:absolute;left:10px;bottom:6px;z-index:2;font:600 7.6px/1 var(--f-mono);letter-spacing:.14em;color:#d9d2c4;pointer-events:none}
+.now{display:none}
 
 /* ───────── 베일 전환 ───────── */
 .veil{position:fixed;left:0;right:0;top:var(--hdr-h);bottom:var(--dock-h);z-index:30;pointer-events:none;visibility:hidden;overflow:hidden}
@@ -518,6 +527,7 @@ html.modal-open{overflow:hidden}
   .ms b small{display:none}
   .road-sky{height:36px}.horizon{top:35px}.asphalt{top:40px}.curb{top:62px}
   .car{width:108px;height:49px;top:13px}
+  .pg-tick{top:42px;height:16px;min-width:16px;padding:0 2px;font-size:7.4px;line-height:14px}
   .puff{top:49px}
   .now{display:none}
   .modal-card{grid-template-columns:1fr}
@@ -728,7 +738,7 @@ html.modal-open{overflow:hidden}
           </ol>
         </aside>
         <div class="kw" data-e="p01-15"><b>이번 호 키워드</b><span>#레이어드컷</span><span>#장벽케어</span><span>#누케칸</span><span>#바오양</span><span>#스킨미니멀리즘</span><span>#조각적시뇽</span><span>#수질과피부</span></div>
-        <div class="howto" data-e="p01-16"><b>HOW TO READ · 읽는 법</b>← → 방향키, 마우스 휠, 화면 스와이프로 지면을 넘깁니다. 하단 도로의 빨간 비틀이 지금 펼친 지면의 도시로 달려가고, 차를 누르면 클랙슨이 울립니다.</div>
+        <div class="howto" data-e="p01-16"><b>HOW TO READ · 읽는 법</b>← → 방향키, 마우스 휠, 화면 스와이프로 지면을 넘깁니다. 하단 도로의 빨간 비틀을 좌우로 끌거나 도로 위 번호를 눌러도 넘어가고, 차를 누르면 클랙슨이 울립니다.</div>
       </div>
     </div>
 
@@ -790,9 +800,10 @@ html.modal-open{overflow:hidden}
             <circle cx="62" cy="146" r="5" fill="#e3a58f" opacity=".45"/><circle cx="90" cy="146" r="5" fill="#e3a58f" opacity=".45"/>
             <text x="8" y="291" font-family="IBM Plex Mono, monospace" font-size="6.5" letter-spacing="1.2" fill="#F6F3EC">K-LAYERED · AW 2026</text>
           </svg>
+          <img data-ei="p02-img3" src="img/02-hushcut-portrait.svg" alt="허쉬컷과 커튼 뱅 레이어드 헤어를 한 인물 포트레이트" onerror="this.style.display='none'" loading="lazy" decoding="async" style="object-position:50% 30%">
           <span class="ph-tag">1 : 2 · PORTRAIT</span>
         </figure>
-        <div class="cap" data-e="p02-09"><b>ILLUSTRATION</b>허쉬컷과 커튼 뱅을 결합한 서울식 레이어드 실루엣.</div>
+        <div class="cap" data-e="p02-09"><b>K-LAYERED</b>허쉬컷과 커튼 뱅을 결합한 서울식 레이어드 실루엣.</div>
         <dl class="mini box-b" data-e="p02-10"><dt>허쉬컷</dt><dd>가벼운 층을 흩뜨려 겹친 컷</dd><dt>커튼 뱅</dt><dd>양쪽으로 열리는 앞머리</dd></dl>
       </div>
     </div>
@@ -1233,7 +1244,7 @@ html.modal-open{overflow:hidden}
     <div class="asphalt"></div>
     <div class="curb"></div>
     <span class="now" id="nowDriving">NOW DRIVING · SEOUL</span>
-    <button type="button" class="car" id="car" aria-label="빨간 클래식 비틀 — 누르면 클랙슨">
+    <button type="button" class="car" id="car" aria-label="빨간 클래식 비틀 — 좌우로 끌면 지면 이동, 누르면 클랙슨" title="좌우로 끌면 지면이 넘어가요 · 누르면 클랙슨">
       <span class="bubble" id="bubble" aria-hidden="true"></span>
       <span class="car-hop" style="display:block"><span class="car-flip" id="carFlip" style="display:block">
         <svg id="beetle" viewBox="0 0 240 112" aria-hidden="true">
@@ -1359,6 +1370,7 @@ var PAGES=[
 ];
 var MS=[.08,.29,.50,.71,.92];
 var MS_NAME=['SEOUL','TOKYO','SHANGHAI','NEW YORK','PARIS'];
+var MS_PAGE=[0,3,3,4,6];
 
 var stage=$('#stage');
 var frames=$$('.frame',stage||D);
@@ -1545,9 +1557,10 @@ var Car=(function(){
   if(!road||!wrap||!svg)return noop;
   var wheels=$$('.wrot',svg),bobs=$$('.bt-bob',svg),bub=$('#bubble'),ms=$$('.ms',road);
   var x=null,v=0,target=0,facing=1,angle=0,last=0,idx=0,puffT=0,bounce=0,unit=0.575,rw=0,cw=138,settled=false,lastMs=-2;
+  var drag=null,dragEndAt=0,boost=1,ticks=[];
   function measure(){try{rw=road.clientWidth||0;cw=wrap.offsetWidth||138;var w=svg.getBoundingClientRect().width;unit=(w>0?w:cw)/240;}catch(e){}}
   function targetFor(i){var p=PAGES[i]?PAGES[i].pos:0;return clamp(p*rw-cw/2,4,Math.max(4,rw-cw-4));}
-  function to(i){idx=i;measure();target=targetFor(i);if(x===null)x=-cw-30;settled=false;}
+  function to(i){idx=i;measure();if(!drag)target=targetFor(i);if(x===null)x=-cw-30;settled=false;ticks.forEach(function(t,q){t.classList.toggle('is-cur',q===i);});}
   function resize(){measure();target=targetFor(idx);settled=false;}
   function puff(){
     try{
@@ -1566,9 +1579,9 @@ var Car=(function(){
       var dt=last?Math.min(.05,(t-last)/1000):.016;last=t;
       if(!rw)measure();
       if(x===null)x=-cw-30;
-      var k=6.5,c=2*Math.sqrt(k)*1.04;
+      var k=6.5*boost,c=2*Math.sqrt(k)*1.04;
       var a=(target-x)*k-v*c;
-      v+=a*dt;var maxV=Math.max(240,rw*.85);v=clamp(v,-maxV,maxV);
+      v+=a*dt;var maxV=Math.max(240,rw*.85)*(boost>1?2:1);v=clamp(v,-maxV,maxV);
       var dx=v*dt;x+=dx;
       if(Math.abs(target-x)<.25&&Math.abs(v)<1.5){dx+=target-x;x=target;v=0;}
       var moving=Math.abs(v)>0||Math.abs(dx)>0||bounce>.02;
@@ -1598,7 +1611,53 @@ var Car=(function(){
     try{if(!bub||!txt)return;bub.textContent=txt;bub.classList.remove('show');void bub.offsetWidth;bub.classList.add('show');}catch(e){}
   }
   function kick(){bounce=2.6;settled=false;try{wrap.classList.remove('hop');void wrap.offsetWidth;wrap.classList.add('hop');}catch(e){}}
-  on(wrap,'click',function(e){e.preventDefault();honk();kick();});
+  on(wrap,'click',function(e){e.preventDefault();if(Date.now()-dragEndAt<450)return;honk();kick();});
+
+  /* 자동차로 지면 넘기기: 좌우로 끌어 놓기 · 도로 번호 · 도시 이정표 */
+  function pageAt(px){var f=rw?px/rw:0,best=0,bd=1e9;for(var i=0;i<PAGES.length;i++){var d=Math.abs(PAGES[i].pos-f);if(d<bd){bd=d;best=i;}}return best;}
+  function aim(i){ticks.forEach(function(t,q){t.classList.toggle('is-aim',q===i);});}
+  function hint(i){try{if(!bub)return;var p=PAGES[i];bub.textContent=(i===state.page?'● ':'→ ')+p.no+' '+p.title;bub.classList.remove('show');bub.classList.add('hold');}catch(e){}}
+  PAGES.forEach(function(p,i){
+    var b=D.createElement('button');b.type='button';b.className='pg-tick';b.textContent=p.no;
+    b.style.left=(p.pos*100)+'%';b.setAttribute('data-page',String(i));b.setAttribute('aria-label',p.no+' '+p.title+' 지면으로 이동');b.title=p.no+' '+p.title;
+    road.appendChild(b);ticks.push(b);
+  });
+  $$('.ms',road).forEach(function(m,q){m.setAttribute('role','button');m.setAttribute('tabindex','0');m.setAttribute('aria-label',MS_NAME[q]+' 지면으로 이동');m.setAttribute('data-page',String(MS_PAGE[q]));});
+  on(road,'click',function(e){
+    var t=e.target;if(!t||!t.closest||t.closest('.car'))return;
+    var hit=t.closest('[data-page]');
+    if(hit){request(+hit.getAttribute('data-page'));return;}
+    var rl=road.getBoundingClientRect().left;measure();request(pageAt(e.clientX-rl));
+  });
+  on(road,'keydown',function(e){var m=e.target&&e.target.closest?e.target.closest('.ms'):null;if(m&&(e.key==='Enter'||e.key===' ')){e.preventDefault();request(+m.getAttribute('data-page'));}});
+  on(wrap,'pointerdown',function(e){
+    if(e.pointerType==='mouse'&&e.button!==0)return;
+    measure();var rl=road.getBoundingClientRect().left;
+    drag={id:e.pointerId,sx:e.clientX,grab:e.clientX-rl-(x||0),moved:false,page:-1};
+    try{wrap.setPointerCapture(e.pointerId);}catch(err){}
+  });
+  on(wrap,'pointermove',function(e){
+    if(!drag||e.pointerId!==drag.id)return;
+    if(!drag.moved){if(Math.abs(e.clientX-drag.sx)<6)return;drag.moved=true;road.classList.add('is-dragging');wrap.classList.add('is-dragging');}
+    var rl=road.getBoundingClientRect().left;
+    target=clamp(e.clientX-rl-drag.grab,4-cw*.3,Math.max(4,rw-cw*.7));boost=3;settled=false;
+    var pg=pageAt(target+cw/2);if(pg!==drag.page){drag.page=pg;aim(pg);hint(pg);}
+  });
+  function endDrag(e){
+    if(!drag||(e&&e.pointerId!==drag.id))return;
+    var d=drag;drag=null;boost=1;
+    road.classList.remove('is-dragging');wrap.classList.remove('is-dragging');aim(-1);
+    try{wrap.releasePointerCapture(d.id);}catch(err){}
+    if(bub)bub.classList.remove('hold');
+    if(!d.moved)return;
+    dragEndAt=Date.now();
+    var pg=pageAt(target+cw/2);
+    if(pg!==state.page)request(pg);else{to(state.page);kick();}
+  }
+  on(wrap,'pointerup',endDrag);
+  on(wrap,'pointercancel',endDrag);
+  on(wrap,'lostpointercapture',function(e){if(drag&&e.pointerId===drag.id)endDrag(e);});
+  ticks.forEach(function(t,q){t.classList.toggle('is-cur',q===idx);});
   on(wrap,'animationend',function(){wrap.classList.remove('hop');});
   measure();raf(frame);
   return {to:to,bubble:bubble,resize:resize,kick:kick};
