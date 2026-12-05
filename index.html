@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>케이뷰티매거진 K-BEAUTY MAGAZINE · 제1호</title>
-<meta name="description" content="케이뷰티매거진(THE K-BEAUTY EDITORIAL JOURNAL) 제1호 — 서울·도쿄·상하이·뉴욕·파리 다섯 도시의 미용·피부·패션 코드를 담은 7P 무가지 브로드시트 웹 매거진.">
+<meta name="description" content="케이뷰티매거진(THE K-BEAUTY EDITORIAL JOURNAL) 제1호 — 서울·도쿄·상하이·뉴욕·파리·시드니 여섯 도시의 미용·피부·패션 코드를 담은 7P 무가지 브로드시트 웹 매거진.">
 <meta name="theme-color" content="#F6F3EC">
 <meta property="og:type" content="website">
 <meta property="og:title" content="케이뷰티매거진 · THE K-BEAUTY EDITORIAL JOURNAL · 제1호">
-<meta property="og:description" content="서울에서 파리까지, 다섯 도시의 뷰티 코드를 겹쳐 읽는 7P 무가지 브로드시트.">
+<meta property="og:description" content="서울에서 시드니까지, 여섯 도시의 뷰티 코드를 겹쳐 읽는 7P 무가지 브로드시트.">
 <meta property="og:image" content="img/01-bukchon-alley.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23F6F3EC'/%3E%3Crect width='48' height='48' fill='%231E3A5F'/%3E%3Ctext x='24' y='37' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='34' fill='%23fff'%3EK%3C/text%3E%3Crect x='52' y='52' width='48' height='48' fill='%23C8A97E'/%3E%3Ctext x='76' y='85' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='24' fill='%23161616'%3E07%3C/text%3E%3Crect x='52.5' y='.5' width='47' height='47' fill='none' stroke='%23161616'/%3E%3Cpath d='M.5 99.5A47 47 0 0 1 47.5 52.5V99.5Z' fill='%23161616'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,7 +22,7 @@ window.kbmFallback=function(img,key,label){
   try{
     if(!img||img.getAttribute('data-fb')==='1')return;
     img.setAttribute('data-fb','1');
-    var map={seoul:'lm-seoul',seongsu:'lm-seongsu',salon:'lm-seongsu',hangang:'lm-hangang',tokyo:'lm-tokyo',shanghai:'lm-shanghai',nyc:'lm-nyc',paris:'lm-paris',seine:'lm-seine'};
+    var map={seoul:'lm-seoul',seongsu:'lm-seongsu',salon:'lm-seongsu',hangang:'lm-hangang',tokyo:'lm-tokyo',shanghai:'lm-shanghai',nyc:'lm-nyc',paris:'lm-paris',seine:'lm-seine',sydney:'lm-sydney'};
     var sym=map[key]||'lm-seoul';
     var uid='fb'+Math.random().toString(36).slice(2,8);
     var txt=String(label||key||'').replace(/[&<>"']/g,'');
@@ -177,7 +177,7 @@ html[data-view="spread"] .stage-note,html[data-view="print"] .stage-note{grid-co
 .ph-cap{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:26px 12px 9px;background:linear-gradient(180deg,rgba(22,22,22,0),rgba(22,22,22,.78));color:#f4efe5;font:400 9px/1.5 var(--f-sans)}
 .ph-cap b{font:600 8px/1 var(--f-mono);letter-spacing:.14em;color:var(--sand);margin-right:6px}
 .ph-credit{position:absolute;right:5px;top:50%;z-index:3;transform-origin:100% 50%;transform:translate(0,-50%) rotate(-90deg) translateY(-100%);color:rgba(255,255,255,.85);font:400 6.6px/1 var(--f-mono);letter-spacing:.06em;white-space:nowrap;text-shadow:0 0 3px rgba(0,0,0,.6)}
-.r-4-5{aspect-ratio:4/5}.r-3-4{aspect-ratio:3/4}.r-1-2{aspect-ratio:1/2}.r-4-3{aspect-ratio:4/3}.r-1-1{aspect-ratio:1/1}.r-3-5{aspect-ratio:3/5}.r-2-3{aspect-ratio:2/3}.r-239{aspect-ratio:2.39/1}.r-16-9{aspect-ratio:16/9}
+.r-4-5{aspect-ratio:4/5}.r-3-2{aspect-ratio:3/2}.r-3-4{aspect-ratio:3/4}.r-1-2{aspect-ratio:1/2}.r-4-3{aspect-ratio:4/3}.r-1-1{aspect-ratio:1/1}.r-3-5{aspect-ratio:3/5}.r-2-3{aspect-ratio:2/3}.r-239{aspect-ratio:2.39/1}.r-16-9{aspect-ratio:16/9}
 
 /* 표 */
 .tbl{width:100%;border-collapse:collapse;font:400 9px/1.45 var(--f-sans);word-break:keep-all}
@@ -332,6 +332,27 @@ html[data-view="spread"] .stage-note,html[data-view="print"] .stage-note{grid-co
 .minibox{border:1px solid var(--ink);padding:6px 9px;font:400 8.6px/1.5 var(--f-sans);background:var(--cobalt-tint);break-inside:avoid;margin:2px 0 6px}
 .minibox b{display:block;font:600 7.6px/1.3 var(--f-mono);letter-spacing:.12em;color:var(--cobalt);margin-bottom:2px}
 .pal-wrap{display:flex;flex-direction:column}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));height:566px}
+.trio>.side{display:flex;flex-direction:column;min-height:0;padding:0 13px;border-left:1px solid var(--ink)}
+.trio>.side:first-child{padding-left:0;border-left:0}
+.trio>.side:last-child{padding-right:0}
+.trio>.side>*+*{margin-top:8px}
+.trio .side .hed{font-size:17px;line-height:1.3}
+.trio .city-lab{font-size:8px;letter-spacing:.12em}
+.trio .film{padding:16px 7px 18px}
+.trio .film-frames{gap:6px}
+.trio .film-edge{font-size:5.6px;letter-spacing:.1em}
+.trio .dmat{padding:12px;box-shadow:inset 0 0 0 1px var(--ink),inset 0 0 0 5px #efe8da,inset 0 0 0 6px rgba(22,22,22,.35)}
+.trio .dmat-in{padding:6px}
+.trio .cap{font-size:8.2px}
+.trio .txt{font-size:10.3px;line-height:1.64}
+.postcard{position:relative;padding:8px;background:repeating-linear-gradient(-45deg,var(--cobalt) 0 9px,var(--paper) 9px 14px,var(--crimson) 14px 23px,var(--paper) 23px 28px);box-shadow:0 0 0 1px var(--ink)}
+.postcard .ph{border:5px solid var(--paper);border-bottom:0}
+.pc-cap{display:flex;justify-content:space-between;background:var(--paper);padding:2px 6px 5px;font:600 6.4px/1 var(--f-mono);letter-spacing:.12em;color:var(--ink-2)}
+.stamp{position:absolute;right:15px;top:15px;width:38px;height:46px;z-index:5;transform:rotate(4deg);filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.postmark{position:absolute;right:40px;top:34px;width:50px;height:50px;z-index:6;pointer-events:none;transform:rotate(-12deg)}
+.anchor-flash{animation:anchorFlash 2s var(--ease)}
+@keyframes anchorFlash{0%,55%{box-shadow:0 0 0 4px var(--sand),0 0 0 9px rgba(200,169,126,.35)}100%{box-shadow:0 0 0 4px rgba(200,169,126,0)}}
 .pal{display:grid;grid-template-columns:84px repeat(6,1fr);gap:7px;flex:1;min-height:0}
 .pal+.pal{margin-top:8px}
 .pal-h{display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--ink);padding-right:8px}
@@ -343,12 +364,12 @@ html[data-view="spread"] .stage-note,html[data-view="print"] .stage-note{grid-co
 .sw code{font:500 7.2px/1.3 var(--f-mono);padding:1px 6px;color:var(--ink-3)}
 .sw span{font:400 7.8px/1.35 var(--f-sans);padding:1px 6px 5px;color:var(--ink-2);word-break:keep-all}
 
-/* ───── 06 5개국 비교 ───── */
-.mx td{font-size:8.7px}
+/* ───── 06 6개국 비교 ───── */
+.mx td{font-size:8.4px}
 .mx td:first-child{width:86px}
-.mx th:not(:first-child){width:150px}
+.mx th:not(:first-child){width:125px}
 .mx th b{font:italic 700 12px/1 var(--f-disp);color:var(--sand);margin-right:4px}
-.colon{display:flex;align-items:flex-end;gap:10px;height:360px}
+.colon{display:flex;align-items:flex-end;gap:10px;height:330px}
 .col{display:flex;flex-direction:column;height:100%;min-width:0}
 .col-meta{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:3px;padding:6px 0 7px;border-top:1px solid var(--ink);font:500 7.4px/1.4 var(--f-mono);letter-spacing:.06em;color:var(--ink-2);overflow:hidden}
 .col-meta b{font:italic 900 22px/1 var(--f-disp);color:var(--cobalt);letter-spacing:0}
@@ -377,13 +398,13 @@ html[data-view="spread"] .stage-note,html[data-view="print"] .stage-note{grid-co
 
 /* ───── 07 판권지 ───── */
 .p7-pano .ph{height:350px}
-.notes{display:grid;grid-template-columns:repeat(5,1fr);border-top:3px double var(--ink);border-bottom:1px solid var(--ink);height:282px}
-.note{padding:8px 10px;border-left:.6px solid var(--hair);min-height:0;overflow:hidden;font:400 9.9px/1.68 var(--f-serif);color:var(--ink-2);word-break:normal;line-break:strict;text-align:justify}
+.notes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:3px double var(--ink);border-bottom:1px solid var(--ink);height:282px}
+.note{padding:8px 9px;border-left:.6px solid var(--hair);min-height:0;overflow:hidden;font:400 9.3px/1.64 var(--f-serif);color:var(--ink-2);word-break:normal;line-break:strict;text-align:justify}
 .note:first-child{border-left:0;padding-left:0}
 .note:last-child{padding-right:0}
 .note b{display:block;font:600 7.6px/1.2 var(--f-mono);letter-spacing:.12em;color:var(--cobalt);margin-bottom:6px;padding-bottom:5px;border-bottom:1px solid var(--ink)}
 .note b span{display:block;color:var(--ink-3);margin-top:3px;font-weight:500}
-.note strong{display:block;font:900 13.5px/1.3 var(--f-serif);color:var(--ink);margin-bottom:6px}
+.note strong{display:block;font:900 12.5px/1.3 var(--f-serif);color:var(--ink);margin-bottom:6px}
 .p7-foot{display:grid;grid-template-columns:318px 1fr;gap:16px}
 .p7-foot .next{display:flex;flex-direction:column;min-height:0;background:var(--cobalt);color:#eef1f5;padding:12px 14px}
 .p7-foot .next .kicker{color:var(--sand)}
@@ -633,6 +654,20 @@ html.modal-open{overflow:hidden}
     <g opacity=".45"><rect x="20" y="262" width="110" height="3"/><rect x="170" y="270" width="150" height="3"/><rect x="60" y="282" width="120" height="3"/><rect x="250" y="288" width="120" height="3"/></g>
   </g></symbol>
 
+  <symbol id="lm-sydney" viewBox="0 0 400 300"><g fill="currentColor">
+    <rect x="200" y="150" width="20" height="72"/><rect x="372" y="150" width="20" height="72"/>
+    <path d="M220 206Q296 64 372 206" fill="none" stroke="currentColor" stroke-width="8"/>
+    <path d="M232 206Q296 92 360 206" fill="none" stroke="currentColor" stroke-width="3"/>
+    <g stroke="currentColor" stroke-width="2"><path d="M250 150V198M270 128V198M296 118V198M322 128V198M342 150V198"/></g>
+    <rect x="150" y="198" width="250" height="7"/>
+    <path d="M30 240C32 200 50 160 82 140C80 180 76 215 72 240Z"/>
+    <path d="M64 240C68 195 90 150 124 128C120 175 114 212 108 240Z"/>
+    <path d="M100 240C106 200 126 166 154 150C152 186 148 216 144 240Z"/>
+    <path d="M136 240C140 214 154 194 172 184C170 206 168 224 166 240Z"/>
+    <g fill="#F6F3EC" opacity=".45"><path d="M76 238C80 205 92 178 112 160C108 190 104 214 100 238Z"/><path d="M112 238C116 210 128 188 146 176C144 200 140 220 136 238Z"/></g>
+    <rect x="14" y="240" width="172" height="16"/>
+    <g opacity=".45"><rect x="0" y="266" width="140" height="3"/><rect x="170" y="274" width="160" height="3"/><rect x="60" y="284" width="190" height="3"/></g>
+  </g></symbol>
   <!-- 워터마크 전용 실루엣 -->
   <symbol id="wm-salon" viewBox="0 0 400 400"><g fill="none" stroke="currentColor">
     <path d="M40 392V160A100 100 0 0 1 240 160V392" stroke-width="12"/><path d="M62 392V164A78 78 0 0 1 218 164V392" stroke-width="3"/>
@@ -680,7 +715,8 @@ html.modal-open{overflow:hidden}
     <button type="button" data-nav="2"><span class="n">03</span>한국·피부</button>
     <button type="button" data-nav="3"><span class="n">04</span>일본·중국</button>
     <button type="button" data-nav="4"><span class="n">05</span>미국·유럽</button>
-    <button type="button" data-nav="5"><span class="n">06</span>5개국 비교</button>
+    <button type="button" data-nav="4" data-anchor="p05-syd"><span class="n">05</span>호주</button>
+    <button type="button" data-nav="5"><span class="n">06</span>6개국 비교</button>
     <button type="button" data-nav="6"><span class="n">07</span>판권지</button>
     <span class="pg-counter" id="pgCounter" aria-live="polite">01 / 07</span>
   </nav>
@@ -701,9 +737,9 @@ html.modal-open{overflow:hidden}
   <svg class="wm" viewBox="0 0 400 300" style="width:780px;height:585px;left:60px;bottom:30px" aria-hidden="true"><use href="#lm-seoul"/></svg>
   <div class="pg">
     <header class="mast">
-      <div class="mast-top"><span data-e="p01-01">SEOUL · TOKYO · SHANGHAI · NEW YORK · PARIS — FIVE-CITY EDITION</span><span data-e="p01-02">무가지 · FREE BROADSHEET ZINE · 비매품</span></div>
+      <div class="mast-top"><span data-e="p01-01">SEOUL · TOKYO · SHANGHAI · NEW YORK · PARIS · SYDNEY — SIX-CITY EDITION</span><span data-e="p01-02">무가지 · FREE BROADSHEET ZINE · 비매품</span></div>
       <div class="mast-grid">
-        <div class="ear" data-e="p01-03"><b>EAR · 편집국 귀</b><div class="row"><span>호수</span><span>제1호 · No.01</span></div><div class="row"><span>판형</span><span>세로 3 : 4.2</span></div><div class="row"><span>지면</span><span>7 PAGES</span></div><div class="row"><span>가격</span><span>비매품 · FREE</span></div><div class="row"><span>여정</span><span>SEL → PAR</span></div></div>
+        <div class="ear" data-e="p01-03"><b>EAR · 편집국 귀</b><div class="row"><span>호수</span><span>제1호 · No.01</span></div><div class="row"><span>판형</span><span>세로 3 : 4.2</span></div><div class="row"><span>지면</span><span>7 PAGES</span></div><div class="row"><span>가격</span><span>비매품 · FREE</span></div><div class="row"><span>여정</span><span>SEL → SYD</span></div></div>
         <div class="mast-title">
           <svg class="mast-logo" viewBox="0 0 100 100" role="img" aria-label="케이뷰티매거진 로고 01 SWISS COBALT"><use href="#kbm-logo"/></svg>
           <div><h1 class="mast-ko" data-e="p01-04">케이뷰티매거진</h1><div class="mast-en" data-e="p01-05">(THE K-BEAUTY EDITORIAL JOURNAL)</div></div>
@@ -715,7 +751,7 @@ html.modal-open{overflow:hidden}
 
     <div class="lead">
       <div><div class="kicker" data-e="p01-08">COVER STORY · 창간 특집 · SEOUL</div><h2 class="hed" data-e="p01-09">서울의 겨울,<br>가장 고요한 광채를 입다</h2></div>
-      <div><p class="dek" data-e="p01-10">북촌 기와선 너머 남산의 불빛이 켜지는 시간. 창간호는 서울에서 출발해 도쿄·상하이·뉴욕·파리를 잇는 다섯 도시의 미용·피부·패션 코드를 한 장의 브로드시트 위에 겹쳐 읽는다.</p><div class="by" data-e="p01-11">글 · 케이뷰티매거진 편집국 / 사진 · Wikimedia Commons</div></div>
+      <div><p class="dek" data-e="p01-10">북촌 기와선 너머 남산의 불빛이 켜지는 시간. 창간호는 서울에서 출발해 도쿄·상하이·뉴욕·파리·시드니를 잇는 여섯 도시의 미용·피부·패션 코드를 한 장의 브로드시트 위에 겹쳐 읽는다.</p><div class="by" data-e="p01-11">글 · 케이뷰티매거진 편집국 / 사진 · Wikimedia Commons</div></div>
     </div>
 
     <div class="p1-main">
@@ -732,12 +768,12 @@ html.modal-open{overflow:hidden}
             <li data-go="1"><span class="bn">02</span><div><b>한국 · 살롱</b><p>아틀리에가 된 살롱 — 성수·청담·한남 3대 권역 비교와 겨울 두피 3단계 처방</p></div><span class="bp">P.02 ›</span></li>
             <li data-go="2"><span class="bn">03</span><div><b>한국 · 피부</b><p>pH 5.3의 도시 — 3대 K-스킨케어 물성 표와 AM/PM 더마 레이어링</p></div><span class="bp">P.03 ›</span></li>
             <li data-go="3"><span class="bn">04</span><div><b>일본 · 중국</b><p>도쿄의 ‘누케칸’과 상하이의 ‘바오양’, 동아시아 뷰티 용어 사전</p></div><span class="bp">P.04 ›</span></li>
-            <li data-go="4"><span class="bn">05</span><div><b>미국 · 유럽</b><p>뉴욕의 스킨미니멀리즘과 파리의 조각적 시뇽, 대서양 양안 팔레트</p></div><span class="bp">P.05 ›</span></li>
-            <li data-go="5"><span class="bn">06</span><div><b>5개국 비교</b><p>미용·피부·패션 코드 매트릭스와 기후·수질 대응 핵심 지표</p></div><span class="bp">P.06 ›</span></li>
+            <li data-go="4"><span class="bn">05</span><div><b>미국 · 유럽 · 호주</b><p>뉴욕의 스킨미니멀리즘, 파리의 조각적 시뇽, 시드니의 선스크린 퍼스트</p></div><span class="bp">P.05 ›</span></li>
+            <li data-go="5"><span class="bn">06</span><div><b>6개국 비교</b><p>여섯 도시의 미용·피부·패션 코드 매트릭스와 기후·수질 지표</p></div><span class="bp">P.06 ›</span></li>
             <li data-go="6"><span class="bn">07</span><div><b>판권지</b><p>센강 파노라마, 5개 도시 살롱 필드 노트, 제2호 예고</p></div><span class="bp">P.07 ›</span></li>
           </ol>
         </aside>
-        <div class="kw" data-e="p01-15"><b>이번 호 키워드</b><span>#레이어드컷</span><span>#장벽케어</span><span>#누케칸</span><span>#바오양</span><span>#스킨미니멀리즘</span><span>#조각적시뇽</span><span>#수질과피부</span></div>
+        <div class="kw" data-e="p01-15"><b>이번 호 키워드</b><span>#레이어드컷</span><span>#장벽케어</span><span>#누케칸</span><span>#바오양</span><span>#스킨미니멀리즘</span><span>#조각적시뇽</span><span>#선스크린퍼스트</span><span>#수질과피부</span></div>
         <div class="howto" data-e="p01-16"><b>HOW TO READ · 읽는 법</b>← → 방향키, 마우스 휠, 화면 스와이프로 지면을 넘깁니다. 하단 도로의 빨간 비틀을 좌우로 끌거나 도로 위 번호를 눌러도 넘어가고, 차를 누르면 클랙슨이 울립니다.</div>
       </div>
     </div>
@@ -745,7 +781,7 @@ html.modal-open{overflow:hidden}
     <div class="p1-foot grow fit">
       <section>
         <h3 class="sec-h" data-e="p01-17">창간 발간사 <small>FOUNDING NOTE</small><br>종이의 속도로 아름다움을 읽다</h3>
-        <div class="txt cols-2 drop" data-e="p01-18"><p>아름다움의 유행은 하루에도 몇 번씩 피드 위를 스쳐 지나간다. 케이뷰티매거진은 그 속도를 잠시 늦추기 위해 만든 무가지다. 판매도, 결제도, 장바구니도 없는 일곱 장의 브로드시트. 우리는 이 지면을 상품 목록이 아니라 ‘현장의 기록’으로 채우기로 했다.</p><p>창간호의 길은 서울에서 시작한다. 성수의 붉은 벽돌 살롱과 한강의 마른 겨울바람에서 출발해 도쿄 오모테산도의 느티나무 길, 상하이 와이탄의 강바람, 뉴욕 소호의 주철 건물, 파리 오스만 지구의 지붕선까지. 도시마다 물이 다르고 바람이 다르니, 머리카락과 피부를 대하는 문법도 다르다.</p><p>우리는 다섯 도시의 차이를 우열이 아니라 ‘대응의 방식’으로 읽는다. 이 지면이 당신이 거울 앞에 서는 5분을 조금 더 정확하고, 조금 더 다정하게 만들기를 바란다.</p></div>
+        <div class="txt cols-2 drop" data-e="p01-18"><p>아름다움의 유행은 하루에도 몇 번씩 피드 위를 스쳐 지나간다. 케이뷰티매거진은 그 속도를 잠시 늦추기 위해 만든 무가지다. 판매도, 결제도, 장바구니도 없는 일곱 장의 브로드시트. 우리는 이 지면을 상품 목록이 아니라 ‘현장의 기록’으로 채우기로 했다.</p><p>창간호의 길은 서울에서 시작한다. 성수의 붉은 벽돌 살롱과 한강의 마른 겨울바람에서 출발해 도쿄 오모테산도의 느티나무 길, 상하이 와이탄의 강바람, 뉴욕 소호의 주철 건물, 파리 오스만 지구의 지붕선, 그리고 한여름의 시드니 해변까지. 도시마다 물이 다르고 바람이 다르니, 머리카락과 피부를 대하는 문법도 다르다.</p><p>우리는 여섯 도시의 차이를 우열이 아니라 ‘대응의 방식’으로 읽는다. 이 지면이 당신이 거울 앞에 서는 5분을 조금 더 정확하고, 조금 더 다정하게 만들기를 바란다.</p></div>
       </section>
       <section>
         <div class="desk-h" data-e="p01-19">DESK 01 · 편집장<span>관찰, 비교, 근거</span></div>
@@ -753,7 +789,7 @@ html.modal-open{overflow:hidden}
       </section>
       <section>
         <div class="desk-h" data-e="p01-21">DESK 02 · 뷰티 데스크<span>올겨울의 단어, 레이어</span></div>
-        <div class="txt" data-e="p01-22"><p>올겨울 다섯 도시를 관통한 단어는 ‘레이어’다. 서울은 머리카락에 층을, 도쿄는 여백을, 상하이는 시간을, 뉴욕은 성분을, 파리는 볼륨을 겹친다. 3면의 물성 표와 6면의 비교 매트릭스를 나란히 펼쳐 보면 각 도시가 같은 겨울을 어떻게 건너는지 한눈에 보인다.</p><p>공통점도 있다. 다섯 도시 모두 ‘덜 씻고, 더 지키는’ 쪽으로 움직이고 있었다.</p></div>
+        <div class="txt" data-e="p01-22"><p>올겨울 여섯 도시를 관통한 단어는 ‘레이어’다. 서울은 머리카락에 층을, 도쿄는 여백을, 상하이는 시간을, 뉴욕은 성분을, 파리는 볼륨을, 시드니는 자외선 차단을 겹친다. 3면의 물성 표와 6면의 비교 매트릭스를 나란히 펼쳐 보면 각 도시가 같은 겨울을 어떻게 건너는지 한눈에 보인다.</p><p>공통점도 있다. 여섯 도시 모두 ‘덜 씻고, 더 지키는’ 쪽으로 움직이고 있었다.</p></div>
       </section>
       <section>
         <div class="desk-h" data-e="p01-23">DESK 03 · 사진 데스크<span>자유 이용 사진의 원칙</span></div>
@@ -996,24 +1032,25 @@ html.modal-open{overflow:hidden}
 </article>
 </section>
 
-<!-- ═════════ 05 미국·유럽 ═════════ -->
-<section class="frame" id="p05" data-label="P.05 · 미국·유럽" aria-label="제5면 미국 유럽">
+<!-- ═════════ 05 미국·유럽·호주 ═════════ -->
+<section class="frame" id="p05" data-label="P.05 · 미국·유럽·호주" aria-label="제5면 미국 유럽 호주">
 <article class="sheet">
   <span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span>
   <svg class="reg t" viewBox="0 0 12 12" aria-hidden="true"><use href="#reg"/></svg><svg class="reg b" viewBox="0 0 12 12" aria-hidden="true"><use href="#reg"/></svg>
-  <svg class="wm" viewBox="0 0 400 300" style="width:560px;height:420px;left:-70px;top:560px" aria-hidden="true"><use href="#lm-nyc"/></svg>
-  <svg class="wm" viewBox="0 0 400 300" style="width:560px;height:420px;right:-90px;top:520px" aria-hidden="true"><use href="#lm-paris"/></svg>
+  <svg class="wm" viewBox="0 0 400 300" style="width:420px;height:315px;left:-60px;top:560px" aria-hidden="true"><use href="#lm-nyc"/></svg>
+  <svg class="wm" viewBox="0 0 400 300" style="width:420px;height:315px;left:240px;top:520px" aria-hidden="true"><use href="#lm-paris"/></svg>
+  <svg class="wm" viewBox="0 0 400 300" style="width:440px;height:330px;right:-80px;top:560px" aria-hidden="true"><use href="#lm-sydney"/></svg>
   <div class="pg">
-    <header class="rh"><div class="rh-l"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#kbm-logo"/></svg><b>케이뷰티매거진</b><span>THE K-BEAUTY EDITORIAL JOURNAL</span></div><div class="rh-c" data-e="p05-01">제1호 · ISSUE 01 · 2026년 11월 29일 일요일</div><div class="rh-r"><span class="no">05</span>미국 · 유럽 <i>NEW YORK × PARIS</i></div></header>
+    <header class="rh"><div class="rh-l"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#kbm-logo"/></svg><b>케이뷰티매거진</b><span>THE K-BEAUTY EDITORIAL JOURNAL</span></div><div class="rh-c" data-e="p05-01">제1호 · ISSUE 01 · 2026년 11월 29일 일요일</div><div class="rh-r"><span class="no">05</span>미국 · 유럽 · 호주 <i>NYC × PARIS × SYDNEY</i></div></header>
     <div class="headrow">
-      <div><div class="kicker" data-e="p05-02">ATLANTIC · NEW YORK × PARIS</div><h2 class="hed" data-e="p05-03">뉴욕은 덜어내고,<br>파리는 빚어낸다</h2></div>
-      <div><p class="dek" data-e="p05-04">소호의 주철 건물 아래에서는 성분표가 짧아지고, 오스만 지구의 지붕 아래에서는 머리카락이 조각이 된다. 대서양 양쪽의 겨울 뷰티 노트.</p><div class="by" data-e="p05-05">취재 · 뷰티 데스크 / 뉴욕 소호 · 파리 9구·마레</div></div>
+      <div><div class="kicker" data-e="p05-02">ATLANTIC × PACIFIC · NEW YORK · PARIS · SYDNEY</div><h2 class="hed" data-e="p05-03">덜어내는 뉴욕, 빚어내는 파리,<br>먼저 막는 시드니</h2></div>
+      <div><p class="dek" data-e="p05-04">소호의 주철 건물 아래에서는 성분표가 짧아지고, 오스만 지구의 지붕 아래에서는 머리카락이 조각이 된다. 같은 12월, 남반구 시드니는 한여름의 자외선과 마주한다.</p><div class="by" data-e="p05-05">취재 · 뷰티 데스크 / 뉴욕 소호 · 파리 9구 · 시드니 본다이</div></div>
     </div>
-    <div class="duo">
+    <div class="trio">
       <div class="side">
-        <div class="city-lab"><span>NEW YORK · SoHo · MANHATTAN</span><span>USA · NYC</span></div>
+        <div class="city-lab"><span>NEW YORK · SoHo</span><span>USA · NYC</span></div>
         <div class="film">
-          <span class="film-edge top" aria-hidden="true"><span>KBM 400 · SOHO</span><span>▸ 01A</span><span>▸ 02A</span><span>▸ 03A</span></span>
+          <span class="film-edge top" aria-hidden="true"><span>KBM 400 · SOHO</span><span>▸01A</span><span>▸02A</span><span>▸03A</span></span>
           <div class="film-frames">
             <figure class="ph r-2-3"><img data-ei="p05-img1" src="img/05-soho-winter.jpg" alt="눈 녹은 자갈길이 이어진 뉴욕 소호의 겨울 거리" onerror="kbmFallback(this,'nyc','NEW YORK · SOHO')" loading="lazy" decoding="async"></figure>
             <figure class="ph r-2-3"><img data-ei="p05-img2" src="img/05-soho-frame2.jpg" alt="뉴욕 소호 주철 건축 역사지구의 건물 외관" onerror="kbmFallback(this,'nyc','NEW YORK · SOHO')" loading="lazy" decoding="async"></figure>
@@ -1021,13 +1058,12 @@ html.modal-open{overflow:hidden}
           </div>
           <span class="film-edge" aria-hidden="true"><span>35MM · 2 : 3</span><span>14</span><span>15</span><span>16</span></span>
         </div>
-        <p class="cap" data-e="p05-06"><b>SoHo</b>눈 녹은 자갈길과 주철(캐스트 아이언) 건물. 필름 세 컷으로 기록한 소호의 겨울. <span class="credit">PHOTO · Emperor of Emperors · CC BY-SA 4.0 / Elisa.rolle · CC BY-SA 3.0</span></p>
-        <h3 class="hed" data-e="p05-07"><small>USA · SKIN</small>스킨미니멀리즘 — 짧아진 루틴, 길어진 자외선 차단</h3>
-        <div class="txt cols-2 fill fit" data-e="p05-08"><p>뉴욕의 겨울 아침은 빠르다. 소호의 출근길에서 만난 뷰티 에디터들은 하나같이 ‘단계를 줄였다’고 말한다. 클렌저, 세럼 하나, 보습제, 자외선 차단제. 대신 한 제품이 여러 역할을 하도록 고르고, 성분표를 끝까지 읽는다.</p><p>스킨미니멀리즘은 ‘아무것도 하지 않기’가 아니라 ‘필요한 것만 정확히 하기’다. 피부 본연의 질감과 주근깨를 가리지 않는 얇은 베이스, 손가락으로 두드린 크림 블러셔, 빗어서 정돈만 한 눈썹이 짝을 이룬다.</p><div class="minibox"><b>SOHO 4-STEP · 아침 10분</b>세안 → 세럼 하나 → 보습 → SPF. 나머지는 모두 ‘선택’이다.</div><p>뉴욕의 수돗물은 대체로 연수로 알려져 있다. 연수에서는 세정제가 미끄럽게 남는 느낌이 들기 쉬워, 저자극 세정과 충분한 헹굼을 강조하는 목소리가 많다. 칼바람이 부는 날에는 자외선 차단제 위에 얇은 밤을 덧바르는 것이 소호식 마무리다.</p></div>
+        <p class="cap" data-e="p05-06"><b>SoHo</b>눈 녹은 자갈길과 주철 건물, 필름 세 컷으로 기록한 소호의 겨울. <span class="credit">PHOTO · Emperor of Emperors · CC BY-SA 4.0 / Elisa.rolle · CC BY-SA 3.0</span></p>
+        <h3 class="hed" data-e="p05-07"><small>USA · SKIN</small>스킨미니멀리즘 — 짧아진 루틴</h3>
+        <div class="txt fill fit" data-e="p05-08"><p>뉴욕의 겨울 아침은 빠르다. 소호의 출근길에서 만난 뷰티 에디터들은 하나같이 ‘단계를 줄였다’고 말한다. 클렌저, 세럼 하나, 보습제, 자외선 차단제. 대신 한 제품이 여러 역할을 하도록 고르고 성분표를 끝까지 읽는다.</p><p>스킨미니멀리즘은 ‘아무것도 하지 않기’가 아니라 ‘필요한 것만 정확히 하기’다. 주근깨를 가리지 않는 얇은 베이스, 손가락으로 두드린 크림 블러셔, 빗어서 정돈만 한 눈썹이 짝을 이룬다.</p><div class="minibox"><b>SOHO 4-STEP · 아침 10분</b>세안 → 세럼 하나 → 보습 → SPF. 나머지는 모두 ‘선택’이다.</div><p>연수로 알려진 뉴욕의 수돗물에서는 세정제가 미끄럽게 남기 쉬워 충분한 헹굼이 강조된다. 칼바람이 부는 날엔 자외선 차단제 위에 얇은 밤을 한 겹 덧바른다.</p></div>
       </div>
-      <div class="vs" aria-hidden="true"><span>VS</span></div>
       <div class="side">
-        <div class="city-lab"><span>PARIS · HAUSSMANN · 9e ARR.</span><span>FRANCE · PAR</span></div>
+        <div class="city-lab"><span>PARIS · HAUSSMANN</span><span>FRANCE · PAR</span></div>
         <div class="dmat">
           <div class="dmat-in">
             <figure class="ph r-4-3">
@@ -1040,11 +1076,26 @@ html.modal-open{overflow:hidden}
         </div>
         <p class="cap" data-e="p05-10"><b>HAUSSMANN</b>프랭탕 백화점 옥상에서 본 오스만 지구의 아연 지붕들, 그리고 멀리 에펠탑.</p>
         <h3 class="hed" data-e="p05-11"><small>FRANCE · HAIR &amp; BOTANICAL</small>조각적 시뇽과 보태니컬 쿠튀르</h3>
-        <div class="txt cols-2 fill fit" data-e="p05-12"><p>파리의 백스테이지에서 올겨울 가장 자주 본 머리는 낮게 틀어 올린 시뇽이다. 다만 매끈하게 붙이지 않는다. 손가락으로 볼륨을 조각하듯 비틀어 올리고, 핀 몇 개로 고정한 뒤 잔머리를 그대로 둔다. 흐트러짐까지 계산한 ‘조각적 시뇽’이다.</p><p>피부와 향은 정원에서 온다. 장미수·카모마일·라벤더 같은 식물성 미스트로 메이크업 전후를 정돈하고, 립은 말린 장미나 와인빛을 손가락으로 두드려 번지듯 바른다. 런웨이의 꽃 자수와 식물 프린트까지 더해져, 편집국은 이 흐름을 ‘보태니컬 쿠튀르’라 부르기로 했다.</p><p>파리의 수돗물은 석회질이 많은 경수로 알려져 있다. 그래서 파리지앵의 욕실에는 미셀라 워터와 헹굼용 식초 린스, 모발 끝 보습 오일이 오래된 친구처럼 놓여 있다.</p></div>
+        <div class="txt fill fit" data-e="p05-12"><p>파리의 백스테이지에서 올겨울 가장 자주 본 머리는 낮게 틀어 올린 시뇽이다. 다만 매끈하게 붙이지 않는다. 손가락으로 볼륨을 조각하듯 비틀어 올리고, 핀 몇 개로 고정한 뒤 잔머리를 그대로 둔다. 흐트러짐까지 계산한 ‘조각적 시뇽’이다.</p><p>피부와 향은 정원에서 온다. 장미수·카모마일 같은 식물성 미스트로 메이크업 전후를 정돈하고, 말린 장미빛 립을 손가락으로 두드려 번지듯 바른다. 편집국은 이 흐름을 ‘보태니컬 쿠튀르’라 부르기로 했다.</p><p>석회질이 많은 경수의 도시답게, 파리지앵의 욕실에는 미셀라 워터와 헹굼용 식초 린스, 모발 끝 보습 오일이 오래된 친구처럼 놓여 있다.</p></div>
+      </div>
+      <div class="side" id="p05-syd">
+        <div class="city-lab"><span>SYDNEY · BONDI</span><span>AUSTRALIA · SYD</span></div>
+        <div class="postcard">
+          <figure class="ph r-3-2">
+            <img data-ei="p05-img5" src="img/05-sydney-bondi.jpg" alt="한여름 시드니 본다이 해변의 백사장과 푸른 바다" onerror="kbmFallback(this,'sydney','SYDNEY · BONDI')" loading="lazy" decoding="async">
+            <span class="ph-tag">3 : 2 · SYDNEY</span>
+          </figure>
+          <svg class="stamp" viewBox="0 0 48 58" aria-hidden="true"><rect x="1.5" y="1.5" width="45" height="55" fill="#F6F3EC" stroke="#1E3A5F" stroke-width="3" stroke-dasharray="2.2 1.6"/><rect x="6" y="6" width="36" height="38" fill="#E9DCC6"/><use href="#lm-sydney" x="6" y="10" width="36" height="30" style="color:#1E3A5F"/><text x="24" y="52" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="6.4" font-weight="600" fill="#161616">SYD 26°</text></svg>
+          <svg class="postmark" viewBox="0 0 70 70" aria-hidden="true"><g fill="none" stroke="#161616" stroke-opacity=".55"><circle cx="35" cy="35" r="30" stroke-width="1.6"/><circle cx="35" cy="35" r="22" stroke-width=".8"/><path d="M-4 30q9-6 18 0t18 0t18 0t18 0t18 0M-4 40q9-6 18 0t18 0t18 0t18 0t18 0" stroke-width="1.2"/></g><text x="35" y="33" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="6.2" font-weight="600" fill="#161616" fill-opacity=".6">SYDNEY</text><text x="35" y="42" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="5.4" fill="#161616" fill-opacity=".6">29 NOV 26</text></svg>
+          <div class="pc-cap"><span>AIR MAIL · POSTCARD · 3 : 2</span><span>BONDI BEACH NSW</span></div>
+        </div>
+        <p class="cap" data-e="p05-16"><b>BONDI</b>남반구의 12월, 한여름으로 들어선 본다이 해변. <span class="credit">PHOTO · Dietmar Rabich · CC BY-SA 4.0</span></p>
+        <h3 class="hed" data-e="p05-17"><small>AUSTRALIA · SUN &amp; BOTANICAL</small>선스크린 퍼스트 — 반대 계절의 12월</h3>
+        <div class="txt fill fit" data-e="p05-18"><p>서울이 첫눈을 맞을 때 시드니는 한여름으로 들어선다. 남반구의 12월, 본다이 해변의 아침은 서핑 보드와 자외선 차단제 냄새로 시작된다.</p><p>이 도시의 뷰티 문법은 ‘먼저 막는다’다. 자외선이 강한 여름에는 SPF 50+를 매일 바르고 두 시간마다 덧바르는 습관이 기본값이다. 호주에서 자외선 차단제는 의약품을 관리하는 정부 기관(TGA)이 관리하는 제품군이기도 하다.</p><div class="minibox"><b>BONDI 3 RULE · 한여름 해변</b>① SPF 50+ 두 시간마다 ② 바닷물은 바로 헹굼 ③ 모자와 선글라스</div><p>헤어는 바닷물과 바람이 만든 결을 살린 비치 웨이브, 스킨케어에는 티트리·카카두 플럼처럼 호주 토착 식물에서 온 성분이 단골이다. 메이크업은 가볍게, 브론즈 톤 한 겹이면 충분하다.</p></div>
       </div>
     </div>
     <section class="pal-wrap grow fit">
-      <h3 class="sec-h" data-e="p05-13">대서양 양안 팔레트 인덱스 <small>ATLANTIC PALETTE INDEX · NYC × PARIS</small></h3>
+      <h3 class="sec-h" data-e="p05-13">세 도시 팔레트 인덱스 <small>PALETTE INDEX · NYC × PARIS × SYDNEY</small></h3>
       <div class="pal" data-e="p05-14">
         <div class="pal-h"><b>뉴욕</b><span>NYC · 6 TONES<br>미니멀 · 도시 소재</span></div>
         <div class="sw" style="--c:#5C6670"><i></i><b>허드슨 슬레이트</b><code>#5C6670</code><span>그레이 섀도 · 네일</span></div>
@@ -1063,87 +1114,103 @@ html.modal-open{overflow:hidden}
         <div class="sw" style="--c:#6A4935"><i></i><b>시뇽 체스트넛</b><code>#6A4935</code><span>헤어 컬러</span></div>
         <div class="sw" style="--c:#E8DFCF"><i></i><b>라임스톤</b><code>#E8DFCF</code><span>트렌치 · 캐시미어</span></div>
       </div>
+      <div class="pal" data-e="p05-19">
+        <div class="pal-h"><b>시드니</b><span>SYD · 6 TONES<br>한여름 · 해안 식물</span></div>
+        <div class="sw" style="--c:#2E6A8E"><i></i><b>하버 블루</b><code>#2E6A8E</code><span>쿨 아이라이너</span></div>
+        <div class="sw" style="--c:#E3CFA6"><i></i><b>본다이 샌드</b><code>#E3CFA6</code><span>브론즈 베이스</span></div>
+        <div class="sw" style="--c:#7F9C8A"><i></i><b>유칼립투스</b><code>#7F9C8A</code><span>그린 섀도 포인트</span></div>
+        <div class="sw" style="--c:#8C7BBF"><i></i><b>자카란다</b><code>#8C7BBF</code><span>라벤더 네일</span></div>
+        <div class="sw" style="--c:#E0785C"><i></i><b>코랄 선셋</b><code>#E0785C</code><span>립 · 치크</span></div>
+        <div class="sw" style="--c:#F1EEE7"><i></i><b>솔트 화이트</b><code>#F1EEE7</code><span>린넨 셔츠</span></div>
+      </div>
     </section>
-    <footer class="slug"><span>KBM-01-2026 · P.05 / 07 · 미국 · 유럽</span><span class="cbar"><i></i><i></i><i></i><i></i><i></i></span><span>무가지 · 비매품 · NOT FOR SALE</span></footer>
+    <footer class="slug"><span>KBM-01-2026 · P.05 / 07 · 미국 · 유럽 · 호주</span><span class="cbar"><i></i><i></i><i></i><i></i><i></i></span><span>무가지 · 비매품 · NOT FOR SALE</span></footer>
   </div>
 </article>
 </section>
 
-<!-- ═════════ 06 5개국 비교 ═════════ -->
-<section class="frame" id="p06" data-label="P.06 · 5개국 비교" aria-label="제6면 5개국 비교">
+<!-- ═════════ 06 6개국 비교 ═════════ -->
+<section class="frame" id="p06" data-label="P.06 · 6개국 비교" aria-label="제6면 6개국 비교">
 <article class="sheet">
   <span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span>
   <svg class="reg t" viewBox="0 0 12 12" aria-hidden="true"><use href="#reg"/></svg><svg class="reg b" viewBox="0 0 12 12" aria-hidden="true"><use href="#reg"/></svg>
   <svg class="wm" viewBox="0 0 400 400" style="width:760px;height:760px;left:70px;top:300px" aria-hidden="true"><use href="#wm-globe"/></svg>
   <div class="pg">
-    <header class="rh"><div class="rh-l"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#kbm-logo"/></svg><b>케이뷰티매거진</b><span>THE K-BEAUTY EDITORIAL JOURNAL</span></div><div class="rh-c" data-e="p06-01">제1호 · ISSUE 01 · 2026년 11월 29일 일요일</div><div class="rh-r"><span class="no">06</span>5개국 비교 <i>FIVE-CITY MATRIX</i></div></header>
+    <header class="rh"><div class="rh-l"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#kbm-logo"/></svg><b>케이뷰티매거진</b><span>THE K-BEAUTY EDITORIAL JOURNAL</span></div><div class="rh-c" data-e="p06-01">제1호 · ISSUE 01 · 2026년 11월 29일 일요일</div><div class="rh-r"><span class="no">06</span>6개국 비교 <i>SIX-CITY MATRIX</i></div></header>
     <div class="headrow">
-      <div><div class="kicker" data-e="p06-02">FIVE-CITY MATRIX · 한 · 일 · 중 · 미 · 유럽</div><h2 class="hed" data-e="p06-03">다섯 도시,<br>다섯 개의 아름다움 문법</h2></div>
-      <div><p class="dek" data-e="p06-04">같은 겨울을 다르게 건너는 법. 미용·피부·메이크업·패션의 코드를 한 표에 겹치고, 기후와 물이 그 차이를 어떻게 만드는지 짚었다.</p><div class="by" data-e="p06-05">정리 · 뷰티 데스크 / 지표는 공개 자료 기반 근사치</div></div>
+      <div><div class="kicker" data-e="p06-02">SIX-CITY MATRIX · 한 · 일 · 중 · 미 · 유럽 · 호주</div><h2 class="hed" data-e="p06-03">여섯 도시,<br>여섯 개의 아름다움 문법</h2></div>
+      <div><p class="dek" data-e="p06-04">같은 12월을 다르게 건너는 법. 남반구 시드니는 지금 한여름이다. 미용·피부·메이크업·패션의 코드를 한 표에 겹치고, 기후와 물이 그 차이를 어떻게 만드는지 짚었다.</p><div class="by" data-e="p06-05">정리 · 뷰티 데스크 / 지표는 공개 자료 기반 근사치</div></div>
     </div>
     <section>
       <h3 class="sec-h" data-e="p06-06">미용 · 피부 · 패션 코드 비교 매트릭스 <small>BEAUTY CODE MATRIX</small></h3>
       <table class="tbl mx" data-e="p06-07">
-        <thead><tr><th>코드</th><th><b>01</b>한국 SEL</th><th><b>02</b>일본 TYO</th><th><b>03</b>중국 SHA</th><th><b>04</b>미국 NYC</th><th><b>05</b>유럽 PAR</th></tr></thead>
+        <thead><tr><th>코드</th><th><b>01</b>한국 SEL</th><th><b>02</b>일본 TYO</th><th><b>03</b>중국 SHA</th><th><b>04</b>미국 NYC</th><th><b>05</b>유럽 PAR</th><th><b>06</b>호주 SYD</th></tr></thead>
         <tbody>
-          <tr><td>키워드</td><td>레이어 · 장벽</td><td>누케칸 · 투명감</td><td>바오양 · 윤기</td><td>미니멀 · 성분</td><td>시뇽 · 보태니컬</td></tr>
-          <tr><td>헤어 코드</td><td>허쉬컷·커튼 뱅 레이어드</td><td>시스루 뱅, 젖은 질감</td><td>길고 곧은 윤기 생머리</td><td>블로아웃, 자연스러운 웨이브</td><td>낮게 비튼 조각적 시뇽</td></tr>
-          <tr><td>피부 코드</td><td>약산성 · 다단계 레이어링</td><td>얇고 투명한 베이스 케어</td><td>본초 성분, 안에서 기르는 광</td><td>단계 축소, 다기능 제품</td><td>식물성 미스트, 경수 대응</td></tr>
-          <tr><td>메이크업</td><td>물광 베이스, 블러 립</td><td>시어 치크, 립밤 컬러</td><td>또렷한 눈썹, 클래식 레드</td><td>크림 블러셔, 주근깨 노출</td><td>번지는 장미·와인 립</td></tr>
-          <tr><td>패션 코드</td><td>린넨·울 레이어드, 오버핏</td><td>무채색 여백, 롱 실루엣</td><td>신중식 칼라, 실크</td><td>아키텍처럴 테일러링</td><td>트렌치·캐시미어, 스카프</td></tr>
-          <tr><td>겨울 핵심</td><td>미온수 세안, 장벽 크림</td><td>동백 오일, 정전기 케어</td><td>수분 보충, 수면 습관</td><td>충분한 헹굼, 보습</td><td>미셀라 워터, 필터 샤워</td></tr>
+          <tr><td>키워드</td><td>레이어 · 장벽</td><td>누케칸 · 투명감</td><td>바오양 · 윤기</td><td>미니멀 · 성분</td><td>시뇽 · 보태니컬</td><td>선스크린 · 토착 식물</td></tr>
+          <tr><td>헤어 코드</td><td>허쉬컷·커튼 뱅 레이어드</td><td>시스루 뱅, 젖은 질감</td><td>길고 곧은 윤기 생머리</td><td>블로아웃, 자연스러운 웨이브</td><td>낮게 비튼 조각적 시뇽</td><td>솔트 스프레이 비치 웨이브</td></tr>
+          <tr><td>피부 코드</td><td>약산성 · 다단계 레이어링</td><td>얇고 투명한 베이스 케어</td><td>본초 성분, 안에서 기르는 광</td><td>단계 축소, 다기능 제품</td><td>식물성 미스트, 경수 대응</td><td>SPF 50+ 일상화, 티트리·카카두</td></tr>
+          <tr><td>메이크업</td><td>물광 베이스, 블러 립</td><td>시어 치크, 립밤 컬러</td><td>또렷한 눈썹, 클래식 레드</td><td>크림 블러셔, 주근깨 노출</td><td>번지는 장미·와인 립</td><td>브론즈 톤, 가벼운 베이스</td></tr>
+          <tr><td>패션 코드</td><td>린넨·울 레이어드, 오버핏</td><td>무채색 여백, 롱 실루엣</td><td>신중식 칼라, 실크</td><td>아키텍처럴 테일러링</td><td>트렌치·캐시미어, 스카프</td><td>린넨 셔츠, 스윔 투 스트리트</td></tr>
+          <tr><td>12월 핵심</td><td>미온수 세안, 장벽 크림</td><td>동백 오일, 정전기 케어</td><td>수분 보충, 수면 습관</td><td>충분한 헹굼, 보습</td><td>미셀라 워터, 필터 샤워</td><td>(한여름) 덧바름, 염분 헹굼</td></tr>
         </tbody>
       </table>
     </section>
     <div class="colon">
-      <div class="col" style="width:168px"><div class="col-meta" data-e="p06-08"><b>01</b>SEL · 37.57°N 126.98°E<br>UTC+9 · 남산서울타워<span>층을 겹치고 장벽을 지키는, 단계의 도시.</span></div><figure class="ph" style="height:250px"><img data-ei="p06-img1" src="img/06-sel-bukchon-namsan.jpg" alt="북촌 한옥 지붕 사이로 보이는 남산서울타워" onerror="kbmFallback(this,'seoul','01 SEL · SEOUL')" loading="lazy" decoding="async" style="object-position:52% 50%"><span class="ph-tag">01 SEL</span></figure></div>
-      <div class="col" style="width:146px"><div class="col-meta" data-e="p06-09"><b>02</b>TYO · 35.68°N 139.69°E<br>UTC+9 · 오모테산도<span>덜어내서 투명해지는 도시.</span></div><figure class="ph" style="height:276px"><img data-ei="p06-img2" src="img/06-tyo-omotesando-dusk.jpg" alt="해 질 녘 육교에서 내려다본 오모테산도 대로" onerror="kbmFallback(this,'tokyo','02 TYO · TOKYO')" loading="lazy" decoding="async"><span class="ph-tag">02 TYO</span></figure></div>
-      <div class="col" style="width:176px"><div class="col-meta" data-e="p06-10"><b>03</b>SHA · 31.23°N 121.47°E<br>UTC+8 · 둥팡밍주<span>시간을 들여 윤기를 기르는 도시.</span></div><figure class="ph" style="height:224px"><img data-ei="p06-img3" src="img/06-sha-pudong.jpg" alt="황푸강 너머 푸둥 스카이라인" onerror="kbmFallback(this,'shanghai','03 SHA · SHANGHAI')" loading="lazy" decoding="async" style="object-position:40% 50%"><span class="ph-tag">03 SHA</span></figure></div>
-      <div class="col" style="width:150px"><div class="col-meta" data-e="p06-11"><b>04</b>NYC · 40.71°N 74.01°W<br>UTC−5 · 소호 주철지구<span>필요한 것만 정확히 하는 도시.</span></div><figure class="ph" style="height:264px"><img data-ei="p06-img4" src="img/06-nyc-soho.jpg" alt="뉴욕 소호 주철 건축 역사지구의 유리 건물" onerror="kbmFallback(this,'nyc','04 NYC · NEW YORK')" loading="lazy" decoding="async"><span class="ph-tag">04 NYC</span></figure></div>
-      <div class="col" style="width:156px"><div class="col-meta" data-e="p06-12"><b>05</b>PAR · 48.86°N 2.35°E<br>UTC+1 · 에펠탑<span>흐트러짐까지 빚어내는 도시.</span></div><figure class="ph" style="height:238px"><img data-ei="p06-img5" src="img/06-par-eiffel.jpg" alt="트로카데로 정원에서 본 에펠탑" onerror="kbmFallback(this,'paris','05 PAR · PARIS')" loading="lazy" decoding="async" style="object-position:50% 40%"><span class="ph-tag">05 PAR</span></figure></div>
+      <div class="col" style="width:136px"><div class="col-meta" data-e="p06-08"><b>01</b>SEL · 37.57°N 126.98°E<br>UTC+9 · 남산서울타워<span>층을 겹치고 장벽을 지키는, 단계의 도시.</span></div><figure class="ph" style="height:236px"><img data-ei="p06-img1" src="img/06-sel-bukchon-namsan.jpg" alt="북촌 한옥 지붕 사이로 보이는 남산서울타워" onerror="kbmFallback(this,'seoul','01 SEL · SEOUL')" loading="lazy" decoding="async" style="object-position:52% 50%"><span class="ph-tag">01 SEL</span></figure></div>
+      <div class="col" style="width:120px"><div class="col-meta" data-e="p06-09"><b>02</b>TYO · 35.68°N 139.69°E<br>UTC+9 · 오모테산도<span>덜어내서 투명해지는 도시.</span></div><figure class="ph" style="height:262px"><img data-ei="p06-img2" src="img/06-tyo-omotesando-dusk.jpg" alt="해 질 녘 육교에서 내려다본 오모테산도 대로" onerror="kbmFallback(this,'tokyo','02 TYO · TOKYO')" loading="lazy" decoding="async"><span class="ph-tag">02 TYO</span></figure></div>
+      <div class="col" style="width:142px"><div class="col-meta" data-e="p06-10"><b>03</b>SHA · 31.23°N 121.47°E<br>UTC+8 · 둥팡밍주<span>시간을 들여 윤기를 기르는 도시.</span></div><figure class="ph" style="height:210px"><img data-ei="p06-img3" src="img/06-sha-pudong.jpg" alt="황푸강 너머 푸둥 스카이라인" onerror="kbmFallback(this,'shanghai','03 SHA · SHANGHAI')" loading="lazy" decoding="async" style="object-position:40% 50%"><span class="ph-tag">03 SHA</span></figure></div>
+      <div class="col" style="width:122px"><div class="col-meta" data-e="p06-11"><b>04</b>NYC · 40.71°N 74.01°W<br>UTC−5 · 소호 주철지구<span>필요한 것만 정확히 하는 도시.</span></div><figure class="ph" style="height:250px"><img data-ei="p06-img4" src="img/06-nyc-soho.jpg" alt="뉴욕 소호 주철 건축 역사지구의 유리 건물" onerror="kbmFallback(this,'nyc','04 NYC · NEW YORK')" loading="lazy" decoding="async"><span class="ph-tag">04 NYC</span></figure></div>
+      <div class="col" style="width:128px"><div class="col-meta" data-e="p06-12"><b>05</b>PAR · 48.86°N 2.35°E<br>UTC+1 · 에펠탑<span>흐트러짐까지 빚어내는 도시.</span></div><figure class="ph" style="height:222px"><img data-ei="p06-img5" src="img/06-par-eiffel.jpg" alt="트로카데로 정원에서 본 에펠탑" onerror="kbmFallback(this,'paris','05 PAR · PARIS')" loading="lazy" decoding="async" style="object-position:50% 40%"><span class="ph-tag">05 PAR</span></figure></div>
+      <div class="col" style="width:138px"><div class="col-meta" data-e="p06-16"><b>06</b>SYD · 33.87°S 151.21°E<br>UTC+11 · 오페라하우스<span>먼저 막고 가볍게 즐기는, 한여름의 도시.</span></div><figure class="ph" style="height:244px"><img data-ei="p06-img6" src="img/06-syd-opera.jpg" alt="하버브리지를 배경으로 선 시드니 오페라하우스" onerror="kbmFallback(this,'sydney','06 SYD · SYDNEY')" loading="lazy" decoding="async" style="object-position:30% 50%"><span class="ph-tag">06 SYD</span></figure></div>
     </div>
     <section class="ind grow fit">
-      <h3 class="sec-h" data-e="p06-13">5개 도시 기후 · 수질 대응 핵심 지표 <small>CLIMATE &amp; WATER INDEX</small></h3>
+      <h3 class="sec-h" data-e="p06-13">6개 도시 기후 · 수질 대응 핵심 지표 <small>CLIMATE &amp; WATER INDEX</small></h3>
       <div class="ind-grid" data-e="p06-14">
         <div class="h">도시</div>
-        <div class="h">1월 평균기온<small>°C · 눈금 −5 ~ +10 · 0 기준선</small></div>
+        <div class="h">1월 평균기온<small>°C · 눈금 −5 ~ +25 · 0 기준선</small></div>
         <div class="h">1월 평균 상대습도<small>% · 눈금 0 ~ 100</small></div>
         <div class="h">수돗물 경도<small>mg/L(CaCO₃) · 점선 75 · 150</small></div>
         <div class="h">대응 핵심 처방</div>
 
         <div class="c ind-city"><b>서울</b><span>01 SEL</span></div>
-        <div class="c"><div class="bar" title="서울 1월 평균기온 약 −2°C"><span class="zero" style="left:33.33%"></span><i class="neg" style="left:20%;width:13.33%"></i></div><div class="val">약 −2°C<small>영하권</small></div></div>
+        <div class="c"><div class="bar" title="서울 1월 평균기온 약 −2°C"><span class="zero" style="left:16.67%"></span><i class="neg" style="left:10%;width:6.67%"></i></div><div class="val">약 −2°C<small>영하권</small></div></div>
         <div class="c"><div class="bar" title="서울 1월 평균 상대습도 약 58%"><i class="mag" style="width:58%"></i></div><div class="val">약 58%<small>건조</small></div></div>
         <div class="c"><div class="bar" title="서울 수돗물 경도 약 50–70 mg/L"><span class="tick" style="left:25%"></span><span class="tick" style="left:50%"></span><i class="mag" style="width:20%"></i></div><div class="val">약 50–70<small>연수</small></div></div>
         <div class="c ind-rx"><b>장벽 크림 + 가습.</b> 세안 후 1~3분 안에 첫 보습, 실내 습도 40~60%.</div>
 
         <div class="c ind-city"><b>도쿄</b><span>02 TYO</span></div>
-        <div class="c"><div class="bar" title="도쿄 1월 평균기온 약 5°C"><span class="zero" style="left:33.33%"></span><i class="pos" style="left:33.33%;width:33.33%"></i></div><div class="val">약 5°C<small>온화·건조</small></div></div>
+        <div class="c"><div class="bar" title="도쿄 1월 평균기온 약 5°C"><span class="zero" style="left:16.67%"></span><i class="pos" style="left:16.67%;width:16.67%"></i></div><div class="val">약 5°C<small>온화·건조</small></div></div>
         <div class="c"><div class="bar" title="도쿄 1월 평균 상대습도 약 51%"><i class="mag" style="width:51%"></i></div><div class="val">약 51%<small>가장 건조</small></div></div>
         <div class="c"><div class="bar" title="도쿄 수돗물 경도 약 50–70 mg/L"><span class="tick" style="left:25%"></span><span class="tick" style="left:50%"></span><i class="mag" style="width:20%"></i></div><div class="val">약 50–70<small>연수</small></div></div>
         <div class="c ind-rx"><b>보습 + 정전기 케어.</b> 동백 오일은 소량, 머플러·니트 마찰 줄이기.</div>
 
         <div class="c ind-city"><b>상하이</b><span>03 SHA</span></div>
-        <div class="c"><div class="bar" title="상하이 1월 평균기온 약 5°C"><span class="zero" style="left:33.33%"></span><i class="pos" style="left:33.33%;width:33.33%"></i></div><div class="val">약 5°C<small>습한 추위</small></div></div>
+        <div class="c"><div class="bar" title="상하이 1월 평균기온 약 5°C"><span class="zero" style="left:16.67%"></span><i class="pos" style="left:16.67%;width:16.67%"></i></div><div class="val">약 5°C<small>습한 추위</small></div></div>
         <div class="c"><div class="bar" title="상하이 1월 평균 상대습도 약 74%"><i class="mag" style="width:74%"></i></div><div class="val">약 74%<small>습함</small></div></div>
         <div class="c"><div class="bar" title="상하이 수돗물 경도 약 110–150 mg/L"><span class="tick" style="left:25%"></span><span class="tick" style="left:50%"></span><i class="mag" style="width:43.33%"></i></div><div class="val">약 110–150<small>중경수</small></div></div>
         <div class="c ind-rx"><b>세정 후 즉시 보습.</b> 습해도 차가운 바람 — 두피 청결과 수면 습관.</div>
 
         <div class="c ind-city"><b>뉴욕</b><span>04 NYC</span></div>
-        <div class="c"><div class="bar" title="뉴욕 1월 평균기온 약 1°C"><span class="zero" style="left:33.33%"></span><i class="pos" style="left:33.33%;width:6.67%"></i></div><div class="val">약 1°C<small>칼바람</small></div></div>
+        <div class="c"><div class="bar" title="뉴욕 1월 평균기온 약 1°C"><span class="zero" style="left:16.67%"></span><i class="pos" style="left:16.67%;width:3.33%"></i></div><div class="val">약 1°C<small>칼바람</small></div></div>
         <div class="c"><div class="bar" title="뉴욕 1월 평균 상대습도 약 61%"><i class="mag" style="width:61%"></i></div><div class="val">약 61%<small>보통</small></div></div>
         <div class="c"><div class="bar" title="뉴욕 수돗물 경도 약 15–30 mg/L"><span class="tick" style="left:25%"></span><span class="tick" style="left:50%"></span><i class="mag" style="width:7.5%"></i></div><div class="val">약 15–30<small>연수</small></div></div>
         <div class="c ind-rx"><b>충분한 헹굼.</b> 연수의 미끈함에 대비하고, 칼바람엔 SPF 위에 밤 한 겹.</div>
 
         <div class="c ind-city"><b>파리</b><span>05 PAR</span></div>
-        <div class="c"><div class="bar" title="파리 1월 평균기온 약 5°C"><span class="zero" style="left:33.33%"></span><i class="pos" style="left:33.33%;width:33.33%"></i></div><div class="val">약 5°C<small>흐림·온화</small></div></div>
+        <div class="c"><div class="bar" title="파리 1월 평균기온 약 5°C"><span class="zero" style="left:16.67%"></span><i class="pos" style="left:16.67%;width:16.67%"></i></div><div class="val">약 5°C<small>흐림·온화</small></div></div>
         <div class="c"><div class="bar" title="파리 1월 평균 상대습도 약 86%"><i class="mag" style="width:86%"></i></div><div class="val">약 86%<small>가장 습함</small></div></div>
         <div class="c"><div class="bar" title="파리 수돗물 경도 약 250–300 mg/L"><span class="tick" style="left:25%"></span><span class="tick" style="left:50%"></span><i class="mag" style="width:91.67%"></i></div><div class="val">약 250–300<small>경수</small></div></div>
         <div class="c ind-rx"><b>미셀라 워터 · 샤워 필터.</b> 석회 잔여감에는 헹굼 린스와 모발 끝 오일.</div>
+
+        <div class="c ind-city"><b>시드니</b><span>06 SYD</span></div>
+        <div class="c"><div class="bar" title="시드니 1월 평균기온 약 23°C"><span class="zero" style="left:16.67%"></span><i class="pos" style="left:16.67%;width:76.67%"></i></div><div class="val">약 23°C<small>한여름</small></div></div>
+        <div class="c"><div class="bar" title="시드니 1월 평균 상대습도 약 65%"><i class="mag" style="width:65%"></i></div><div class="val">약 65%<small>습한 여름</small></div></div>
+        <div class="c"><div class="bar" title="시드니 수돗물 경도 약 30–60 mg/L"><span class="tick" style="left:25%"></span><span class="tick" style="left:50%"></span><i class="mag" style="width:15%"></i></div><div class="val">약 30–60<small>연수</small></div></div>
+        <div class="c ind-rx"><b>SPF 50+ 덧바름.</b> 남반구의 한여름 — 두 시간마다 덧바르고 바닷물은 바로 헹굼.</div>
       </div>
-      <p class="tbl-note" data-e="p06-15">* 기온·습도는 각 도시 대표 관측소의 1991–2020 평년값을 반올림한 근사치, 수돗물 경도는 상수도 공개 자료에 기반한 대략적 범위이며 지역·시기에 따라 다릅니다. 막대 길이는 범위의 중간값 기준. 편집 참고용.</p>
+      <p class="tbl-note" data-e="p06-15">* 기온·습도는 각 도시 대표 관측소의 1991–2020 평년값을 반올림한 근사치, 수돗물 경도는 상수도 공개 자료에 기반한 대략적 범위이며 지역·시기에 따라 다릅니다. 막대 길이는 범위의 중간값 기준. 남반구 시드니의 1월은 한여름. 편집 참고용.</p>
     </section>
-    <footer class="slug"><span>KBM-01-2026 · P.06 / 07 · 5개국 비교</span><span class="cbar"><i></i><i></i><i></i><i></i><i></i></span><span>무가지 · 비매품 · NOT FOR SALE</span></footer>
+    <footer class="slug"><span>KBM-01-2026 · P.06 / 07 · 6개국 비교</span><span class="cbar"><i></i><i></i><i></i><i></i><i></i></span><span>무가지 · 비매품 · NOT FOR SALE</span></footer>
   </div>
 </article>
 </section>
@@ -1158,8 +1225,8 @@ html.modal-open{overflow:hidden}
   <div class="pg">
     <header class="rh"><div class="rh-l"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#kbm-logo"/></svg><b>케이뷰티매거진</b><span>THE K-BEAUTY EDITORIAL JOURNAL</span></div><div class="rh-c" data-e="p07-01">제1호 · ISSUE 01 · 2026년 11월 29일 일요일</div><div class="rh-r"><span class="no">07</span>판권지 <i>COLOPHON</i></div></header>
     <div class="headrow">
-      <div><div class="kicker" data-e="p07-02">COLOPHON · 판권지 &amp; ARCHIVE</div><h2 class="hed" data-e="p07-03">센강에서 닫는 창간호,<br>다음 물길을 예고하다</h2></div>
-      <div><p class="dek" data-e="p07-04">서울에서 출발한 빨간 비틀이 파리 센강에 닿았다. 다섯 도시 살롱에서 받아 적은 메모와 함께 창간호를 닫는다.</p><div class="by" data-e="p07-05">편집 · 케이뷰티매거진 편집국 / 아카이브 코드 KBM-01-2026</div></div>
+      <div><div class="kicker" data-e="p07-02">COLOPHON · 판권지 &amp; ARCHIVE</div><h2 class="hed" data-e="p07-03">여섯 도시를 지나 닫는 창간호,<br>다음 물길을 예고하다</h2></div>
+      <div><p class="dek" data-e="p07-04">서울에서 출발한 빨간 비틀이 파리 센강을 지나 시드니 해변까지 달렸다. 여섯 도시 살롱에서 받아 적은 메모와 함께 창간호를 닫는다.</p><div class="by" data-e="p07-05">편집 · 케이뷰티매거진 편집국 / 아카이브 코드 KBM-01-2026</div></div>
     </div>
     <div class="p7-pano">
       <figure class="ph r-239" style="height:350px">
@@ -1169,19 +1236,20 @@ html.modal-open{overflow:hidden}
         <span class="ph-credit" data-e="p07-07">PHOTO · DXR · CC BY-SA 3.0</span>
       </figure>
     </div>
-    <section class="notes" aria-label="5개 도시 살롱 아카이브 필드 노트">
+    <section class="notes" aria-label="6개 도시 살롱 아카이브 필드 노트">
       <div class="note" data-e="p07-08"><b>FIELD NOTE 01 <span>SEL · 성수</span></b><strong>손이 먼저 정하는 층</strong>오전 10시 첫 예약. 디자이너는 커트 전에 손으로 모발을 세 번 들었다 놓으며 무게를 가늠했다. “층은 가위보다 손에서 먼저 정해져요.” 작업대 옆에는 드라이어 대신 굵은 롤 브러시와 실크 스카프가 놓여 있었다.</div>
       <div class="note" data-e="p07-09"><b>FIELD NOTE 02 <span>TYO · 오모테산도</span></b><strong>다시 꺼낸 세 가닥</strong>스타일링 마지막 단계에서 디자이너는 정돈한 앞머리에서 일부러 세 가닥을 다시 꺼냈다. 완성의 기준이 ‘정돈’이 아니라 ‘여백’이라는 것을 보여 준 장면. 손님은 거울을 보고 천천히 고개를 끄덕였다.</div>
       <div class="note" data-e="p07-10"><b>FIELD NOTE 03 <span>SHA · 와이탄</span></b><strong>차가 먼저 나오는 상담</strong>상담 테이블에 따뜻한 대추차가 먼저 나왔다. 두피 상담은 수면 시간과 식사 이야기로 시작됐다. “머리카락은 석 달 전의 생활을 보여 줘요.” 이 살롱이 상담 카드 맨 위에 적어 둔 첫 문장이다.</div>
       <div class="note" data-e="p07-11"><b>FIELD NOTE 04 <span>NYC · 소호</span></b><strong>제품은 네 개뿐</strong>세면대 옆 선반에 놓인 제품은 네 개뿐이었다. 아침 루틴은 커피가 내려지는 시간 안에 끝나야 한다는 것이 이 스튜디오의 원칙. 대신 자외선 차단제만큼은 계절과 상관없이 매일이다.</div>
       <div class="note" data-e="p07-12"><b>FIELD NOTE 05 <span>PAR · 마레</span></b><strong>핀 하나를 빼는 이유</strong>시뇽을 고정한 핀은 일곱 개. 디자이너는 마지막에 핀 하나를 빼며 말했다. “조금 무너질 자리를 남겨 둬야 하루 종일 예뻐요.” 창밖으로 센강의 회색 물빛이 천천히 흘러갔다.</div>
+      <div class="note" data-e="p07-22"><b>FIELD NOTE 06 <span>SYD · 본다이</span></b><strong>선크림이 먼저 나오는 살롱</strong>드라이를 마친 디자이너가 마지막으로 건넨 것은 헤어 오일이 아니라 자외선 차단 스프레이였다. “여기서는 머리카락도 햇볕에 타요.” 창밖으로 본다이의 파도 소리가 계속 들려왔다.</div>
     </section>
     <div class="p7-foot grow fit">
       <section class="next">
         <div class="kicker" data-e="p07-13">NEXT ISSUE · 제2호 예고</div>
         <h3 data-e="p07-14">「물의 도시들」<br>수질과 피부, 그리고 봄의 레이어</h3>
         <ul data-e="p07-15">
-          <li>경수와 연수 — 세안·샴푸 물이 피부와 모발에 남기는 것, 다섯 도시 실험 노트</li>
+          <li>경수와 연수 — 세안·샴푸 물이 피부와 모발에 남기는 것, 여섯 도시 실험 노트</li>
           <li>봄 레이어드 컷의 변주 — 무게를 덜어내는 세 가지 방법</li>
           <li>위도별 자외선 지도 — 서울에서 파리까지, 봄철 차단 전략</li>
           <li>살롱 아카이브 2 — 새로운 세 도시의 필드 노트 (가제)</li><li>독자 편지 — 창간호를 읽은 당신의 거울 앞 5분</li>
@@ -1208,7 +1276,7 @@ html.modal-open{overflow:hidden}
             <dt>가격</dt><dd>비매품 · 무가지 FREE · NOT FOR SALE</dd>
             <dt>아카이브</dt><dd>KBM-01-2026</dd>
           </dl>
-          <div class="credits" data-e="p07-20"><b>PHOTO CREDITS · Wikimedia Commons</b> — P.01 Gaël Chardon (CC BY-SA 2.0) · P.02 CartoonChess (CC BY-SA 4.0), johnrosman (CC BY 2.0) · P.03 SpaceshipMe (CC0) · P.04 Syced (CC0), Ermell (CC0) · P.05 Emperor of Emperors (CC BY-SA 4.0), Elisa.rolle (CC BY-SA 3.0), Romain Martins (CC BY-SA 3.0) · P.06 Joannesheppard (CC BY-SA 4.0), gog.creator (CC BY 4.0), shankar s. (CC BY 2.0), Elisa.rolle (CC BY-SA 3.0), NonOmnisMoriar (CC BY-SA 3.0) · P.07 DXR (CC BY-SA 3.0). 모든 사진은 크기·색 보정 및 크롭되었으며 원본과 라이선스 전문은 각 파일의 커먼즈 페이지에서 확인할 수 있습니다.</div>
+          <div class="credits" data-e="p07-20"><b>PHOTO CREDITS · Wikimedia Commons</b> — P.01 Gaël Chardon (CC BY-SA 2.0) · P.02 CartoonChess (CC BY-SA 4.0), johnrosman (CC BY 2.0) · P.03 SpaceshipMe (CC0) · P.04 Syced (CC0), Ermell (CC0) · P.05 Emperor of Emperors (CC BY-SA 4.0), Elisa.rolle (CC BY-SA 3.0), Romain Martins (CC BY-SA 3.0), Dietmar Rabich (CC BY-SA 4.0) · P.06 Joannesheppard (CC BY-SA 4.0), gog.creator (CC BY 4.0), shankar s. (CC BY 2.0), Elisa.rolle (CC BY-SA 3.0), NonOmnisMoriar (CC BY-SA 3.0), DXR (CC BY-SA 4.0) · P.07 DXR (CC BY-SA 3.0). 모든 사진은 크기·색 보정 및 크롭되었으며 원본과 라이선스 전문은 각 파일의 커먼즈 페이지에서 확인할 수 있습니다.</div>
           <p class="stmt" data-e="p07-21">본지는 판매·결제 요소가 없는 순수 에디토리얼 무가지입니다. 하단 배너의 브랜드와 살롱 필드 노트는 창간호를 위해 편집국이 구성한 에디토리얼 콘텐츠이며, 어떤 상품도 판매하지 않습니다.</p>
         </div>
       </section>
@@ -1235,11 +1303,12 @@ html.modal-open{overflow:hidden}
   </div>
   <div class="road" id="road" aria-label="서울에서 파리까지 이정표 도로">
     <div class="road-sky"></div>
-    <div class="ms" data-ms="0" style="left:8%"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#lm-seoul"/></svg><b>01 SEL<small>SEOUL</small></b></div>
-    <div class="ms" data-ms="1" style="left:29%"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#lm-tokyo"/></svg><b>02 TYO<small>TOKYO</small></b></div>
-    <div class="ms" data-ms="2" style="left:50%"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#lm-shanghai"/></svg><b>03 SHA<small>SHANGHAI</small></b></div>
-    <div class="ms" data-ms="3" style="left:71%"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#lm-nyc"/></svg><b>04 NYC<small>NEW YORK</small></b></div>
-    <div class="ms" data-ms="4" style="left:92%"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#lm-paris"/></svg><b>05 PAR<small>PARIS</small></b></div>
+    <div class="ms" data-ms="0" style="left:7%"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#lm-seoul"/></svg><b>01 SEL<small>SEOUL</small></b></div>
+    <div class="ms" data-ms="1" style="left:24.5%"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#lm-tokyo"/></svg><b>02 TYO<small>TOKYO</small></b></div>
+    <div class="ms" data-ms="2" style="left:42%"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#lm-shanghai"/></svg><b>03 SHA<small>SHANGHAI</small></b></div>
+    <div class="ms" data-ms="3" style="left:59.5%"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#lm-nyc"/></svg><b>04 NYC<small>NEW YORK</small></b></div>
+    <div class="ms" data-ms="4" style="left:77%"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#lm-paris"/></svg><b>05 PAR<small>PARIS</small></b></div>
+    <div class="ms" data-ms="5" style="left:94.5%"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><use href="#lm-sydney"/></svg><b>06 SYD<small>SYDNEY</small></b></div>
     <div class="horizon"></div>
     <div class="asphalt"></div>
     <div class="curb"></div>
@@ -1360,17 +1429,17 @@ var store={get:function(k,d){try{var v=W.localStorage.getItem(k);return v===null
 var reduceMotion=false;try{reduceMotion=!!(W.matchMedia&&W.matchMedia('(prefers-reduced-motion: reduce)').matches);}catch(e){}
 
 var PAGES=[
-  {no:'01',title:'표지',city:'SEOUL · BUKCHON',pos:.08},
-  {no:'02',title:'한국 · 살롱',city:'SEOUL · SEONGSU',pos:.145},
-  {no:'03',title:'한국 · 피부',city:'SEOUL · HANGANG',pos:.21},
-  {no:'04',title:'일본 · 중국',city:'TOKYO → SHANGHAI',pos:.395},
-  {no:'05',title:'미국 · 유럽',city:'NEW YORK → PARIS',pos:.815},
-  {no:'06',title:'5개국 비교',city:'FIVE CITIES',pos:.87},
-  {no:'07',title:'판권지',city:'PARIS · LA SEINE',pos:.94}
+  {no:'01',title:'표지',city:'SEOUL · BUKCHON',pos:.07},
+  {no:'02',title:'한국 · 살롱',city:'SEOUL · SEONGSU',pos:.125},
+  {no:'03',title:'한국 · 피부',city:'SEOUL · HANGANG',pos:.18},
+  {no:'04',title:'일본 · 중국',city:'TOKYO → SHANGHAI',pos:.33},
+  {no:'05',title:'미국 · 유럽 · 호주',city:'NEW YORK · PARIS · SYDNEY',pos:.77},
+  {no:'06',title:'6개국 비교',city:'SIX CITIES',pos:.86},
+  {no:'07',title:'판권지',city:'PARIS → SYDNEY · 아카이브',pos:.945}
 ];
-var MS=[.08,.29,.50,.71,.92];
-var MS_NAME=['SEOUL','TOKYO','SHANGHAI','NEW YORK','PARIS'];
-var MS_PAGE=[0,3,3,4,6];
+var MS=[.07,.245,.42,.595,.77,.945];
+var MS_NAME=['SEOUL','TOKYO','SHANGHAI','NEW YORK','PARIS','SYDNEY'];
+var MS_PAGE=[0,3,3,4,4,4];
 
 var stage=$('#stage');
 var frames=$$('.frame',stage||D);
@@ -1401,7 +1470,7 @@ function updateUI(){
   var c=$('#pgCounter');if(c)c.textContent=pg.no+' / 07';
   frames.forEach(function(f,i){f.classList.toggle('is-current',i===p);});
   var nd=$('#nowDriving');if(nd)nd.textContent='NOW DRIVING · '+pg.no+' '+pg.city;
-  try{var a=navBtns[p];var bar=a&&a.parentNode;if(bar&&bar.scrollTo){var l=a.offsetLeft-(bar.clientWidth-a.offsetWidth)/2;bar.scrollTo({left:Math.max(0,l),behavior:reduceMotion?'auto':'smooth'});}}catch(e){}
+  try{var a=navBtns.filter(function(x){return +x.getAttribute('data-nav')===p;})[0];var bar=a&&a.parentNode;if(bar&&bar.scrollTo){var l=a.offsetLeft-(bar.clientWidth-a.offsetWidth)/2;bar.scrollTo({left:Math.max(0,l),behavior:reduceMotion?'auto':'smooth'});}}catch(e){}
 }
 function showOnly(n){frames.forEach(function(f,i){f.classList.toggle('is-active',i===n);});fit(frames[n]);}
 
@@ -1791,7 +1860,19 @@ on(stage,'touchend',function(e){
   var dx=t.clientX-tX,dy=t.clientY-tY;
   if(Date.now()-tT<750&&Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)request(state.page+(dx<0?1:-1));
 },{passive:true});
-navBtns.forEach(function(b){on(b,'click',function(){var n=+b.getAttribute('data-nav');if(state.mode!=='single'){go(n,{force:true});}else request(n);});});
+function focusAnchor(id){
+  try{var el=D.getElementById(id);if(!el)return;
+    el.scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'center'});
+    el.classList.remove('anchor-flash');void el.offsetWidth;el.classList.add('anchor-flash');
+    setTimeout(function(){el.classList.remove('anchor-flash');},2100);
+  }catch(e){warn(e);}
+}
+navBtns.forEach(function(b){on(b,'click',function(){
+  var n=+b.getAttribute('data-nav'),anc=b.getAttribute('data-anchor');
+  var wait=(state.mode==='single'&&n!==state.page)?1250:(state.mode==='single'?40:500);
+  if(state.mode!=='single'){go(n,{force:true});}else request(n);
+  if(anc)setTimeout(function(){focusAnchor(anc);},wait);
+});});
 modeBtns.forEach(function(b){on(b,'click',function(){var m=b.getAttribute('data-mode-btn');if(m==='print')doPrint();else setMode(m);});});
 $$('[data-step]').forEach(function(b){on(b,'click',function(){request(state.page+(+b.getAttribute('data-step')||0));});});
 on($('#printNow'),'click',function(){loadAllImages();waitImages(2600,function(){try{W.print();}catch(e){warn(e);}});});
