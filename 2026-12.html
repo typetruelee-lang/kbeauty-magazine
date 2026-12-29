@@ -2149,5 +2149,43 @@ W.KBM_ARCHIVE={open:open,close:close};
 })();
 </script>
 
+<script id="kbm-read" data-issue="2026-12">// 공개 잡지를 실제로 연 경우만 집계한다. 식별자 없이 이 기기에 마지막 방문 날짜만 둔다.
+(function () {
+  'use strict';
+  if (!['https://kbeautymagazine.kr','https://www.kbeautymagazine.kr'].includes(location.origin) ||
+      window.top !== window || navigator.doNotTrack === '1' || navigator.globalPrivacyControl) return;
+  const issue = document.currentScript.dataset.issue;
+  async function count() {
+    const key = 'kbm-visit-day';
+    const day = new Date(Date.now()+9*3600000).toISOString().slice(0,10);
+    let flag = 'u';
+    try {
+      const last = localStorage.getItem(key);
+      if (day === last) flag = 'r';
+      else {
+        localStorage.setItem(key,day);
+        flag = 'n';
+      }
+    } catch (_) {}
+    try {
+      const result = await fetch('https://admin.kbeautymagazine.kr/read', {
+        method:'POST', mode:'cors', credentials:'omit', keepalive:true,
+        referrerPolicy:'no-referrer', body:issue+'|'+flag
+      });
+      if (result.ok) return;
+    } catch (_) {}
+    try {
+      if (flag === 'n' && localStorage.getItem(key) === day) localStorage.removeItem(key);
+    } catch (_) {}
+  }
+  function visible(){
+    if(document.visibilityState !== 'visible') return;
+    document.removeEventListener('visibilitychange',visible);
+    count();
+  }
+  document.addEventListener('visibilitychange',visible);
+  visible();
+})();
+</script>
 </body>
 </html>
