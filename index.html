@@ -784,7 +784,7 @@ html.modal-open{overflow:hidden}
 
     <div class="p1-main">
       <figure class="ph r-4-5" style="width:440px;height:550px">
-        <img data-ei="p01-img1" src="img/d01-gyeongbokgung-snow.jpg" alt="눈 덮인 경복궁 경내의 전각" onerror="kbmFallback(this,&#x27;seoul&#x27;,&#x27;SEOUL · GYEONGBOKGUNG&#x27;)" decoding="async" style="object-position:50% 60%">
+        <img data-tilt="img/uploads/tilt-d01-gyeongbokgung-snow-bg.jpg" data-tilt-map="img/uploads/tilt-d01-gyeongbokgung-snow-map.jpg" data-tilt-of="img/d01-gyeongbokgung-snow.jpg" data-ei="p01-img1" src="img/d01-gyeongbokgung-snow.jpg" alt="눈 덮인 경복궁 경내의 전각" onerror="kbmFallback(this,&#x27;seoul&#x27;,&#x27;SEOUL · GYEONGBOKGUNG&#x27;)" decoding="async" style="object-position:53% 42%">
         <span class="ph-tag" data-e="p01-61">4 : 5 · SEOUL</span>
         <figcaption class="ph-cap" data-e="p01-12"><b>SEOUL · GYEONGBOKGUNG</b>눈 덮인 경복궁. 한 해의 끝, 서울에서 가장 고요한 흰색이 내려앉은 자리.</figcaption>
         <span class="ph-credit" data-e="p01-13">PHOTO · Korea.net (KOCIS) · CC BY-SA 2.0</span>
@@ -1948,6 +1948,100 @@ W.KBM={go:request,setMode:setMode,fit:fitAll,ads:Ads,lookbook:Lookbook,state:sta
 try{init();}catch(e){warn(e);}
 })();
 </script>
+<!--tilt:start-->
+<script>
+/* 기울이면 움직이는 3D 표지. 원본: .claude/skills/kbm-3d-cover/tilt.js — 여기서 고치지 말고 make3d.py embed 로 넣는다 */
+(function(){'use strict';
+var img=document.querySelector('#p01 img[data-tilt]');if(!img)return;
+var W=window,D=document,box=img.parentElement,cv=D.createElement('canvas'),gl=null,ready=false,failed=false,tried=false,raf=0,last=0,seen=true,sensor=false,base=null,moved=-1e9,began=0;
+var tx=0,ty=0,x=0,y=0,big=false,reduce=W.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)');
+var ask=W.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission,granted=false;
+var lim=function(v){return Math.max(-1,Math.min(1,v));};
+var css=D.createElement('style');css.textContent='.tilt-cv{position:absolute;pointer-events:none;display:none;max-width:none}.tilt-on>.tilt-cv{display:block}.tilt-chip{position:absolute;right:6px;bottom:6px;z-index:4;border:0;border-radius:18px;background:#121619cf;color:#fff;padding:7px 11px;font:600 13px/1.3 sans-serif;cursor:pointer}'+
+'.tilt-chip[hidden],.kbm-editing .tilt-cv,.kbm-editing .tilt-chip,.kbm-focusing .tilt-cv{display:none!important}.tilt-view{margin:auto;padding:0;border:0;background:#141414;color:#fff;max-width:96vw;max-height:96vh;overflow:hidden}.tilt-view::backdrop{background:#080909e8}.tilt-view .tilt-stage{position:relative;overflow:hidden}.tilt-view .tilt-cv{display:block;inset:0;width:100%!important;height:100%!important}'+
+'.tilt-view footer{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 12px;font:500 14px/1.4 sans-serif}.tilt-view footer button{border:0;background:none;color:#fff;font:600 15px/1 sans-serif;min-height:44px;cursor:pointer}@media print{.tilt-cv,.tilt-chip,.tilt-view{display:none!important}#p01 .tilt-on{transform:none!important}}';
+D.head.appendChild(css);cv.className='tilt-cv';cv.setAttribute('aria-hidden','true');img.after(cv);
+if(getComputedStyle(box).position==='static')box.style.position='relative';
+var chip=D.createElement('button');chip.type='button';chip.className='tilt-chip';chip.textContent='3D 크게';chip.setAttribute('aria-label','표지 사진 3D로 크게 보기');box.appendChild(chip);
+if(img.closest('.ph')){chip.style.top='8px';chip.style.bottom='auto';}
+var view=D.createElement('dialog');view.className='tilt-view';view.setAttribute('aria-label','3D 표지 크게 보기');view.innerHTML='<div class="tilt-stage"></div><footer><span></span><button type="button">닫기 ×</button></footer>';D.body.appendChild(view);
+var stage=view.firstChild,tip=view.querySelector('span');
+function ok(){return img.getAttribute('src')===img.dataset.tiltOf&&!failed;}   // 사진을 바꾸면 3D를 끄고 새 사진을 보인다
+function editing(){return D.documentElement.classList.contains('kbm-editing');}
+function page(){var f=img.closest('.frame'),m=D.getElementById('stage');return f.classList.contains('is-active')||(m&&m.dataset.mode!=='single');}
+function on(){return ok()&&!editing()&&!D.hidden&&(big||(seen&&page()));}
+var V='attribute vec2 p;varying vec2 u;void main(){u=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
+/* I=원래 사진, B=인물을 지운 배경, M=위쪽 절반 마스크·아래쪽 절반 깊이(.5=얼굴). w=사진에서 보이는 범위 */
+var F='precision highp float;varying vec2 u;uniform vec2 t;uniform vec4 w;uniform sampler2D I,B,M;'+
+'float al(vec2 q){return texture2D(M,vec2(q.x,clamp(q.y,.002,.998)*.5)).r;}float dp(vec2 q){return texture2D(M,vec2(q.x,.5+clamp(q.y,.003,.998)*.5)).r;}'+
+'vec2 c(vec2 q){return clamp(q,.002,.998);}'+
+'void main(){vec2 q=w.xy+((u-.5)*.94+.5)*w.zw;vec2 a=t*vec2(.050,.014);'+
+'vec4 o=texture2D(B,c(1.-abs(1.-abs(q+a))));vec2 s=q;for(int i=0;i<6;i++)s=q-a*(dp(c(s))-.5)/.3;'+
+'float m=al(c(s));o.rgb*=1.-.07*al(c(s+vec2(-.012,-.010)))*(1.-m);o.rgb=mix(o.rgb,texture2D(I,c(s)).rgb,smoothstep(.06,.94,m));'+
+'float g=dot(u-.5,vec2(.8,-.6))-t.x*.7;o.rgb+=.045*exp(-g*g*14.)*abs(t.x);gl_FragColor=vec4(o.rgb,1.);}';
+function fail(e){failed=true;box.classList.remove('tilt-on');box.style.transform='';chip.hidden=true;if(e)console.warn('[3D]',e);}
+function load(s){return new Promise(function(y,n){var i=new Image();i.onload=function(){y(i);};i.onerror=n;i.src=s;});}
+function start(){
+  if(tried||!ok())return;tried=true;
+  Promise.all([load(img.dataset.tiltOf),load(img.dataset.tilt),load(img.dataset.tiltMap)]).then(function(a){
+    gl=cv.getContext('webgl',{alpha:false,antialias:false,powerPreference:'low-power'});if(!gl)return fail();
+    var P=gl.createProgram();[[gl.VERTEX_SHADER,V],[gl.FRAGMENT_SHADER,F]].forEach(function(z){var o=gl.createShader(z[0]);gl.shaderSource(o,z[1]);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw gl.getShaderInfoLog(o);gl.attachShader(P,o);});
+    gl.bindAttribLocation(P,0,'p');gl.linkProgram(P);gl.useProgram(P);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+    a.forEach(function(im,i){gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);
+      [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]].forEach(function(k){gl.texParameteri(gl.TEXTURE_2D,k[0],k[1]);});gl.uniform1i(gl.getUniformLocation(P,'IBM'.charAt(i)),i);});
+    cv._t=gl.getUniformLocation(P,'t');cv._w=gl.getUniformLocation(P,'w');cv._n=[a[0].naturalWidth,a[0].naturalHeight];ready=true;began=performance.now();wake();
+  }).catch(fail);
+}
+cv.addEventListener('webglcontextlost',function(){fail();});
+function size(){   // 사진과 똑같은 자리·똑같은 잘림으로 겹친다
+  var n=cv._n,W0,H0,r=[0,0,1,1];
+  if(big){W0=stage.clientWidth;H0=stage.clientHeight;}
+  else{W0=img.offsetWidth;H0=img.offsetHeight;cv.style.left=img.offsetLeft+'px';cv.style.top=img.offsetTop+'px';cv.style.width=W0+'px';cv.style.height=H0+'px';
+    var p=getComputedStyle(img).objectPosition.split(' '),k=Math.max(W0/n[0],H0/n[1]),vw=W0/(n[0]*k),vh=H0/(n[1]*k);r=[(1-vw)*(parseFloat(p[0])/100||0),(1-vh)*(parseFloat(p[1])/100||0),vw,vh];}
+  if(!W0||!H0)return false;
+  var q=cv.getBoundingClientRect(),d=Math.min(W.devicePixelRatio||1,2.5),w=Math.min(1400,Math.max(1,Math.round((q.width||W0)*d))),h=Math.round(w*H0/W0);
+  if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;gl.viewport(0,0,w,h);}gl.uniform4f(cv._w,r[0],r[1],r[2],r[3]);return true;
+}
+function draw(now){
+  raf=0;if(!ready)return;
+  if(!on()){box.classList.remove('tilt-on');box.style.transform='';return;}
+  var dt=Math.min(.05,(now-last)/1000||.016);last=now;var gx=tx,gy=ty,sway=!sensor&&now-moved>1500&&now-began<11000&&(big||!(reduce&&reduce.matches));
+  if(sway){gx=Math.sin((now-began)/1100)*.8;gy=0;}   // 기울기를 못 읽는 기기에서는 두 번쯤 저절로 움직이고 멈춘다
+  var e=1-Math.exp(-dt*9);x+=(gx-x)*e;y+=(gy-y)*e;
+  box.classList.toggle('tilt-on',!big);if(!size())return;gl.uniform2f(cv._t,x,y);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+  if(!big)box.style.transform=Math.abs(x)+Math.abs(y)>.01?'perspective(1100px) rotateY('+(x*5).toFixed(2)+'deg) rotateX('+(-y*1.5).toFixed(2)+'deg)':'';
+  if(sway||Math.abs(gx-x)+Math.abs(gy-y)>.002)raf=requestAnimationFrame(draw);   // 멈춰 있으면 그리지 않아 배터리를 아낀다
+}
+function wake(){chip.hidden=!ok();if(!on()){if(ready&&!raf)raf=requestAnimationFrame(draw);return;}if(!tried)start();if(ready&&!raf){last=performance.now();raf=requestAnimationFrame(draw);}}
+function tilt(e){
+  if(e.beta==null||e.gamma==null||(reduce&&reduce.matches&&!big))return;sensor=true;if(!on())return;
+  var b=e.beta*Math.PI/180,g=e.gamma*Math.PI/180,X=Math.cos(b)*Math.sin(g),Y=Math.sin(b),a=(screen.orientation&&screen.orientation.angle)||0,s;
+  if(a===90){s=X;X=Y;Y=-s;}else if(a===270){s=X;X=-Y;Y=s;}
+  if(!base)base=[X,Y];base[0]+=(X-base[0])*.004;base[1]+=(Y-base[1])*.004;   // 들고 있는 자세를 천천히 가운데로
+  tx=lim((X-base[0])*3.2);ty=lim((Y-base[1])*3.2);wake();
+}
+W.addEventListener('deviceorientation',tilt);
+function permit(){if(!ask||sensor||granted)return;granted=true;try{DeviceOrientationEvent.requestPermission().then(function(r){if(r==='granted')W.addEventListener('deviceorientation',tilt);else granted=false;}).catch(function(){granted=false;});}catch(e){}}
+function follow(el){el.addEventListener('pointermove',function(e){if(sensor&&e.pointerType!=='mouse')return;if(!big&&e.pointerType!=='mouse')return;if(!on())return;var r=el.getBoundingClientRect();tx=lim(((e.clientX-r.left)/r.width-.5)*2);ty=lim(((e.clientY-r.top)/r.height-.5)*2);moved=performance.now();wake();});
+  el.addEventListener('pointerleave',function(){if(!sensor){tx=ty=0;wake();}});}
+follow(box);follow(stage);
+box.addEventListener('click',function(){if(!editing())permit();});
+['pointerdown','click','touchstart','touchend'].forEach(function(n){chip.addEventListener(n,function(e){e.stopPropagation();});});
+chip.addEventListener('click',function(){
+  permit();if(!tried)start();big=true;base=null;began=performance.now();var n=[img.naturalWidth||3,img.naturalHeight||4],k=Math.min(innerWidth*.94/n[0],innerHeight*.84/n[1]);
+  stage.style.width=Math.round(n[0]*k)+'px';stage.style.height=Math.round(n[1]*k)+'px';stage.style.background='center/cover url("'+img.src+'")';stage.style.touchAction='none';box.style.transform='';box.classList.remove('tilt-on');stage.appendChild(cv);
+  tip.textContent=matchMedia('(pointer:coarse)').matches?'휴대폰을 좌우로 기울여 보세요':'마우스를 움직여 보세요';view.showModal();wake();});
+view.querySelector('button').onclick=function(){view.close();};view.addEventListener('click',function(e){if(e.target===view)view.close();});
+view.addEventListener('close',function(){big=false;img.after(cv);x=y=0;wake();});
+['keydown','wheel','touchstart','touchmove','touchend'].forEach(function(n){view.addEventListener(n,function(e){e.stopPropagation();},{passive:true});});
+if(W.IntersectionObserver)new IntersectionObserver(function(l){seen=l[l.length-1].isIntersecting;wake();}).observe(box);
+var mo=new MutationObserver(wake);mo.observe(img,{attributes:true,attributeFilter:['src','style']});mo.observe(img.closest('.frame'),{attributes:true,attributeFilter:['class']});mo.observe(D.documentElement,{attributes:true,attributeFilter:['class']});
+D.addEventListener('visibilitychange',wake);W.addEventListener('resize',wake);
+if(D.readyState==='complete')wake();else W.addEventListener('load',function(){setTimeout(wake,200);});   // 평소 사진과 글이 먼저 뜬 다음에 불러온다
+W.KBM_TILT={state:function(){return {ready:ready,failed:failed,x:x,y:y,sensor:sensor,running:!!raf};}};
+})();
+</script>
+<!--tilt:end-->
 <nav class="sr-only" aria-label="케이뷰티매거진 월별 목록">
 <h2><a href="https://kbeautymagazine.kr/">케이뷰티매거진 2026년 12월호 제2호</a></h2><ul>
 <li><a href="https://kbeautymagazine.kr/#p01">01면 표지 — 연말의 서울, 빛을 바르고 열을 다스리다</a></li>
